@@ -117,7 +117,9 @@ struct AgentPermissionPromptView: View {
             onOpen: { permissions.openInSourceApp(prompt.id) }
         )
         .id(prompt.id)
-        .onAppear { permissions.noteShown(prompt.id) }
+        // Not onAppear: outside .id it runs only for the first prompt, so in the closed notch the
+        // next prompts in the queue were never marked shown and Allow did nothing for them.
+        .task(id: prompt.id) { permissions.noteShown(prompt.id) }
     }
 
     static func with(source: AgentSourceInfo, payload: AgentPermissionPayload) -> AgentPermissionPayload {

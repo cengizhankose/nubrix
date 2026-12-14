@@ -2,6 +2,12 @@
 
 All notable changes to Nubrix. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.6.2] - 2026-12-14
+
+### Fixed
+
+- When Claude Code asked for several permissions in a row, Allow in the closed notch only worked for the first one. Clicking Allow on the next prompts did nothing, so they had to be answered in the terminal or left to time out. Every prompt in the queue can now be allowed from the notch. As before, Allow is ignored for the first moment after a prompt appears, so a double click can't approve the next one by accident.
+
 ## [0.6.1] - 2026-12-11
 
 ### Fixed
@@ -245,6 +251,7 @@ The first public release. Ad-hoc signed and not notarized, so macOS asks you to 
 - The app runs in the macOS sandbox. The event server listens on loopback only with a random token, and the hooks verify Nubrix with an HMAC challenge.
 - The auto-updater from the upstream project was removed.
 
+[0.6.2]: https://github.com/murathanbakti/nubrix/releases/tag/v0.6.2
 [0.6.1]: https://github.com/murathanbakti/nubrix/releases/tag/v0.6.1
 [0.6.0]: https://github.com/murathanbakti/nubrix/releases/tag/v0.6.0
 [0.5.5]: https://github.com/murathanbakti/nubrix/releases/tag/v0.5.5
