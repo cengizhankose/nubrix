@@ -30,6 +30,7 @@ struct VitrinCard: View {
     var now: Date = Date()
     var forceHover: Bool = false
     var onCopy: () -> Void
+    var onCopyText: () -> Void
     var onPin: () -> Void
     var onDelete: () -> Void
     var onAction: (ClipInsightAction) -> Void = { _ in }
@@ -78,10 +79,11 @@ struct VitrinCard: View {
     }
 
     private func menuItems() -> [VitrinMenuItem?] {
-        var menu: [VitrinMenuItem?] = [
-            VitrinMenuItem(title: "Copy", action: onCopy),
-            VitrinMenuItem(title: item.pinned ? "Unpin" : "Pin", action: onPin)
-        ]
+        var menu: [VitrinMenuItem?] = [VitrinMenuItem(title: "Copy", action: onCopy)]
+        if item.kind == .image {
+            menu.append(VitrinMenuItem(title: "Copy Text", action: onCopyText))
+        }
+        menu.append(VitrinMenuItem(title: item.pinned ? "Unpin" : "Pin", action: onPin))
         if let insight = (entry ?? ClipInsightCache.shared.cachedEntry(id: item.id))?.insight, !insight.actions.isEmpty {
             menu.append(nil)
             for action in insight.actions {
@@ -392,6 +394,7 @@ struct VitrinCardScroller<Content: View>: View {
 struct VitrinCardRow: View {
     let items: [ClipItem]
     var onCopy: (ClipItem) -> Void
+    var onCopyText: (ClipItem) -> Void
     var onPin: (ClipItem) -> Void
     var onDelete: (ClipItem) -> Void
     var onAction: (ClipInsightAction) -> Void
@@ -412,6 +415,7 @@ struct VitrinCardRow: View {
                             scale: scale,
                             now: context.date,
                             onCopy: { onCopy(item) },
+                            onCopyText: { onCopyText(item) },
                             onPin: { onPin(item) },
                             onDelete: { onDelete(item) },
                             onAction: onAction
@@ -478,6 +482,7 @@ struct VitrinSection: View {
     let items: [ClipItem]
     var selectedID: Int64?
     var onCopy: (ClipItem) -> Void
+    var onCopyText: (ClipItem) -> Void
     var onPin: (ClipItem) -> Void
     var onDelete: (ClipItem) -> Void
     var onAction: (ClipInsightAction) -> Void
@@ -514,6 +519,7 @@ struct VitrinSection: View {
                                     selected: selectedID == item.id,
                                     now: context.date,
                                     onCopy: { onCopy(item) },
+                                    onCopyText: { onCopyText(item) },
                                     onPin: { onPin(item) },
                                     onDelete: { onDelete(item) },
                                     onAction: onAction

@@ -2,6 +2,12 @@
 
 All notable changes to Nubrix. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Copy Text on image clips in Vitrin, in the notch's Vitrin tab and in the Vitrin panel. Right-click a screenshot or copied image and choose Copy Text to put the text in it on the clipboard. The text is read on your Mac with Apple's Vision framework, and nothing leaves the device. If the image has no text, Nubrix beeps and leaves the clipboard as it was.
+
 ## [0.6.2] - 2026-12-14
 
 ### Fixed
