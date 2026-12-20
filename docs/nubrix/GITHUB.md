@@ -1,6 +1,6 @@
 # GitHub integration in detail
 
-This page explains how Nubrix reads GitHub. For a short overview, see [GitHub integration](../../README.md#github-integration) in the README.
+This page explains how Nubrix reads GitHub. For a short overview, see [GitHub integration](FEATURES.md#github-integration) in the feature list.
 
 ## Token
 

@@ -10,7 +10,7 @@ Everything stays on your Mac. Nubrix has no analytics, no account and sends noth
 
 The complete list:
 
-- `api.github.com`, only if you add a fine-grained read-only token (off until then; see [GitHub integration](../../README.md#github-integration)). The token goes nowhere else.
+- `api.github.com`, only if you add a fine-grained read-only token (off until then; see [GitHub integration](GITHUB.md)). The token goes nowhere else.
 - `github.com/murathanbakti/nubrix/releases/latest/download/appcast.xml` (GitHub redirects to `release-assets.githubusercontent.com`), once a day while automatic checks are on (the default) or when you press Check Now. Sparkle sends a plain GET with `User-Agent: Nubrix/<version> Sparkle/<version>`, no GitHub token, no cookies and no system profile (`SUEnableSystemProfiling` is off). The feed must carry a valid EdDSA signature (`SURequireSignedFeed`). When an update is installed (automatically by default, or after you confirm it), Sparkle downloads `Nubrix-X.Y.Z.zip` from the same release, checks its EdDSA signature before unpacking (`SUVerifyUpdateBeforeExtraction`) and checks that the new app is signed with the same Developer ID. Only Developer ID release builds do any of this; source and Debug builds never start the updater. Stored on your Mac (app container defaults): `SUEnableAutomaticChecks`, `SUAutomaticallyUpdate`, `SULastCheckTime` and Sparkle's skipped-version state.
 - `lrclib.net` receives the track title and artist when lyrics are turned on (off by default).
 - LottieFiles: a visualizer animation (JSON) is downloaded when the built-in music visualizer is turned off in Settings.

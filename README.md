@@ -30,6 +30,11 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue.svg" alt="License: GPL-3.0"></a>
   <a href="#requirements"><img src="https://img.shields.io/badge/macOS-14%2B-lightgrey.svg" alt="macOS 14+"></a>
   <a href="https://github.com/murathanbakti/nubrix/releases/latest"><img src="https://img.shields.io/github/v/release/murathanbakti/nubrix" alt="Latest release"></a>
+  <a href="https://github.com/murathanbakti/nubrix/commits/main"><img src="https://img.shields.io/github/last-commit/murathanbakti/nubrix" alt="Last commit"></a>
+</p>
+
+<p align="center">
+  Actively developed. Every release is in the <a href="CHANGELOG.md">Changelog</a>, and <a href="#building-and-contributing">contributions are welcome</a>.
 </p>
 
 <p align="center">
@@ -51,7 +56,7 @@ When Claude Code wants to run a command or edit a file, the request drops into t
 - Risky requests such as `rm -rf`, `sudo` or force pushes need a second "Allow anyway" click.
 - Every session shows as Needs you, Working, Done or Idle, and a click brings you to it.
 
-To set it up, see [Install](#install) and [Claude Code setup](#claude-code-setup). More detail: [Approve permission requests from the notch](#approve-permission-requests-from-the-notch).
+To set it up, see [Install](#install) and [Claude Code setup](#claude-code-setup). Rules, risk flags and wait times: [Approving permissions from the notch](docs/nubrix/CLAUDE-CODE.md#approving-permissions-from-the-notch).
 
 ## Install
 
@@ -137,7 +142,7 @@ Nubrix learns about your sessions through Claude Code hooks. The quick start abo
 
 - The `permissions.deny` rules keep Claude from editing the scripts or reading Nubrix's local token. They are added to your existing list.
 - If you already use a status line, call `nubrix-statusline` from it, or pipe its input to both.
-- The `PermissionRequest` block also holds the `nubrix-permission` hook for [notch approvals](#approve-permission-requests-from-the-notch). Leave it out to keep Claude Code's own permission dialogs only.
+- The `PermissionRequest` block also holds the `nubrix-permission` hook for [notch approvals](#approve-claude-code-from-the-notch). Leave it out to keep Claude Code's own permission dialogs only.
 
 **3. Start a new Claude Code session.** It appears in the notch's Claude tab. The info button there says "All connected", or lists what is missing with a one-line fix.
 
@@ -145,198 +150,63 @@ The event hooks are asynchronous, time out quickly and always exit 0, so they ne
 
 ## Features
 
-### Every Claude Code session at a glance
+The short version. Every feature with its screenshots and details: [docs/nubrix/FEATURES.md](docs/nubrix/FEATURES.md).
 
-See which session is waiting for you without checking every tab.
+**Claude Code**
 
-- Each session shows as **Needs you**, **Working**, **Failed**, **Done** or **Idle**, with the most urgent first.
-- Every row shows the project, git branch and where the session runs: the Claude desktop app, Terminal, iTerm, Ghostty, Warp, VS Code, Cursor, Zed and more.
-- A context bar and token count show how full each session is.
-- With GitHub connected, a chip shows your PR for the session's branch and its CI result. Click the chip to open the PR.
-- Works with the Claude Code CLI, the Claude desktop app and the VS Code extension.
+- **Every session at a glance.** Needs you, Working, Failed, Done or Idle, most urgent first, with the project, git branch, where it runs, a context bar and a token count. Works with the Claude Code CLI, the Claude desktop app and the VS Code extension.
+- **Approve from the notch.** Allow or Deny without finding the terminal. [More above](#approve-claude-code-from-the-notch).
+- **Jump straight to the session.** A click opens the session in Claude, or brings its own tab to the front in Terminal, iTerm, Ghostty or Warp.
+- **Plan usage and context.** Your 5-hour and weekly plan usage, today's tokens and estimated cost, and alerts at 85% context and at 80% and 95% plan usage.
+- **Banners on the closed notch** when a session finishes, fails or needs you.
 
-### Approve permission requests from the notch
+**Dev work**
 
-When Claude Code asks to run a command or edit a file, the request appears in the notch with the full command, file or diff, and **Allow** and **Deny**.
+- **Vitrin.** Clipboard and screenshot history with search and one-click actions for JSON, Base64, timestamps, colors and more. Encrypted on disk, and text that looks like a credential is never stored. Control-Option-V.
+- **Dev tab and `notchctl`.** Listening localhost ports, and a banner from any script: `gh run watch && notchctl notify "CI green"`.
+- **GitHub.** PRs waiting for your review, your open PRs with CI and conflicts, recent Actions runs, and banners when they change. Read-only token, kept in the Keychain.
 
-- Allow needs a real mouse click after the card has been on screen briefly. Risky requests, such as `rm -rf`, `sudo`, force pushes or writes to sensitive files, need a second "Allow anyway" click.
-- Nothing is approved automatically. If Nubrix is not running, the screen is locked or no answer arrives in time, Claude Code asks in its own dialog as before.
-- The hook trusts only a reply that the running Nubrix signs with an HMAC over a fresh nonce.
-- Claude's own questions and plan approvals stay in Claude.
+**Every day**
 
-Rules, risk flags and wait times: [docs/nubrix/CLAUDE-CODE.md](docs/nubrix/CLAUDE-CODE.md#approving-permissions-from-the-notch).
-
-### Jump straight to the session
-
-Click a session row, or a Claude banner on the closed notch, and Nubrix opens that exact session.
-
-- A Claude desktop app session opens in Claude.
-- In Terminal, iTerm or Ghostty 1.4 or later, the session's own tab comes to the front. macOS asks once whether Nubrix may control the app.
-- In Ghostty 1.3, Nubrix picks the tab by its working directory, and only if exactly one tab has it. Older Ghostty is brought to the front.
-- In Warp (recent builds), the session's own tab comes to the front. No permission is needed.
-- Other terminals and editors are brought to the front.
-
-[How it works](docs/nubrix/CLAUDE-CODE.md#opening-a-session).
-
-### Plan usage and context
-
-- Your 5-hour session and weekly plan usage as percentages, in the Claude tab and on a Home tab card next to the music player.
-- The numbers come from `claude /usage`, a local command that uses no tokens. It needs a Claude subscription and a signed-in Claude CLI.
-- Today's tokens and estimated cost, marked `~` because they come from list prices.
-- Alerts when a session's context passes 85%, and when plan usage passes 80% and 95%.
+- **Notifications from other apps** such as WhatsApp, Slack or Mail, grouped by conversation. Optional and off by default.
+- **Everyday alerts** for AirPods and device batteries, where sound plays, drives, microphone and camera use, going offline and screen sharing.
+- **Controls** for Wi-Fi, Bluetooth, mute, mirroring, volume, brightness and keyboard light, and for picking audio devices.
+- **Calendar and meetings.** A calendar that drops from the notch, a countdown and Join button for your next meeting, and a camera mirror.
+- **Music, HUDs and shelf.** Now playing with lyrics, volume and brightness HUDs, and a file shelf with AirDrop.
+- **Make it yours.** Reorder or hide tabs, and switch off any feature you don't want.
 
 <p align="center">
-  <img src="docs/images/home.png" alt="The open Nubrix notch on the Home tab with the music player and the Claude plan usage card" width="100%">
+  <img src="docs/images/closed-notch.png" alt="Closed-notch states: Claude working, session Done and Needs you banners, a notchctl banner, a GitHub review request, a screenshot banner and a meeting countdown" width="49%">
+  <img src="docs/images/vitrin.png" alt="The Vitrin tab with filter chips and cards for a screenshot, pinned JSON with its actions menu, a link, a Swift snippet and a color" width="49%">
+  <img src="docs/images/dev-github.png" alt="The Dev tab on the GitHub switch with review requests, my PRs and recent Actions runs" width="49%">
+  <img src="docs/images/controls.png" alt="The Controls tab with quick toggles, capsule sliders for volume, brightness and keyboard light, a screen sharing banner and a device switcher" width="49%">
 </p>
 
-Sources, limits and what is stored: [docs/nubrix/CLAUDE-CODE.md](docs/nubrix/CLAUDE-CODE.md#usage-context-and-cost).
+## Building and contributing
 
-### Banners on the closed notch
+Nubrix is built in the open, and help is welcome. Good places to start:
 
-A session that finishes, fails or needs you shows a short banner on the closed notch and lands in the inbox. Banners also appear for `notchctl` messages, GitHub events, new screenshots and upcoming meetings.
+- **More terminals and editors.** Terminal, iTerm, Ghostty and Warp get the exact session tab; other apps are only brought to the front.
+- **Intel Macs and Macs without a notch.** Both are supported but less tested. Reports from those Macs help a lot.
+- **Bug reports, fixes and docs.**
 
-<p align="center">
-  <img src="docs/images/closed-notch.png" alt="Closed-notch states: Claude working, session Done and Needs you banners, a notchctl banner, a GitHub review request, a screenshot banner and a meeting countdown" width="100%">
-</p>
-
-### Vitrin: clipboard and screenshot history
-
-What you copy, and every new screenshot, stays within reach. Open it from its tab or with Control-Option-V.
-
-- Images, text, links and screenshots appear as cards, with filters, search and keyboard navigation.
-- Nubrix detects JSON, Base64, URL-encoded text, timestamps, colors, UUIDs and the language of code snippets. Each card gets one-click actions, such as copying pretty or minified JSON.
-- Text that looks like a credential is never stored: private keys, `sk-` keys, GitHub, AWS and Slack tokens, JWTs, `Bearer` tokens and long random strings.
-- Nothing is stored while a password manager or another app you exclude is in front.
-- History expires after 30 days by default, and pinned items stay. The panel is hidden from screen sharing by default.
-- History is encrypted on disk with AES-GCM. The key is in your login keychain, and search runs on an index that lives in memory only. [What is and is not covered](docs/nubrix/PRIVACY-AND-SECURITY.md#encryption).
-
-<p align="center">
-  <img src="docs/images/vitrin.png" alt="The Vitrin tab with filter chips and cards for a screenshot, pinned JSON with its actions menu, a link, a Swift snippet and a color" width="100%">
-</p>
-
-<details>
-<summary>The Vitrin panel</summary>
-<p align="center">
-  <img src="docs/images/vitrin-panel.png" alt="The Vitrin showcase panel with search and rows of images, text and links, and the Space preview of a JSON item with its copy actions" width="100%">
-</p>
-</details>
-
-### Dev tab and notchctl
-
-- `notchctl` puts a banner on the notch from any script: `gh run watch && notchctl notify "CI green"`. It needs only `bash` and `curl`.
-- The Dev tab keeps your last notifications and shows which localhost ports are listening. Common dev ports are watched by default, and you can edit the list. Click an HTTP port to open it.
+For anything bigger than a bug fix, open an issue first so we can talk it through.
 
 ```sh
-~/.config/nubrix/bin/notchctl notify "Build done" --title api --style success
-~/.config/nubrix/bin/notchctl ping
+xcodebuild -project Nubrix.xcodeproj -scheme Nubrix -configuration Debug \
+  -derivedDataPath build -destination 'platform=macOS' build
+open build/Build/Products/Debug/Nubrix.app
 ```
 
-<p align="center">
-  <img src="docs/images/dev-servers.png" alt="The Dev tab on the Servers switch with listening localhost ports, and on the Notifications switch with notchctl entries" width="100%">
-</p>
+Run the unit tests (`NubrixTests`) with:
 
-Styles, duration and adding it to your `PATH`: [cli/README.md](cli/README.md). `notchctl` needs the Dev tab to be on.
+```sh
+scripts/run-tests.sh
+```
 
-### GitHub integration
+Tests run inside a Debug build with its own bundle id, `dev.nubrix.app.debug`, so they never touch an installed Nubrix or ask for permissions. CI runs them on every push.
 
-- The Dev tab's GitHub view shows three columns: PRs waiting for your review, your open PRs (CI, review decision, conflicts, draft) and recent Actions runs.
-- Banners tell you when someone requests your review, your PR's CI turns red or green, a conflict appears, or a workflow fails on a default branch, on one of your PR or Claude session branches, or in a run you started.
-- Nubrix only reads. It uses a fine-grained token you create for the repositories you choose (Settings, GitHub, "Create token on GitHub"), with read access to Metadata, Pull requests, Actions, Commit statuses and optionally Checks.
-- The token lives in the macOS Keychain and goes only to `api.github.com`. Nubrix never uses your `gh` login or SSH keys, which can write.
-
-<p align="center">
-  <img src="docs/images/dev-github.png" alt="The Dev tab on the GitHub switch with review requests, my PRs and recent Actions runs" width="100%">
-</p>
-
-Requests, polling and why this kind of token: [docs/nubrix/GITHUB.md](docs/nubrix/GITHUB.md).
-
-### Notifications from other apps
-
-Optional and off by default. Pick the apps, such as WhatsApp, Slack or Mail. Nubrix can show their notifications, their unread counts, or both, each with its own switch.
-
-**Notifications** need Full Disk Access, because macOS has no public way to read other apps' notifications. A short guide walks you through granting it, and "Quit & Reopen" brings you back to where you started.
-
-- New notifications appear on the closed notch and in the Notifications tab, which keeps the last 50.
-- A notification shows as one line beside the notch. It disappears after 6 seconds and opens the app when clicked. New messages from the same chat update the line and its counter instead of opening a new one.
-- The tab groups notifications by conversation (the default), by app, or not at all. A group shows the newest message and "+N"; click it to see them all, or clear the whole group with its x. A group or channel name, or a mail subject, gets its own small line and is never mixed into the message.
-- Only the apps you tick are read, and the list lives in memory only. You can hide message text, and notifications from the app in front are skipped.
-
-**Unread counts** need no permission. "Show unread counts" shows the number on the Dock icon of each ticked app that is running.
-
-- Counts are kept in memory and never added to the inbox.
-- How they are read, including the private macOS interface they use: [Privacy and security](docs/nubrix/PRIVACY-AND-SECURITY.md#unread-counts-dock-badges).
-
-<p align="center">
-  <img src="docs/images/notifications.png" alt="The Notifications tab listing a WhatsApp, a Slack and a Mail notification with app filters, two closed-notch banners, and the Other apps settings next to the Full Disk Access guide" width="100%">
-</p>
-
-### Everyday alerts and device batteries
-
-Small one-line alerts beside the notch for a few seconds. Each has its own switch in Settings, Everyday, and all are on by default:
-
-- **AirPods and other devices.** When AirPods, Beats, a Magic Mouse, Keyboard or Trackpad connects, the alert shows its battery (left, right and case for AirPods), and again once when it drops to 20% or less. The battery menu in the notch lists every connected device. macOS asks for Bluetooth access the first time.
-- **Where sound plays.** "Sound plays on AirPods Pro" when the output moves to headphones, speakers or a display.
-- **Drives and memory cards.** The name and free space when one is connected, with an Eject button, and a note when it is safe to unplug.
-- **Microphone and camera.** An alert when an app starts using the microphone or a camera, with the app's name on macOS 14.2 and later. Nubrix only reads whether they are in use and records nothing.
-- **Internet.** "You're offline" when the connection drops and "Back online" when it returns.
-- **Screen sharing.** "Screen is shared" (with "Notch hidden" or "Notch visible") when another app starts sharing or recording your screen, or when it is mirrored to an AirPlay display or TV. Tap it to open Controls. Nubrix only asks macOS whether someone is watching; it never captures the screen.
-
-None of this needs an account or leaves your Mac. [How each one is read](docs/nubrix/PRIVACY-AND-SECURITY.md#device-batteries-and-everyday-alerts).
-
-### Controls
-
-The Controls tab, next to Home, puts the everyday switches in one place. Hide it in Settings, Tabs if you do not want it.
-
-- **Quick toggles and levels.** Five round switches like on an iPhone: Wi-Fi, Bluetooth, Sound (mute), Mic (mute) and Mirroring. Mirroring is lit while your screen is mirrored to another display or an AirPlay TV; macOS has no way for apps to start AirPlay, so the button opens Displays settings, where you start or stop it. Wi-Fi and Bluetooth also open their list on the right. Under them three Control Center style capsule sliders: volume, brightness and keyboard light. Drag anywhere to set a level, click to jump; tap the speaker to mute. A slider that cannot work on your Mac is dimmed and says "Not available". Brightness follows the display macOS can control, so with an external main display it moves the built-in screen. Dragging never shows the volume or brightness HUD. Muting the microphone sets its level to 0 and brings it back when you switch it on again; if the microphone does not allow changing its level, the Mic switch is dimmed.
-- **Devices.** A switcher for Wi-Fi, Bluetooth, Output and Input, and Drives while a drive is connected. Wi-Fi shows the current network with its IP address and signal, and other networks nearby; click an open network to join it, a secured one opens Wi-Fi settings (Nubrix never asks for or stores passwords). macOS treats network names as location data, so names appear only after you click "Show network names" and allow Location; nothing asks for it before that. Click a row to pick where sound plays or records; the selected device has an accent-colored circle and each row says how it is connected (Built-in, Bluetooth, HDMI, USB...). The microphone level slider sits at the top of the Input list ("Fixed" when the microphone does not allow changing it). Bluetooth shows paired devices with their battery (for AirPods-style devices each part: L, R and Case); click a row to connect or disconnect. The Bluetooth switch turns Bluetooth on or off through Nubrix's helper; if your Mac does not allow that, it opens Bluetooth settings instead. Drives and memory cards show their free space and an eject button. The notch is taller on this tab so four rows fit without scrolling.
-- **Screen sharing banner.** While your screen is shared, recorded or mirrored, an orange strip under the sliders says so ("Mirroring to Living Room TV" or "Another app can see your screen") and has a "Hide notch" / "Show notch" button for the "Hide from screen recording" setting.
-- Tapping a "Sound plays on...", drive or screen sharing alert on the closed notch opens this tab.
-
-<p align="center">
-  <img src="docs/images/controls.png" alt="The Controls tab with quick toggles (Wi-Fi, Bluetooth, sound, microphone, mirroring), capsule sliders (volume, brightness, keyboard light), a screen sharing banner and a switcher for Wi-Fi, Bluetooth, sound outputs, inputs and drives" width="100%">
-</p>
-
-### Calendar, meetings and mirror
-
-- A calendar sheet drops from the notch, from the date pill or Control-Option-K, with a day panel and quick add.
-- A countdown to your next meeting appears on the closed notch. A Join button appears for Zoom, Google Meet, Teams, Webex, Whereby and Slack Huddle links.
-- Mirror opens a camera preview from the notch (Control-Option-M).
-
-<p align="center">
-  <img src="docs/images/calendar.png" alt="The calendar sheet with the November month grid and the day panel listing today's events" width="100%">
-</p>
-
-### Music, HUDs and shelf
-
-The everyday notch features are here too:
-
-- Now playing with controls and a visualizer. The default source, "Any app (Now Playing)", follows whatever plays, browsers included; Apple Music, Spotify and YouTube Music can be picked instead. If Now Playing does not work on your Mac, Nubrix uses Spotify or Apple Music by itself. Synced lyrics are optional.
-- Volume, display brightness and keyboard brightness HUDs in the notch (optional).
-- A file shelf with drag and drop and AirDrop.
-
-<p align="center">
-  <img src="docs/images/music.png" alt="The closed-notch music activity with visualizer, the inline volume HUD, and the open player with a synced lyric line" width="100%">
-</p>
-
-<details>
-<summary>The shelf</summary>
-<p align="center">
-  <img src="docs/images/shelf.png" alt="The shelf tab with an AirDrop quick-share zone and four files" width="100%">
-</p>
-</details>
-
-### Make it yours
-
-- Every feature that needs a permission or controls another app has its own switch in Settings. When a switch is off, Nubrix asks for nothing and runs nothing for that feature. Turning it back on takes effect at once, with no restart.
-- In Settings, Tabs, drag the notch tabs into any order and hide the ones you don't use.
-- In Settings, Mouse, make the wheel of a USB or Bluetooth mouse scroll the other way while the trackpad keeps natural scrolling. Pick "When a mouse is connected" to have it happen on its own when you plug a mouse in, or "Always". The trackpad and Magic Mouse are never changed.
-- Settings, Permissions shows the live status of every permission with a Grant or Open System Settings button. It reads the status without asking, so opening it never shows a system dialog.
-
-<p align="center">
-  <img src="docs/images/tabs.png" alt="Settings, Tabs: tabs reordered by drag, Shelf hidden and Notifications greyed out because its feature is off, next to the notch tab bar showing only the visible tabs" width="100%">
-</p>
-
-Every switch and where it lives: [docs/nubrix/PERMISSIONS-AND-SETTINGS.md](docs/nubrix/PERMISSIONS-AND-SETTINGS.md#settings).
+[CONTRIBUTING.md](CONTRIBUTING.md) covers the development workflow, security-sensitive areas and how releases are cut.
 
 ## Privacy and security
 
@@ -423,6 +293,7 @@ Everything else, including Vitrin, music, HUDs and notifications from other apps
 
 | Page | What is in it |
 |---|---|
+| [Features](docs/nubrix/FEATURES.md) | Every feature in detail, with screenshots |
 | [Installing Nubrix](docs/nubrix/INSTALL.md) | Every install method, its checks and options, signing your own build |
 | [Claude Code integration](docs/nubrix/CLAUDE-CODE.md) | Sealed hooks, opening sessions, usage numbers, notch approvals |
 | [GitHub integration](docs/nubrix/GITHUB.md) | Token, requests and polling |
@@ -432,26 +303,6 @@ Everything else, including Vitrin, music, HUDs and notifications from other apps
 | [Troubleshooting](docs/nubrix/TROUBLESHOOTING.md) | Common problems and fixes |
 | [Roadmap](docs/nubrix/ROADMAP.md) | What is planned |
 | [Changelog](CHANGELOG.md) | What changed in each release |
-
-## Building and contributing
-
-Contributions are welcome: bug reports, fixes, support for more terminals and editors, docs. For anything bigger than a bug fix, open an issue first so we can talk it through. [CONTRIBUTING.md](CONTRIBUTING.md) has the full workflow.
-
-```sh
-xcodebuild -project Nubrix.xcodeproj -scheme Nubrix -configuration Debug \
-  -derivedDataPath build -destination 'platform=macOS' build
-open build/Build/Products/Debug/Nubrix.app
-```
-
-Run the unit tests (`NubrixTests`) with:
-
-```sh
-scripts/run-tests.sh
-```
-
-Tests run inside a Debug build with its own bundle id, `dev.nubrix.app.debug`, so they never touch an installed Nubrix or ask for permissions. CI runs them on every push.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow, security-sensitive areas and how releases are cut.
 
 ## License
 
