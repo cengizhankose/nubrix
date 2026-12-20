@@ -5,6 +5,7 @@ import SwiftUI
 struct AppearanceSettings: View {
     @Default(.sliderColor) var sliderColor
     @Default(.useCustomAccentColor) var useCustomAccentColor
+    @Default(.notchAnimationScale) var notchAnimationScale
 
     @State private var hasCamera = true
     @State private var customAccentColor: Color = .accentColor
@@ -164,8 +165,18 @@ struct AppearanceSettings: View {
             Defaults.Toggle(key: .cornerRadiusScaling) {
                 Text("Corner radius scaling")
             }
+            Slider(value: $notchAnimationScale, in: NotchAnimation.scaleRange, step: 0.25) {
+                HStack {
+                    Text("Animation duration")
+                    Spacer()
+                    Text("\(notchAnimationScale.formatted(.number.precision(.fractionLength(0...2))))×")
+                        .foregroundStyle(.secondary)
+                }
+            }
         } header: {
             Text("Notch")
+        } footer: {
+            SettingsFooter("How long the notch takes to open, close and resize. 1× is the default; higher is slower.")
         }
     }
 

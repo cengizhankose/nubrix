@@ -256,24 +256,28 @@ struct NotchExtensionTransition {
     var duration: TimeInterval
     var from: CGFloat
     var detached: Bool
+    /// Stretches the spring of an attached opening; `duration` already includes it.
+    var timeScale: Double = 1
 
-    static func opening(detached: Bool, start: Date = Date()) -> NotchExtensionTransition {
+    static func opening(detached: Bool, start: Date = Date(), scale: Double = NotchAnimation.scale) -> NotchExtensionTransition {
         NotchExtensionTransition(
             direction: .opening,
             start: start,
-            duration: detached ? NotchExtensionMetrics.openDuration : NotchExtensionMetrics.attachedOpenDuration,
+            duration: (detached ? NotchExtensionMetrics.openDuration : NotchExtensionMetrics.attachedOpenDuration) * scale,
             from: 0,
-            detached: detached
+            detached: detached,
+            timeScale: scale
         )
     }
 
-    static func closing(detached: Bool, from: CGFloat, start: Date = Date()) -> NotchExtensionTransition {
+    static func closing(detached: Bool, from: CGFloat, start: Date = Date(), scale: Double = NotchAnimation.scale) -> NotchExtensionTransition {
         NotchExtensionTransition(
             direction: .closing,
             start: start,
-            duration: (detached ? NotchExtensionMetrics.closeDuration : NotchExtensionMetrics.attachedCloseDuration) * Double(max(0.3, min(1, from))),
+            duration: (detached ? NotchExtensionMetrics.closeDuration : NotchExtensionMetrics.attachedCloseDuration) * Double(max(0.3, min(1, from))) * scale,
             from: min(1, max(0, from)),
-            detached: detached
+            detached: detached,
+            timeScale: scale
         )
     }
 
@@ -283,7 +287,7 @@ struct NotchExtensionTransition {
         case .opening:
             if detached { return CGFloat(min(1, elapsed / duration)) }
             if elapsed >= duration { return 1 }
-            return Self.spring(elapsed)
+            return Self.spring(elapsed / timeScale)
         case .closing:
             let tau = CGFloat(min(1, elapsed / duration))
             let eased = detached ? tau : tau * tau * (3 - 2 * tau)

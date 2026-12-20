@@ -154,7 +154,7 @@ final class NotchExtensionHost: ObservableObject {
         let current = generation
         let closeRequest = NotchCloseRequest()
         NotificationCenter.default.post(name: .notchExtensionRequestNotchClose, object: closeRequest)
-        let delay: Duration = closeRequest.didClose ? .milliseconds(300) : .zero
+        let delay: Duration = closeRequest.didClose ? .seconds(0.3 * NotchAnimation.scale) : .zero
         Task { @MainActor [weak self] in
             if delay > .zero { try? await Task.sleep(for: delay) }
             guard let self, self.generation == current, self.phase == .opening else { return }

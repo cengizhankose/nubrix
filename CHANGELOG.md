@@ -2,6 +2,12 @@
 
 All notable changes to Nubrix. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- An Animation duration slider in Settings, Appearance, Notch. It makes the notch open, close and resize faster or slower, from 0.5× to 2×. The default, 1×, keeps the current timing. Panels that open from the notch follow the same setting.
+
 ## [0.6.2] - 2026-12-14
 
 ### Fixed

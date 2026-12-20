@@ -46,8 +46,12 @@ struct ContentView: View {
 
     @Default(.showNotHumanFace) var showNotHumanFace
 
+    @Default(.notchAnimationScale) var notchAnimationScale
+
     // Shared interactive spring for movement/resizing to avoid conflicting animations
-    private let animationSpring = Animation.interactiveSpring(response: 0.38, dampingFraction: 0.8, blendDuration: 0)
+    private var animationSpring: Animation {
+        Animation.interactiveSpring(response: 0.38, dampingFraction: 0.8, blendDuration: 0).notchScaled(notchAnimationScale)
+    }
 
     private let extendedHoverPadding: CGFloat = 30
     private let zeroHeightHoverPadding: CGFloat = 10
@@ -184,8 +188,8 @@ struct ContentView: View {
                 mainLayout
                     .frame(height: vm.notchState == .open ? vm.notchSize.height : nil)
                     .conditionalModifier(true) { view in
-                        let openAnimation = Animation.spring(response: 0.42, dampingFraction: 0.8, blendDuration: 0)
-                        let closeAnimation = Animation.spring(response: 0.45, dampingFraction: 1.0, blendDuration: 0)
+                        let openAnimation = Animation.spring(response: 0.42, dampingFraction: 0.8, blendDuration: 0).notchScaled(notchAnimationScale)
+                        let closeAnimation = Animation.spring(response: 0.45, dampingFraction: 1.0, blendDuration: 0).notchScaled(notchAnimationScale)
                         
                         return view
                             .animation(vm.notchState == .open ? openAnimation : closeAnimation, value: vm.notchState)
