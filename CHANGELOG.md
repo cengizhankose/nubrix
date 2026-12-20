@@ -2,6 +2,12 @@
 
 All notable changes to Nubrix. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- With six or more tabs in the open notch, the black cutout in the middle of the header sat to the right of the camera housing (about 22 points on a 16-inch MacBook Pro). The tab bar was wider than its half of the header and pushed the cutout over. Both sides of the header now always get the same width, and the tab bar tightens its spacing until it fits, so the cutout stays centered on the camera on every screen size.
+
 ## [0.6.2] - 2026-12-14
 
 ### Fixed

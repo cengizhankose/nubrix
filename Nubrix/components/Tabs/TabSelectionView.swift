@@ -15,11 +15,21 @@ struct TabSelectionView: View {
     @ObservedObject var layout = NotchTabLayout.shared
     @Environment(\.nubrixPalette) private var palette
     @Namespace var animation
+    /// Tab paddings from roomiest to tightest. The header gives the tab bar half of the width left
+    /// beside the camera cutout, so the bar uses the roomiest padding that still fits there.
+    private static let paddings: [CGFloat] = [8, 6, 4, 2]
+
     var body: some View {
-        let visibleTabs = layout.visibleTabs
-        let padding: CGFloat = visibleTabs.count >= 6 ? 6 : 8
+        ViewThatFits(in: .horizontal) {
+            ForEach(Self.paddings, id: \.self) { padding in
+                tabBar(padding: padding)
+            }
+        }
+    }
+
+    private func tabBar(padding: CGFloat) -> some View {
         HStack(spacing: 0) {
-            ForEach(visibleTabs) { tab in
+            ForEach(layout.visibleTabs) { tab in
                     TabButton(label: tab.label, icon: tab.icon, selected: coordinator.currentView == tab.view, badge: inbox.severity(for: tab.view)?.tint ?? (tab.view == .notifications && dockBadges.total > 0 ? InboxSeverity.notice.tint : nil), horizontalPadding: padding) {
                         withAnimation(.smooth) {
                             coordinator.currentView = tab.view
