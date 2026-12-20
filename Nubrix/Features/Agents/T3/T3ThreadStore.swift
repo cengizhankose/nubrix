@@ -80,10 +80,14 @@ final class T3ThreadStore: ObservableObject {
 
     /// One poll; returns the delay before the next one.
     private func poll() async -> TimeInterval {
-        guard let server = await T3Server.locate() else {
+        let server: T3Server
+        switch await T3Server.locate() {
+        case .running(let found):
+            server = found
+        case let lookup:
             guard !Task.isCancelled, isEnabled else { return Self.probeInterval }
             AgentSessionStore.shared.syncT3([])
-            status = .notRunning
+            status = lookup == .notRunning ? .notRunning : .failed(T3TokenIssuer.Failure.helperUnavailable.message)
             return Self.probeInterval
         }
         guard !Task.isCancelled, isEnabled else { return Self.pollInterval }

@@ -14,8 +14,15 @@ struct T3Server: Equatable, Sendable {
         var environmentID: String?
     }
 
-    /// Returns nil when T3 Code is not running, its runtime files are missing, or the helper is unavailable.
-    static func locate() async -> T3Server? {
+    enum Lookup: Equatable, Sendable {
+        case running(T3Server)
+        case notRunning
+        case helperUnavailable
+    }
+
+    /// `.notRunning` covers a stopped server and missing runtime files; `.helperUnavailable` means
+    /// the XPC call itself failed (for example a helper that rejects an unsigned app).
+    static func locate() async -> Lookup {
         await XPCHelperClient.shared.fetchT3Server()
     }
 

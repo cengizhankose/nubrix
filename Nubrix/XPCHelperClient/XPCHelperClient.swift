@@ -296,7 +296,7 @@ final class XPCHelperClient: NSObject {
 
     // MARK: - T3 Code
 
-    nonisolated func fetchT3Server() async -> T3Server? {
+    nonisolated func fetchT3Server() async -> T3Server.Lookup {
         do {
             let service = await MainActor.run {
                 ensureRemoteService()
@@ -306,9 +306,9 @@ final class XPCHelperClient: NSObject {
                     continuation.resume(returning: data)
                 }
             }
-            return T3Server.decode(data)
+            return T3Server.decode(data).map { .running($0) } ?? .notRunning
         } catch {
-            return nil
+            return .helperUnavailable
         }
     }
 
