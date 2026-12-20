@@ -25,7 +25,7 @@ extension InboxSource {
     var isEnabled: Bool {
         let on: Bool
         switch self {
-        case .claude: on = Defaults[.claudeEnabled] && Defaults[.inboxClaudeEnabled]
+        case .claude: on = (Defaults[.claudeEnabled] || Defaults[.t3Enabled]) && Defaults[.inboxClaudeEnabled]
         case .notchctl: on = Defaults[.devEnabled] && Defaults[.inboxNotchctlEnabled]
         case .github: on = Defaults[.githubEnabled] && Defaults[.inboxGithubEnabled]
         case .system: on = Defaults[.systemNotificationsEnabled]
@@ -62,7 +62,7 @@ final class NubrixInbox: ObservableObject {
 
     private init() {
         sourceCancellable = Defaults.publisher(
-            keys: .claudeEnabled, .devEnabled, .githubEnabled, .systemNotificationsEnabled,
+            keys: .claudeEnabled, .t3Enabled, .devEnabled, .githubEnabled, .systemNotificationsEnabled,
             .inboxClaudeEnabled, .inboxNotchctlEnabled, .inboxGithubEnabled,
             .notchTabOrder, .notchHiddenTabs, .dockBadgesEnabled,
             options: []

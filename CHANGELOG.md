@@ -2,6 +2,12 @@
 
 All notable changes to Nubrix. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- T3 Code threads in the notch. Turn it on in Settings, T3 Code, and the threads of the T3 Code app on this Mac show up in the Agents tab next to your Claude Code sessions as Needs you, Working, Failed, Done or Idle, with the same banners and notifications. Click a thread to open it in T3 Code. Nubrix only reads them with a read-only token and never answers or approves anything in T3.
+
 ## [0.6.2] - 2026-12-14
 
 ### Fixed

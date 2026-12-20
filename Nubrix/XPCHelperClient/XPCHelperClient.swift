@@ -294,6 +294,40 @@ final class XPCHelperClient: NSObject {
         }
     }
 
+    // MARK: - T3 Code
+
+    nonisolated func fetchT3Server() async -> T3Server? {
+        do {
+            let service = await MainActor.run {
+                ensureRemoteService()
+            }
+            let data: Data = try await service.withContinuation { service, continuation in
+                service.fetchT3Server { data in
+                    continuation.resume(returning: data)
+                }
+            }
+            return T3Server.decode(data)
+        } catch {
+            return nil
+        }
+    }
+
+    nonisolated func issueT3Token() async -> Result<String, T3TokenIssuer.Failure> {
+        do {
+            let service = await MainActor.run {
+                ensureRemoteService()
+            }
+            let data: Data = try await service.withContinuation { service, continuation in
+                service.issueT3Token { data in
+                    continuation.resume(returning: data)
+                }
+            }
+            return T3TokenIssuer.decode(data)
+        } catch {
+            return .failure(.helperUnavailable)
+        }
+    }
+
     nonisolated func fetchSystemNotifications(after cursor: Int64, allowedApps: [String]) async -> SystemNotificationFetch {
         do {
             let service = await MainActor.run {

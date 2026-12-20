@@ -218,6 +218,12 @@ struct ContentView: View {
                         } else if vm.notchState == .closed, let alert = everyday.banner {
                             coordinator.currentView = alert.opensControls && NotchTabLayout.shared.isVisible(.controls) ? .controls : .home
                             everyday.dismissBanner()
+                        } else if vm.notchState == .closed, let banner = agentActivity.banner,
+                                  case .t3(let ref)? = agents.session(banner.sessionID)?.origin, T3ThreadOpener.isAllowed {
+                            T3ThreadOpener.open(ref)
+                            agents.dismissBanner()
+                            inbox.markRead(.claude)
+                            return
                         } else if vm.notchState == .closed, let banner = agentActivity.banner, let session = agents.session(banner.sessionID),
                                   AgentSessionOpener.canOpen(session.source) {
                             AgentSessionOpener.open(session.source, cwd: session.cwd)

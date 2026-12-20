@@ -10,6 +10,7 @@ struct NotchTabSettings: View {
     @Default(.systemNotificationsEnabled) private var notificationsEnabled
     @Default(.dockBadgesEnabled) private var badgesEnabled
     @Default(.claudeEnabled) private var claudeEnabled
+    @Default(.t3Enabled) private var t3Enabled
     @Default(.notchHiddenTabs) private var hiddenTabs
 
     var body: some View {
@@ -81,7 +82,7 @@ struct NotchTabSettings: View {
         case .home, .controls: return true
         case .shelf: return shelfEnabled
         case .vitrin: return vitrinEnabled
-        case .agents: return claudeEnabled
+        case .agents: return claudeEnabled || t3Enabled
         case .dev: return devEnabled
         case .notifications: return notificationsEnabled || badgesEnabled
         }

@@ -154,6 +154,7 @@ See which session is waiting for you without checking every tab.
 - A context bar and token count show how full each session is.
 - With GitHub connected, a chip shows your PR for the session's branch and its CI result. Click the chip to open the PR.
 - Works with the Claude Code CLI, the Claude desktop app and the VS Code extension.
+- Optionally shows your [T3 Code](docs/nubrix/T3-CODE.md) threads in the same list, read-only, and opens them in T3 Code on click.
 
 ### Approve permission requests from the notch
 
