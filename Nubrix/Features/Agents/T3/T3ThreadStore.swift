@@ -8,6 +8,7 @@ final class T3ThreadStore: ObservableObject {
     static let pollInterval: TimeInterval = 4
     static let probeInterval: TimeInterval = 15
     static let reissueGap: TimeInterval = 5 * 60
+    static let failureLimit = 2
 
     @Published private(set) var status: T3ConnectionStatus = .off
 
@@ -15,6 +16,7 @@ final class T3ThreadStore: ObservableObject {
     private let tokens = T3TokenStore()
     private var token: T3StoredToken?
     private var needsReconnect = false
+    private var failures = 0
     private var lastIssueAt: Date?
     private var lastIssueFailure: String?
     private var loop: Task<Void, Never>?
@@ -40,6 +42,7 @@ final class T3ThreadStore: ObservableObject {
         guard isEnabled else { return }
         token = nil
         needsReconnect = false
+        failures = 0
         lastIssueAt = nil
         lastIssueFailure = nil
         status = .connecting
@@ -57,6 +60,7 @@ final class T3ThreadStore: ObservableObject {
         loop = nil
         token = nil
         needsReconnect = false
+        failures = 0
         lastIssueAt = nil
         lastIssueFailure = nil
         let tokens = tokens
@@ -88,6 +92,7 @@ final class T3ThreadStore: ObservableObject {
             server = found
         case let lookup:
             guard !Task.isCancelled, isEnabled else { return Self.probeInterval }
+            failures = 0
             AgentSessionStore.shared.syncT3([])
             status = lookup == .notRunning ? .notRunning : .failed(T3TokenIssuer.Failure.helperUnavailable.message)
             return Self.probeInterval
@@ -104,11 +109,13 @@ final class T3ThreadStore: ObservableObject {
             let sessions = try await client.sessions(server: server, token: token.token)
             guard !Task.isCancelled, isEnabled else { return Self.pollInterval }
             AgentSessionStore.shared.syncT3(sessions)
+            failures = 0
             status = .connected(threads: sessions.count)
             return Self.pollInterval
         } catch T3ClientFailure.unauthorized {
             guard !Task.isCancelled else { return Self.pollInterval }
             self.token = nil
+            failures = 0
             if T3TokenIssuer.isNearExpiry(issuedAt: token.issuedAt, now: Date()) {
                 let tokens = tokens
                 await Task.detached { tokens.delete() }.value
@@ -120,6 +127,8 @@ final class T3ThreadStore: ObservableObject {
             return Self.probeInterval
         } catch {
             guard !Task.isCancelled else { return Self.pollInterval }
+            failures += 1
+            if failures >= Self.failureLimit { AgentSessionStore.shared.syncT3([]) }
             status = .failed((error as? T3ClientFailure ?? .network).message)
             return Self.pollInterval
         }
