@@ -233,7 +233,7 @@ struct AgentSessionRow: View {
         .onHover { hovering = $0 }
         .onTapGesture {
             if case .t3(let ref) = session.origin {
-                if T3ThreadOpener.isAllowed { T3ThreadOpener.open(ref) }
+                if T3ThreadOpener.canOpen { T3ThreadOpener.open(ref) }
             } else {
                 AgentSessionOpener.open(session.source, cwd: session.cwd)
             }

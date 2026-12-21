@@ -14,7 +14,7 @@ extension InboxSource {
 
     var title: String {
         switch self {
-        case .claude: return "Claude Code"
+        case .claude: return Defaults[.t3Enabled] ? "Agents" : "Claude Code"
         case .notchctl: return "notchctl"
         case .github: return "GitHub"
         case .system: return "Notifications"

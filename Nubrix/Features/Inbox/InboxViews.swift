@@ -93,7 +93,7 @@ struct InboxSettings: View {
 
             Section {
                 Defaults.Toggle(key: .inboxClaudeEnabled) {
-                    Text("Claude Code")
+                    Text(t3Master ? "Agents" : "Claude Code")
                 }
                 .disabled(!claudeMaster && !t3Master)
                 Defaults.Toggle(key: .inboxNotchctlEnabled) {

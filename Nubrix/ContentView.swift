@@ -219,7 +219,7 @@ struct ContentView: View {
                             coordinator.currentView = alert.opensControls && NotchTabLayout.shared.isVisible(.controls) ? .controls : .home
                             everyday.dismissBanner()
                         } else if vm.notchState == .closed, let banner = agentActivity.banner,
-                                  case .t3(let ref)? = agents.session(banner.sessionID)?.origin, T3ThreadOpener.isAllowed {
+                                  case .t3(let ref)? = agents.session(banner.sessionID)?.origin, T3ThreadOpener.canOpen {
                             T3ThreadOpener.open(ref)
                             agents.dismissBanner()
                             inbox.markRead(.claude)
