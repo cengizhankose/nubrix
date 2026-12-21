@@ -2,6 +2,12 @@
 
 All notable changes to Nubrix. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [0.7.1] - 2026-12-21
+
+### Fixed
+
+- The What's New window had no notes for 0.7.0, so it did not open after the update, and Settings, About still showed the 0.6.0 notes. It now covers T3 Code threads, Copy text, the Animation duration slider and the centered cutout, and opens once after updating to 0.7.1, also for anyone who already updated to 0.7.0.
+
 ## [0.7.0] - 2026-12-21
 
 ### Added
@@ -263,6 +269,7 @@ The first public release. Ad-hoc signed and not notarized, so macOS asks you to 
 - The app runs in the macOS sandbox. The event server listens on loopback only with a random token, and the hooks verify Nubrix with an HMAC challenge.
 - The auto-updater from the upstream project was removed.
 
+[0.7.1]: https://github.com/murathanbakti/nubrix/releases/tag/v0.7.1
 [0.7.0]: https://github.com/murathanbakti/nubrix/releases/tag/v0.7.0
 [0.6.2]: https://github.com/murathanbakti/nubrix/releases/tag/v0.6.2
 [0.6.1]: https://github.com/murathanbakti/nubrix/releases/tag/v0.6.1

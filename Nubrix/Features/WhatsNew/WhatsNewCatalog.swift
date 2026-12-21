@@ -60,6 +60,29 @@ enum WhatsNewCatalog {
             footer: "It's off until you pick a mode, and it needs Accessibility for Nubrix.",
             actionTab: .mouse,
             actionTitle: "Open Mouse Settings"),
+        "0.7.1": WhatsNewNotes(
+            title: "What's new in Nubrix 0.7.1",
+            items: [
+                WhatsNewItem(
+                    symbol: "bubble.left.and.text.bubble.right",
+                    title: "T3 Code threads in the notch",
+                    body: "Turn it on in Settings, T3 Code, and your T3 Code threads join your Claude Code sessions in the Agents tab, with the same banners. Click one to open it in T3 Code."),
+                WhatsNewItem(
+                    symbol: "text.viewfinder",
+                    title: "Copy text from images",
+                    body: "Right-click a screenshot or copied image in Vitrin and choose Copy text. The text is read on your Mac and never leaves it."),
+                WhatsNewItem(
+                    symbol: "speedometer",
+                    title: "Animation duration",
+                    body: "A new slider in Settings, Appearance makes the notch open, close and switch tabs faster or slower, from 0.5× to 2×."),
+                WhatsNewItem(
+                    symbol: "camera.metering.center.weighted",
+                    title: "Centered with many tabs",
+                    body: "With six or more tabs, the black cutout in the open notch now stays centered on the camera."),
+            ],
+            footer: "T3 Code stays off until you turn it on, and Nubrix only reads your threads. 1× keeps the notch's current timing.",
+            actionTab: .t3Code,
+            actionTitle: "Open T3 Code Settings"),
     ]
 
     static func notes(for version: String) -> WhatsNewNotes? { notes[version] }

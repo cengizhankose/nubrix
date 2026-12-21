@@ -57,6 +57,21 @@ final class WhatsNewTests: XCTestCase {
         XCTAssertNil(WhatsNewCatalog.latestNotes(upTo: "0.6.0", after: "0.6.0"))
     }
 
+    func testCatalogHasT3EntryForSevenOhOne() throws {
+        let notes = try XCTUnwrap(WhatsNewCatalog.notes(for: "0.7.1"))
+        XCTAssertEqual(notes.title, "What's new in Nubrix 0.7.1")
+        XCTAssertEqual(notes.items.count, 4)
+        XCTAssertEqual(notes.actionTab, .t3Code)
+        XCTAssertEqual(notes.actionTitle, "Open T3 Code Settings")
+    }
+
+    func testUpdatingToSevenOhOneShowsTheNotesEvenAfterSevenOh() {
+        XCTAssertEqual(WhatsNewCatalog.latestNotes(upTo: "0.7.1", after: "0.7.0")?.actionTab, .t3Code)
+        XCTAssertEqual(WhatsNewCatalog.latestNotes(upTo: "0.7.1", after: "0.6.2")?.actionTab, .t3Code)
+        XCTAssertNil(WhatsNewCatalog.latestNotes(upTo: "0.7.1", after: "0.7.1"))
+        XCTAssertEqual(WhatsNewCatalog.latestNotes(upTo: "0.7.0", after: nil)?.actionTab, .mouse)
+    }
+
     func testFiveFiveStillGetsTheThemeNotes() {
         XCTAssertEqual(WhatsNewCatalog.latestNotes(upTo: "0.5.5", after: "0.4.0")?.actionTab, .theme)
     }
