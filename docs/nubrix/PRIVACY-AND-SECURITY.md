@@ -40,7 +40,7 @@ See [Why sealed copies](CLAUDE-CODE.md#why-sealed-copies). Nothing edits `~/.cla
 
 ## Vitrin
 
-History is a SQLite database with image files beside it, stored in the app container (`~/Library/Containers/dev.nubrix.app/Data/Library/Application Support/Nubrix/Vitrin`) with 0600/0700 permissions and excluded from backup. Debug builds use a separate `Vitrin-Debug` folder with a key file, so they never read or change the release history or its keychain item. The Vitrin panel is hidden from screen sharing and recording by default (Settings, Vitrin). The secret guard is a heuristic: it reduces the chance of storing a credential but cannot catch everything; use excluded apps and the capture toggles, and clear the history from Settings, Vitrin when needed.
+History is a SQLite database with image files beside it, stored in the app container (`~/Library/Containers/dev.nubrix.app/Data/Library/Application Support/Nubrix/Vitrin`) with 0600/0700 permissions and excluded from backup. Debug builds use a separate `Vitrin-Debug` folder with a key file, so they never read or change the release history or its keychain item. The Vitrin panel is hidden from screen sharing and recording by default (Settings, Vitrin). Copy text reads the text in an image clip on your Mac with Apple's Vision framework and puts it only on the clipboard: it is never stored, and text that looks like a credential is marked as concealed so clipboard managers skip it. The secret guard is a heuristic: it reduces the chance of storing a credential but cannot catch everything; use excluded apps and the capture toggles, and clear the history from Settings, Vitrin when needed.
 
 ### Encryption
 
