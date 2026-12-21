@@ -2,7 +2,7 @@ import Defaults
 import SwiftUI
 
 extension Defaults.Keys {
-    /// Multiplies how long the notch takes to open, close and resize. 1 keeps the built-in timing.
+    /// Multiplies how long the notch takes to open, close and switch tabs. 1 keeps the built-in timing.
     static let notchAnimationScale = Key<Double>("notchAnimationScale", default: 1)
 }
 

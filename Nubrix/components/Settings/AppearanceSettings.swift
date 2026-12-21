@@ -176,7 +176,7 @@ struct AppearanceSettings: View {
         } header: {
             Text("Notch")
         } footer: {
-            SettingsFooter("How long the notch takes to open, close and resize. 1× is the default; higher is slower.")
+            SettingsFooter("How long the notch takes to open, close and switch tabs. Banners and HUDs keep their own speed. 1× is the default; higher is slower.")
         }
     }
 
