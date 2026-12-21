@@ -66,7 +66,7 @@ class NubrixViewModel: NSObject, ObservableObject {
                 guard let self, self.notchState == .open else { return }
                 let size = openNotchSize(for: self.coordinator.currentView)
                 guard size != self.notchSize else { return }
-                withAnimation(.spring(response: 0.42, dampingFraction: 0.8)) { self.notchSize = size }
+                withAnimation(.spring(response: 0.42, dampingFraction: 0.8).notchScaled()) { self.notchSize = size }
             }
             .store(in: &cancellables)
 

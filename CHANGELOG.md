@@ -4,6 +4,10 @@ All notable changes to Nubrix. The format follows [Keep a Changelog](https://kee
 
 ## [Unreleased]
 
+### Added
+
+- An Animation duration slider in Settings, Appearance, Notch. It makes the notch open, close and switch tabs faster or slower, from 0.5× to 2×. The default, 1×, keeps the current timing. Panels that open from the notch follow the same setting. Banners and HUDs keep their own speed.
+
 ### Fixed
 
 - With six or more tabs in the open notch, the black cutout in the middle of the header sat to the right of the camera housing (about 22 points on a 16-inch MacBook Pro). The tab bar was wider than its half of the header and pushed the cutout over. Both sides of the header now always get the same width, and the tab bar tightens its spacing until it fits, so the cutout stays centered on the camera on every screen size.

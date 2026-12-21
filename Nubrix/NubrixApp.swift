@@ -306,7 +306,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                     MainActor.assumeIsolated { apply(target) }
                 } else {
                     shrinkTask = Task { @MainActor in
-                        try? await Task.sleep(for: .milliseconds(700))
+                        try? await Task.sleep(for: .seconds(0.7 * NotchAnimation.scale))
                         guard !Task.isCancelled else { return }
                         apply(target)
                     }
