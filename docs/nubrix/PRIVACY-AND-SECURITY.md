@@ -17,6 +17,7 @@ The complete list:
 - Artwork URLs supplied by Spotify or YouTube Music are fetched to show the cover.
 - `localhost:26538`, the local API of the YouTube Music desktop app, when that controller is used.
 - The `claude` command-line tool, run by the helper to read your plan usage (see [Usage, context and cost](CLAUDE-CODE.md#usage-context-and-cost)); Claude itself talks to Anthropic as it always does. Turn it off in Settings, Claude Code.
+- `127.0.0.1` on the port of the local T3 Code server, every 4 seconds while T3 Code threads are on (off by default; see [T3 Code threads](T3-CODE.md)). Each request carries a read-only token, follows no redirect and uses no proxy. To find the server and get the token, the helper reads `server-runtime.json` and `environment-id` in `~/.t3/userdata` and runs `~/.t3/bin/t3 auth session issue`; see [T3 Code token](#t3-code-token).
 
 ## Permissions
 
@@ -24,7 +25,7 @@ Nubrix asks for nothing at launch. Each permission is asked the first time you u
 
 ## Sandbox and helper split
 
-The app is sandboxed. The only unsandboxed part is the small XPC service `NubrixHelper`, used for Accessibility-based key handling (the Accessibility grant is recorded under "Nubrix", not the helper), brightness, the `claude /usage` probe and, when turned on, the read-only reader of the macOS notification database. The app can read `~/.config/nubrix/` (the sealed hook scripts) but cannot write there, so it cannot change what Claude Code runs; its only writable config location is `~/.config/nubrix-run/`.
+The app is sandboxed. The only unsandboxed part is the small XPC service `NubrixHelper`, used for Accessibility-based key handling (the Accessibility grant is recorded under "Nubrix", not the helper), brightness, the `claude /usage` probe and, when turned on, the read-only reader of the macOS notification database and the T3 Code reader (it reads T3's runtime files in `~/.t3/userdata` and runs `~/.t3/bin/t3` to issue a read-only token). The app can read `~/.config/nubrix/` (the sealed hook scripts) but cannot write there, so it cannot change what Claude Code runs; its only writable config location is `~/.config/nubrix-run/`.
 
 The app has one mach-lookup temporary exception (`dev.nubrix.app-spks` and `-spki`) so it can talk to Sparkle's installer. That installer (`Installer.xpc`, which starts `Autoupdate` and `Updater.app`) runs outside the sandbox only to replace the app bundle after you accept an update. Sparkle's Downloader service is removed from the bundle, because Nubrix has the network client entitlement and downloads itself. `NubrixHelper` no longer has the `isHomebrewInstall` method.
 
@@ -85,6 +86,10 @@ On macOS 15.4 and later Vitrin respects "Paste from Other Apps": with "Ask" it d
 ## GitHub token
 
 Kept in the macOS Keychain only and sent only to `api.github.com`. Nubrix only sends read requests; Settings asks you to create the token read-only and limited to the repositories you choose, which GitHub then enforces.
+
+## T3 Code token
+
+Off until you turn on T3 Code threads in Settings, T3 Code. The helper then runs `~/.t3/bin/t3 auth session issue --scope orchestration:read --ttl 30d --label Nubrix`. The token can only read threads and lasts 30 days. It is kept in the macOS Keychain (`dev.nubrix.t3`) with the time it was issued and is sent only to the T3 Code server on `127.0.0.1`. If T3 Code rejects it, Nubrix issues nothing until you press Reconnect, except once when the token is in its last day. Turning the feature off deletes it from the Keychain; revoke the session in T3 Code with `t3 auth session revoke`. Thread titles, branches and the latest message of each thread stay on your Mac. See [T3 Code threads](T3-CODE.md#token).
 
 ## Mirror
 

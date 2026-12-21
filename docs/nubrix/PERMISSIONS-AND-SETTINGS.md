@@ -54,11 +54,12 @@ Open Settings from the menu bar icon or, if enabled, the settings icon in the op
 
 **Developer**
 
-These three are off on a new install. Switch on "I write code" during onboarding, or each one here. Installs from before 0.3 keep what they had.
+These are off on a new install. Switch on "I write code" during onboarding to turn on Claude Code, GitHub and Dev, or turn each one on here. T3 Code is turned on only here. Installs from before 0.3 keep what they had.
 
 | Tab | What it controls |
 |---|---|
 | Claude Code | Claude Code integration switch, approving permissions from the notch, opening sessions, Home usage card, plan usage, and the hook installer command (built from where Nubrix is installed) with a Copy button |
+| T3 Code | T3 Code threads switch, opening a thread in T3 Code on click, connection status and Reconnect (issues a new read-only token) |
 | GitHub | GitHub integration switch, token, watched repositories, notification toggles |
 | Dev | Dev tab switch (also notchctl), which localhost ports are watched, the notchctl install command |
 
