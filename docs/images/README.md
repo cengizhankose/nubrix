@@ -26,6 +26,16 @@ The README and docs images and animations are rendered from HTML mockups in [`mo
 | `approve.gif` | `../videos/approve.mp4` | `motion/approve.html` | Claude working in the closed notch, a Bash permission card for `npm test`, a click on Allow, then the Done banner |
 | `sessions.gif` | `../videos/sessions.mp4` | `motion/sessions.html` | The pointer opens the notch on the Claude tab, moves over the sessions and clicks the one that needs you |
 | `notchctl.gif` | `../videos/notchctl.mp4` | `motion/notchctl.html` | A terminal runs `npm test && notchctl notify ...` and the closed notch shows the Tests passed banner |
+| `tour.gif` | `../videos/tour.mp4` | `motion/tour.html` | The notch opens and the pointer clicks through all seven tabs |
+| `tabs.gif` | `../videos/tabs.mp4` | `motion/tabs.html` | Settings, Tabs: a tab dragged to the top and one hidden, with the notch tab bar following, then Restore defaults |
+| `vitrin.gif` | `../videos/vitrin.mp4` | `motion/vitrin.html` | A copied JSON response lands in the Vitrin tab, a Text filter and Copy pretty JSON from the card's menu |
+| `dev.gif` | `../videos/dev.mp4` | `motion/dev.html` | A GitHub review request banner, then the Dev tab on GitHub, Servers (a port copied) and Notifications |
+| `notifications.gif` | `../videos/notifications.mp4` | `motion/notifications.html` | WhatsApp and Slack banners on the closed notch, then the Notifications tab filtered to WhatsApp |
+| `shelf.gif` | `../videos/shelf.mp4` | `motion/shelf.html` | A file dragged onto the notch lands in the shelf, and a photo dropped on AirDrop |
+| `controls.gif` | `../videos/controls.mp4` | `motion/controls.html` | Mute and unmute, the volume slider dragged, and AirPods Pro picked as the sound output |
+| `music.gif` | `../videos/music.mp4` | `motion/music.html` | The closed-notch music activity, the volume HUD and the open player with a moving lyric line |
+| `calendar.gif` | `../videos/calendar.mp4` | `motion/calendar.html` | The meeting countdown, the meeting card with Join on Home, and the calendar sheet with a day picked |
+| `alerts.gif` | `../videos/alerts.mp4` | `motion/alerts.html` | Everyday banners in turn: AirPods battery, sound output, a drive and screen sharing |
 
 ## Rendering
 

@@ -155,7 +155,14 @@ The event hooks are asynchronous, time out quickly and always exit 0, so they ne
 
 ## Features
 
-The short version. Every feature with its screenshots and details: [docs/nubrix/FEATURES.md](docs/nubrix/FEATURES.md).
+The short version. Every feature with its animations and details: [docs/nubrix/FEATURES.md](docs/nubrix/FEATURES.md).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/home.png">
+    <img src="docs/images/tour.gif" alt="Animation: the closed notch opens on Home and the pointer clicks through all seven tabs, Home, Controls, Shelf, Vitrin, Claude, Dev and Notifications, then the notch closes" width="100%">
+  </picture>
+</p>
 
 **Claude Code**
 
@@ -171,6 +178,17 @@ The short version. Every feature with its screenshots and details: [docs/nubrix/
 - **Dev tab and `notchctl`.** Listening localhost ports, and a banner from any script: `gh run watch && notchctl notify "CI green"`.
 - **GitHub.** PRs waiting for your review, your open PRs with CI and conflicts, recent Actions runs, and banners when they change. Read-only token, kept in the Keychain.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/vitrin.png">
+    <img src="docs/images/vitrin.gif" alt="Animation: a JSON response is copied in a terminal, the notch opens on the Vitrin tab with the new JSON card at the front, and the pointer filters by Text and picks Copy pretty JSON from the card's menu" width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/dev-servers.png">
+    <img src="docs/images/dev.gif" alt="Animation: a GitHub review request banner on the closed notch, then the Dev tab switching from GitHub to Servers, where a click copies the Postgres address, and on to the notchctl notifications" width="49%">
+  </picture>
+</p>
+
 **Every day**
 
 - **Notifications from other apps** such as WhatsApp, Slack or Mail, grouped by conversation. Optional and off by default.
@@ -181,10 +199,40 @@ The short version. Every feature with its screenshots and details: [docs/nubrix/
 - **Make it yours.** Reorder or hide tabs, and switch off any feature you don't want.
 
 <p align="center">
-  <img src="docs/images/notchctl.gif" alt="Animation: a terminal runs npm test followed by notchctl notify, the tests pass and the closed notch shows a green Tests passed banner for acme-api" width="49%">
-  <img src="docs/images/vitrin.png" alt="The Vitrin tab with filter chips and cards for a screenshot, pinned JSON with its actions menu, a link, a Swift snippet and a color" width="49%">
-  <img src="docs/images/dev-github.png" alt="The Dev tab on the GitHub switch with review requests, my PRs and recent Actions runs" width="49%">
-  <img src="docs/images/controls.png" alt="The Controls tab with quick toggles, capsule sliders for volume, brightness and keyboard light, a screen sharing banner and a device switcher" width="49%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/notifications.png">
+    <img src="docs/images/notifications.gif" alt="Animation: a WhatsApp and then a Slack banner arrive on the closed notch, the notch opens on the Notifications tab grouped by conversation, and the pointer filters to WhatsApp" width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/controls.png">
+    <img src="docs/images/controls.gif" alt="Animation: on the Controls tab the pointer mutes and unmutes sound, drags the volume slider down and picks AirPods Pro as the sound output" width="49%">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/calendar.png">
+    <img src="docs/images/calendar.gif" alt="Animation: a countdown to the next meeting on the closed notch, the Home tab with the meeting card and its Join button, then the calendar sheet, where picking the 12th shows that day's events" width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/music.png">
+    <img src="docs/images/music.gif" alt="Animation: the closed-notch music activity with a moving visualizer, the volume HUD, then the open player with the progress bar and the synced lyric line moving" width="49%">
+  </picture>
+</p>
+
+<p align="center">
+  <img src="docs/images/alerts.gif" alt="Animation: the closed notch shows everyday banners in turn: AirPods Pro at 85%, sound output switched to Bluetooth, a drive named Backup SSD, and screen sharing" width="100%">
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/shelf.png">
+    <img src="docs/images/shelf.gif" alt="Animation: a zip file dragged onto the notch lands in the Shelf tab next to three other files, then a photo dropped on the AirDrop zone starts sharing" width="49%">
+  </picture>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/tabs.png">
+    <img src="docs/images/tabs.gif" alt="Animation: in Settings, Tabs, Claude is dragged to the top of the list and Shelf is switched off while the notch tab bar follows, then Restore defaults puts it back" width="49%">
+  </picture>
 </p>
 
 ## Building and contributing

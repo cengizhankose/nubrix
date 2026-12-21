@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nubrix motion: music</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="motion-kit.css">
+<style>
+  .mx-art20 { width: 20px; height: 20px; border-radius: 4px; overflow: hidden; flex: none; }
+  .mx-art20 svg { width: 100%; height: 100%; }
+  .mx-vis { width: 20px; height: 20px; flex: none; display: flex; align-items: center; justify-content: center; }
+  .mx-hud-l { width: 89px; display: flex; align-items: center; gap: 5px; flex: none; color: #fff; }
+  .mx-hud-l .ic { width: 20px; height: 15px; display: flex; align-items: center; }
+  .mx-hud-l .t { font-size: 11px; font-weight: 500; white-space: nowrap; }
+  .mx-hud-r { width: 89px; display: flex; align-items: center; gap: 8px; flex: none; }
+  .mx-bar { flex: 1; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .24); overflow: hidden; }
+  .mx-bar > i { display: block; height: 100%; background: #fff; border-radius: 3px; }
+  .mx-pct { width: 26px; text-align: right; font-size: 10px; font-weight: 500; color: var(--gray); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .lyr { position: relative; height: 14px; }
+  .lyr span { position: absolute; left: 0; top: 0; font-size: 11px; line-height: 14px; color: var(--gray); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene" style="--W:1600px;--H:560px;--s:1.8">
+  <div class="desk"></div>
+  <div class="stage">
+    <div class="menubar"><div class="left"><span class="dot"></span><span class="app">Finder</span></div><div class="right"><span>Mon&nbsp;&nbsp;09:41</span></div></div>
+    <div class="notch closed" id="notch">
+      <div class="notch-body">
+        <div class="layer" id="live" style="width:263px;padding:0 14px">
+          <div class="row live">
+            <div class="mx-art20"><svg viewBox="0 0 128 128" data-art="c1"></svg></div>
+            <div style="width:179px;flex:none"></div>
+            <div class="mx-vis">
+              <svg width="16" height="14" viewBox="0 0 16 14">
+                <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff86ab"/><stop offset="1" stop-color="#ff6f9c"/></linearGradient></defs>
+                <g fill="url(#vg)" id="vbars"></g>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="layer" id="hud" style="width:385px;padding:0 14px">
+          <div class="row">
+            <div class="mx-hud-l">
+              <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M3.2 9.6c0-.6.4-1 1-1h2.6l4.6-4c.7-.6 1.7-.1 1.7.8v13.2c0 .9-1 1.4-1.7.8l-4.6-4H4.2c-.6 0-1-.4-1-1z" fill="currentColor"/><path d="M16.2 8.8a4.9 4.9 0 0 1 0 6.4M19 6a8.9 8.9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="t">Volume</span>
+            </div>
+            <div style="width:179px;flex:none"></div>
+            <div class="mx-hud-r"><div class="mx-bar"><i id="hbar" style="width:62%"></i></div><span class="mx-pct" id="hpct">62%</span></div>
+          </div>
+        </div>
+        <div class="layer" id="player" style="width:640px;padding:0 31px 12px">
+          <div class="nx-header">
+            <div class="nx-left">
+              <div class="tabs">
+                <div class="tab sel"><i data-icon="house" data-size="15"></i></div>
+                <div class="tab"><i data-icon="tray" data-size="15"></i></div>
+                <div class="tab"><i data-icon="stack" data-size="15"></i></div>
+                <div class="tab"><i data-icon="sparkle" data-size="15"></i></div>
+                <div class="tab"><i data-icon="terminal" data-size="15"></i></div>
+              </div>
+            </div>
+            <div class="nx-gap"></div>
+            <div class="nx-right">
+              <div class="date-pill">Mon 2</div>
+              <div class="round-btn"><i data-icon="gear" data-size="16"></i></div>
+              <div class="battery-pct"><span class="pct">64%</span>
+                <div class="battery"><svg width="31" height="15" viewBox="0 0 31 15"><rect x=".5" y=".5" width="27" height="14" rx="4.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M29 5v5c1-.3 1.7-1.2 1.7-2.5S30 5.3 29 5z" fill="#fff" fill-opacity=".5"/><rect x="2" y="2.9" width="15.4" height="9.25" rx="2.5" fill="#fff"/></svg></div>
+              </div>
+            </div>
+          </div>
+          <div class="nx-content">
+            <div class="home-row">
+              <div class="music" style="width:100%">
+                <div class="art-wrap">
+                  <div class="art-glow"><svg viewBox="0 0 128 128" data-art="g"></svg></div>
+                  <div class="art"><svg viewBox="0 0 128 128" data-art="o"></svg></div>
+                  <div class="app-badge"><i data-icon="note" data-size="17"></i></div>
+                </div>
+                <div class="controls" style="flex:1;width:auto">
+                  <div class="song-area">
+                    <div class="song-title">Night Drive</div>
+                    <div class="song-artist" style="color:#ff6f9c">Lumen Coast</div>
+                    <div class="lyr" id="lyr"><span>Taillights paint the road in gold</span><span>City hum beneath the glow</span><span>We keep drifting, never slow</span></div>
+                    <div class="slider-block">
+                      <div class="slider-inner">
+                        <div class="progress-row"><div class="progress"><i id="prog" style="width:37%"></i></div></div>
+                        <div class="times" style="color:#ff6f9c"><span id="tcur">1:24</span><span>3:47</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="slots">
+                    <div class="hover-btn"><i data-icon="backward" data-size="16"></i></div>
+                    <div class="hover-btn large"><i data-icon="pause" data-size="26"></i></div>
+                    <div class="hover-btn"><i data-icon="forward" data-size="16"></i></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="motion-kit.js"></script>
+<script>
+  function mxArt(p) {
+    return '' +
+    '<defs>' +
+      '<linearGradient id="' + p + 'sky" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#150a3a"/><stop offset=".45" stop-color="#5a1c86"/>' +
+        '<stop offset=".72" stop-color="#e0407c"/><stop offset="1" stop-color="#ff9a52"/>' +
+      '</linearGradient>' +
+      '<linearGradient id="' + p + 'sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient>' +
+      '<mask id="' + p + 'slits"><rect width="128" height="128" fill="#fff"/>' +
+        '<rect x="0" y="70" width="128" height="1.6" fill="#000"/><rect x="0" y="77" width="128" height="2.4" fill="#000"/>' +
+        '<rect x="0" y="84" width="128" height="3.2" fill="#000"/><rect x="0" y="91" width="128" height="4" fill="#000"/></mask>' +
+    '</defs>' +
+    '<rect width="128" height="128" fill="url(#' + p + 'sky)"/>' +
+    '<g fill="#fff" opacity=".8"><circle cx="18" cy="16" r=".9"/><circle cx="44" cy="9" r=".7"/><circle cx="96" cy="14" r="1"/><circle cx="112" cy="30" r=".7"/><circle cx="28" cy="36" r=".6"/><circle cx="80" cy="26" r=".6"/></g>' +
+    '<circle cx="64" cy="76" r="30" fill="url(#' + p + 'sun)" mask="url(#' + p + 'slits)"/>' +
+    '<path d="M0 96 L24 84 L44 94 L70 80 L98 94 L128 86 V128 H0Z" fill="#1b0f33"/>' +
+    '<path d="M0 108 L128 100 V128 H0Z" fill="#0d0620"/>' +
+    '<path d="M60 128 L63 101 H65 L68 128Z" fill="#ff7aa8" opacity=".55"/>';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-art]'), function (el) {
+    el.innerHTML = mxArt(el.getAttribute('data-art') + '_');
+  });
+</script>
+<script>
+(function () {
+  var M = window.Motion, N = window.Nubrix;
+  var scene = document.getElementById('scene'), notch = document.getElementById('notch');
+  var live = document.getElementById('live'), hud = document.getElementById('hud'), player = document.getElementById('player');
+  var vbars = document.getElementById('vbars'), hbar = document.getElementById('hbar'), hpct = document.getElementById('hpct');
+  var prog = document.getElementById('prog'), tcur = document.getElementById('tcur');
+  var lyr = Array.prototype.slice.call(document.querySelectorAll('#lyr span'));
+  var cursor = M.makeCursor(scene);
+  var PH = 0;
+  var PER = [0.93, 1.21, 0.78, 1.37], PHS = [0.0, 1.7, 3.1, 4.6];
+
+  function init() {
+    N.hydrate();
+    PH = player.offsetHeight;
+    M.setNotch(notch, 640, PH, 19, 24);
+    player.style.opacity = 1;
+  }
+
+  function bars(t) {
+    var h = '';
+    for (var i = 0; i < 4; i++) {
+      var a = Math.sin(2 * Math.PI * t / PER[i] + PHS[i]);
+      var b = Math.sin(2 * Math.PI * t / (PER[i] * 2.3) + PHS[i] * 1.7);
+      var k = 0.35 + 0.65 * M.clamp(0.5 + 0.34 * a + 0.2 * b, 0, 1);
+      var bh = 14 * k;
+      h += '<rect x="' + (i * 4) + '" y="' + (7 - bh / 2).toFixed(2) + '" width="2" height="' + bh.toFixed(2) + '" rx="1"/>';
+    }
+    vbars.innerHTML = h;
+  }
+
+  var STEPS = [
+    { at: 1.4, kind: 'spring', to: { w: 385, h: 32 } },
+    { at: 3.7, dur: 0.42, to: { w: 263, h: 32 } },
+    { at: 5.0, kind: 'spring', to: { w: 640, h: 0 } },
+    { at: 8.0, dur: 0.45, to: { w: 263, h: 32 } }
+  ];
+
+  function render(t) {
+    if (!PH) init();
+    STEPS[2].to.h = PH;
+    var s = M.track(t, { w: 263, h: 32 }, STEPS);
+    var r = M.radii(s.h, PH);
+    M.setNotch(notch, s.w, s.h, r.T, r.B);
+
+    live.style.opacity = M.win(t, -1, -0.5, 1.45, 1.58) + M.win(t, 3.85, 4.1, 4.95, 5.1) + M.win(t, 8.2, 8.5, 9.5, 10);
+    hud.style.opacity = M.win(t, 1.5, 1.72, 3.7, 3.88);
+    player.style.opacity = M.win(t, 5.05, 5.35, 7.95, 8.12);
+    bars(t);
+
+    var vol = 0.62;
+    vol = M.lerp(vol, 0.38, M.ease(M.seg(t, 1.7, 2.2)));
+    vol = M.lerp(vol, 0.74, M.ease(M.seg(t, 2.65, 3.15)));
+    hbar.style.width = (vol * 100).toFixed(2) + '%';
+    hpct.textContent = Math.round(vol * 100) + '%';
+
+    var el = 84 + Math.max(0, t - 5.0) * 3;
+    prog.style.width = (el / 227 * 100).toFixed(2) + '%';
+    tcur.textContent = Math.floor(el / 60) + ':' + ('0' + Math.floor(el % 60)).slice(-2);
+    var o0 = M.win(t, 4, 5.0, 6.3, 6.55);
+    var o1 = M.win(t, 6.3, 6.55, 7.35, 7.6);
+    var o2 = M.win(t, 7.35, 7.6, 9, 9.5);
+    [o0, o1, o2].forEach(function (o, i) { lyr[i].style.opacity = o; });
+
+    var p = M.move(t, [
+      { t: 3.9, x: 1560, y: 620 },
+      { t: 4.85, x: 800, y: 40, arc: -0.1 },
+      { t: 6.9, x: 800, y: 40 },
+      { t: 7.9, x: 1080, y: 420, arc: 0.1 }
+    ]);
+    M.placeCursor(cursor, p.x, p.y, M.win(t, 3.85, 4.0, 7.3, 7.95), 1);
+  }
+
+  window.SCENE = { width: 1600, height: 560, duration: 9.0, fps: 30, render: render };
+})();
+</script>
+</body>
+</html>

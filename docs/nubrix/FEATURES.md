@@ -2,6 +2,13 @@
 
 Every feature in detail. For the short version, see [Features](../../README.md#features) in the README. Images and animations are rendered from HTML mockups with sample data, not recorded from a running app; see [docs/images](../images/README.md).
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../images/home.png">
+    <img src="../images/tour.gif" alt="Animation: the closed notch opens on Home and the pointer clicks through all seven tabs, Home, Controls, Shelf, Vitrin, Claude, Dev and Notifications, then the notch closes" width="100%">
+  </picture>
+</p>
+
 ## Every Claude Code session at a glance
 
 See which session is waiting for you without checking every tab.
@@ -83,7 +90,10 @@ What you copy, and every new screenshot, stays within reach. Open it from its ta
 - History is encrypted on disk with AES-GCM. The key is in your login keychain, and search runs on an index that lives in memory only. [What is and is not covered](PRIVACY-AND-SECURITY.md#encryption).
 
 <p align="center">
-  <img src="../images/vitrin.png" alt="The Vitrin tab with filter chips and cards for a screenshot, pinned JSON with its actions menu, a link, a Swift snippet and a color" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../images/vitrin.png">
+    <img src="../images/vitrin.gif" alt="Animation: a JSON response is copied in a terminal, the notch opens on the Vitrin tab with the new JSON card at the front, and the pointer filters by Text and picks Copy pretty JSON from the card's menu" width="100%">
+  </picture>
 </p>
 
 <details>
@@ -108,7 +118,10 @@ What you copy, and every new screenshot, stays within reach. Open it from its ta
 ```
 
 <p align="center">
-  <img src="../images/dev-servers.png" alt="The Dev tab on the Servers switch with listening localhost ports, and on the Notifications switch with notchctl entries" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../images/dev-servers.png">
+    <img src="../images/dev.gif" alt="Animation: a GitHub review request banner on the closed notch, then the Dev tab switching from GitHub to Servers, where a click copies the Postgres address, and on to the notchctl notifications" width="100%">
+  </picture>
 </p>
 
 Styles, duration and adding it to your `PATH`: [notchctl](../../cli/README.md). `notchctl` needs the Dev tab to be on.
@@ -143,8 +156,18 @@ Optional and off by default. Pick the apps, such as WhatsApp, Slack or Mail. Nub
 - How they are read, including the private macOS interface they use: [Privacy and security](PRIVACY-AND-SECURITY.md#unread-counts-dock-badges).
 
 <p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../images/notifications.png">
+    <img src="../images/notifications.gif" alt="Animation: a WhatsApp and then a Slack banner arrive on the closed notch, the notch opens on the Notifications tab grouped by conversation, and the pointer filters to WhatsApp" width="100%">
+  </picture>
+</p>
+
+<details>
+<summary>The Notifications settings and the Full Disk Access guide</summary>
+<p align="center">
   <img src="../images/notifications.png" alt="The Notifications tab listing a WhatsApp, a Slack and a Mail notification with app filters, two closed-notch banners, and the Other apps settings next to the Full Disk Access guide" width="100%">
 </p>
+</details>
 
 ## Everyday alerts and device batteries
 
@@ -159,6 +182,10 @@ Small one-line alerts beside the notch for a few seconds. Each has its own switc
 
 None of this needs an account or leaves your Mac. [How each one is read](PRIVACY-AND-SECURITY.md#device-batteries-and-everyday-alerts).
 
+<p align="center">
+  <img src="../images/alerts.gif" alt="Animation: the closed notch shows everyday banners in turn: AirPods Pro at 85%, sound output switched to Bluetooth, a drive named Backup SSD, and screen sharing" width="100%">
+</p>
+
 ## Controls
 
 The Controls tab, next to Home, puts the everyday switches in one place. Hide it in Settings, Tabs if you do not want it.
@@ -169,7 +196,10 @@ The Controls tab, next to Home, puts the everyday switches in one place. Hide it
 - Tapping a "Sound plays on...", drive or screen sharing alert on the closed notch opens this tab.
 
 <p align="center">
-  <img src="../images/controls.png" alt="The Controls tab with quick toggles (Wi-Fi, Bluetooth, sound, microphone, mirroring), capsule sliders (volume, brightness, keyboard light), a screen sharing banner and a switcher for Wi-Fi, Bluetooth, sound outputs, inputs and drives" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../images/controls.png">
+    <img src="../images/controls.gif" alt="Animation: on the Controls tab the pointer mutes and unmutes sound, drags the volume slider down and picks AirPods Pro as the sound output" width="100%">
+  </picture>
 </p>
 
 ## Calendar, meetings and mirror
@@ -179,7 +209,10 @@ The Controls tab, next to Home, puts the everyday switches in one place. Hide it
 - Mirror opens a camera preview from the notch (Control-Option-M).
 
 <p align="center">
-  <img src="../images/calendar.png" alt="The calendar sheet with the November month grid and the day panel listing today's events" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../images/calendar.png">
+    <img src="../images/calendar.gif" alt="Animation: a countdown to the next meeting on the closed notch, the Home tab with the meeting card and its Join button, then the calendar sheet, where picking the 12th shows that day's events" width="100%">
+  </picture>
 </p>
 
 ## Music, HUDs and shelf
@@ -191,15 +224,18 @@ The everyday notch features are here too:
 - A file shelf with drag and drop and AirDrop.
 
 <p align="center">
-  <img src="../images/music.png" alt="The closed-notch music activity with visualizer, the inline volume HUD, and the open player with a synced lyric line" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../images/music.png">
+    <img src="../images/music.gif" alt="Animation: the closed-notch music activity with a moving visualizer, the volume HUD, then the open player with the progress bar and the synced lyric line moving" width="100%">
+  </picture>
 </p>
 
-<details>
-<summary>The shelf</summary>
 <p align="center">
-  <img src="../images/shelf.png" alt="The shelf tab with an AirDrop quick-share zone and four files" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../images/shelf.png">
+    <img src="../images/shelf.gif" alt="Animation: a zip file dragged onto the notch lands in the Shelf tab next to three other files, then a photo dropped on the AirDrop zone starts sharing" width="100%">
+  </picture>
 </p>
-</details>
 
 ## Make it yours
 
@@ -209,7 +245,10 @@ The everyday notch features are here too:
 - Settings, Permissions shows the live status of every permission with a Grant or Open System Settings button. It reads the status without asking, so opening it never shows a system dialog.
 
 <p align="center">
-  <img src="../images/tabs.png" alt="Settings, Tabs: tabs reordered by drag, Shelf hidden and Notifications greyed out because its feature is off, next to the notch tab bar showing only the visible tabs" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../images/tabs.png">
+    <img src="../images/tabs.gif" alt="Animation: in Settings, Tabs, Claude is dragged to the top of the list and Shelf is switched off while the notch tab bar follows, then Restore defaults puts it back" width="100%">
+  </picture>
 </p>
 
 Every switch and where it lives: [PERMISSIONS-AND-SETTINGS.md](PERMISSIONS-AND-SETTINGS.md#settings).

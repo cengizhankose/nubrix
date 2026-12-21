@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nubrix motion: notifications</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="motion-kit.css">
+<style>
+  .appicon { flex: none; border-radius: 22%; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.18); }
+  .appicon.chat { background: linear-gradient(180deg, #5fe07a, #25b545); }
+  .appicon.team { background: linear-gradient(180deg, #8a5cf6, #5b2fc4); }
+  .appicon.mail { background: linear-gradient(180deg, #4fb4ff, #1a73f0); }
+  .appicon.cal { background: #fff; color: #ff3b30; }
+
+  .tabs.six .tab { padding: 0 6px; }
+  .nt-tab { padding-top: 4px; display: flex; flex-direction: column; gap: 6px; }
+  .nt-seg { display: flex; align-items: center; gap: 4px; padding: 0 2px; }
+  .nt-seg .s { font-size: 11px; font-weight: 600; line-height: 13px; padding: 3px 10px; border-radius: 10px; color: var(--gray); white-space: nowrap; }
+  .nt-seg .s.sel { color: #fff; background: rgba(255,255,255,.14); }
+  .nt-seg .sp { flex: 1; }
+  .nt-seg .clr { font-size: 10px; color: var(--gray); padding-right: 4px; }
+  .nt-list { display: flex; flex-direction: column; gap: 4px; }
+  .nt-row { display: flex; align-items: flex-start; gap: 10px; padding: 7px 10px; border-radius: 10px; background: rgba(255,255,255,.06); }
+  .nt-row .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .nt-row .l1 { font-size: 12px; line-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nt-row .l1 b { font-weight: 600; color: #fff; }
+  .nt-row .l1 span { color: var(--gray); }
+  .nt-row .sb { font-size: 10.5px; line-height: 13px; color: rgba(152,152,157,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nt-row .ms { font-size: 11px; line-height: 13px; color: var(--gray); }
+  .nt-row .mo { font-size: 11px; line-height: 13px; color: var(--gray); margin-top: 2px; }
+  .nt-stack { position: relative; padding-bottom: 8px; }
+  .nt-stack .e1, .nt-stack .e2 { position: absolute; height: 4px; border-radius: 0 0 8px 8px; }
+  .nt-stack .e1 { left: 8px; right: 8px; bottom: 4px; background: rgba(255,255,255,.09); }
+  .nt-stack .e2 { left: 18px; right: 18px; bottom: 0; background: rgba(255,255,255,.05); }
+  .badge { flex: none; font-size: 10px; font-weight: 600; line-height: 14px; padding: 0 5px; border-radius: 7px; color: #fff; background: rgba(255,255,255,.2); }
+  .nt-row .ag { font-size: 11px; line-height: 15px; color: var(--gray); font-variant-numeric: tabular-nums; flex: none; }
+  .nt-wrap { position: relative; }
+  .nt-layer { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene" style="--W:1600px;--H:560px;--s:1.8">
+  <div class="desk"></div>
+  <div class="stage">
+    <div class="menubar"><div class="left"><span class="dot"></span><span class="app">Finder</span></div><div class="right"><span>Mon&nbsp;&nbsp;09:41</span></div></div>
+    <div class="notch closed" id="notch">
+      <div class="notch-body">
+        <div class="layer" id="b1" style="width:533px;padding:0 14px"></div>
+        <div class="layer" id="b2" style="width:533px;padding:0 14px"></div>
+        <div class="layer" id="hero" style="width:640px;height:190px;padding:0 31px 12px">
+          <div class="nx-header">
+            <div class="nx-left">
+              <div class="tabs six">
+                <div class="tab"><i data-icon="house" data-size="15"></i></div>
+                <div class="tab"><i data-icon="tray" data-size="15"></i></div>
+                <div class="tab"><i data-icon="stack" data-size="15"></i></div>
+                <div class="tab"><i data-icon="sparkle" data-size="15"></i></div>
+                <div class="tab"><i data-icon="terminal" data-size="15"></i></div>
+                <div class="tab sel"><svg width="15" height="15" viewBox="0 0 24 24"><path d="M12 2.6c-3.6 0-6.3 2.8-6.3 6.4v4.2L3.9 16c-.5.8 0 1.8 1 1.8h14.2c1 0 1.5-1 1-1.8l-1.8-2.8V9c0-3.6-2.7-6.4-6.3-6.4z" fill="currentColor"/><path d="M9.2 19.4a2.9 2.9 0 0 0 5.6 0z" fill="currentColor"/></svg></div>
+              </div>
+            </div>
+            <div class="nx-gap"></div>
+            <div class="nx-right">
+              <div class="date-pill">Mon 2</div>
+              <div class="round-btn"><i data-icon="camera" data-size="16"></i></div>
+              <div class="round-btn"><i data-icon="gear" data-size="16"></i></div>
+              <div class="battery-pct">
+                <span class="pct">64%</span>
+                <div class="battery">
+                  <svg width="31" height="15" viewBox="0 0 31 15">
+                    <rect x=".5" y=".5" width="27" height="14" rx="4.2" fill="none" stroke="#fff" stroke-opacity=".5"/>
+                    <path d="M29 5v5c1-.3 1.7-1.2 1.7-2.5S30 5.3 29 5z" fill="#fff" fill-opacity=".5"/>
+                    <rect x="2" y="2.9" width="15.4" height="9.25" rx="2.5" fill="#fff"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nx-content" style="height:auto">
+            <div class="nt-tab">
+              <div class="nt-seg"><span class="s" id="cAll">All</span><span class="s" id="cSlack">Slack</span><span class="s" id="cWa">WhatsApp</span><span class="s" id="cMail">Mail</span><span class="sp"></span><span class="clr">Clear</span></div>
+              <div class="nt-wrap">
+                <div class="nt-list nt-layer" id="lAll"></div>
+                <div class="nt-list nt-layer" id="lWa"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="motion-kit.js"></script>
+<script>
+  var N = window.Nubrix;
+  var GLYPH = {
+    chat: '<svg width="70%" height="70%" viewBox="0 0 24 24"><path d="M12 3.5c-4.9 0-8.6 3.5-8.6 7.9 0 2.1.9 4 2.4 5.4l-.7 3.4 3.5-1.6c1 .4 2.2.6 3.4.6 4.9 0 8.6-3.5 8.6-7.8S16.9 3.5 12 3.5z" fill="currentColor"/></svg>',
+    team: '<svg width="66%" height="66%" viewBox="0 0 24 24"><path d="M9.5 3.5 7.6 20.5M16.4 3.5l-1.9 17M4 8.8h16.5M3.5 15.2H20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>',
+    mail: '<svg width="70%" height="70%" viewBox="0 0 24 24"><rect x="2.6" y="5.2" width="18.8" height="13.6" rx="2.6" fill="currentColor"/><path d="M3.4 6.6 12 13l8.6-6.4" stroke="#1a73f0" stroke-width="1.7" fill="none" stroke-linejoin="round"/></svg>'
+  };
+  function appIcon(kind, size) {
+    return '<span class="appicon ' + kind + '" style="width:' + size + 'px;height:' + size + 'px">' + GLYPH[kind] + '</span>';
+  }
+  function banner(kind, title, detail, count) {
+    return '<div class="row"><div class="L" style="width:140px;max-width:140px">' + appIcon(kind, 16) + '<span class="t">' + title + '</span>' + (count ? '<span class="badge">' + count + '</span>' : '') + '</div>' +
+      '<div class="gap"></div><div class="R" style="width:170px;color:rgba(255,255,255,.75)">' + detail + '</div></div>';
+  }
+  document.getElementById('b1').innerHTML = banner('chat', 'Weekend trip', 'Are we still on for 7?', 3);
+  document.getElementById('b2').innerHTML = banner('team', 'Deniz', 'Pushed the new icons');
+  var ROWS = {
+    slack: ['team', 'Deniz', 'Slack', '#design', 'Pushed the new icons to the shared folder', 'now', 0],
+    wa: ['chat', 'Weekend trip', 'WhatsApp', 'Elif', 'Are we still on for 7? I can book the table if you are.', 'now', 2],
+    mail: ['mail', 'Can Yilmaz', 'Mail', 'Contract draft', 'Attached. Comments by Friday?', '18m', 0],
+    mert: ['chat', 'Mert', 'WhatsApp', '', 'Sent the invoice, check your email', '25m', 0]
+  };
+  function rowHTML(r) {
+    var row = '<div class="nt-row">' + appIcon(r[0], 20) + '<div class="tx"><div class="l1"><b>' + r[1] + '</b><span> · ' + r[2] + '</span></div>' +
+      (r[3] ? '<div class="sb">' + r[3] + '</div>' : '') + '<div class="ms">' + r[4] + '</div>' +
+      (r[6] ? '<div class="mo">+' + r[6] + ' more</div>' : '') + '</div><span class="ag">' + r[5] + '</span></div>';
+    return r[6] ? '<div class="nt-stack">' + row + '<div class="e1"></div><div class="e2"></div></div>' : row;
+  }
+  document.getElementById('lAll').innerHTML = [ROWS.slack, ROWS.wa, ROWS.mail, ROWS.mert].map(rowHTML).join('');
+  document.getElementById('lWa').innerHTML = [ROWS.wa, ROWS.mert].map(rowHTML).join('');
+</script>
+<script>
+(function () {
+  var M = window.Motion, N = window.Nubrix;
+  var scene = document.getElementById('scene'), notch = document.getElementById('notch');
+  var b1 = document.getElementById('b1'), b2 = document.getElementById('b2'), hero = document.getElementById('hero');
+  var lAll = document.getElementById('lAll'), lWa = document.getElementById('lWa');
+  var chips = ['cAll', 'cSlack', 'cWa', 'cMail'].map(function (id) { return document.getElementById(id); });
+  var cursor = M.makeCursor(scene);
+  var HH = 190, ready = false, R = {};
+  var C1 = 6.7;
+
+  function init() {
+    N.hydrate();
+    M.setNotch(notch, 640, HH, 19, 24);
+    hero.style.opacity = 1;
+    var r = chips[2].getBoundingClientRect();
+    R.chip = { x: r.left + r.width * 0.5, y: r.top + r.height * 0.8 };
+    ready = true;
+  }
+
+  var STEPS = [
+    { at: 0.6, kind: 'spring', to: { w: 533, h: 32 } },
+    { at: 2.5, dur: 0.4, to: { w: 185, h: 32 } },
+    { at: 3.0, kind: 'spring', to: { w: 533, h: 32 } },
+    { at: 4.5, dur: 0.4, to: { w: 185, h: 32 } },
+    { at: 5.0, kind: 'spring', to: { w: 640, h: 190 } },
+    { at: 8.2, dur: 0.45, to: { w: 185, h: 32 } }
+  ];
+
+  function pressAt(t, c) { return M.win(t, c - 0.05, c, c + 0.08, c + 0.17); }
+
+  function render(t) {
+    if (!ready) init();
+    var s = M.track(t, { w: 185, h: 32 }, STEPS);
+    var r = M.radii(s.h, HH);
+    M.setNotch(notch, s.w, s.h, r.T, r.B);
+    b1.style.opacity = M.win(t, 0.62, 0.9, 2.5, 2.65);
+    b2.style.opacity = M.win(t, 3.02, 3.3, 4.5, 4.65);
+    hero.style.opacity = M.win(t, 5.05, 5.35, 8.2, 8.4);
+
+    var e = M.ease(M.seg(t, C1 + 0.05, C1 + 0.3));
+    lAll.style.opacity = 1 - e;
+    lWa.style.opacity = e;
+    var p1 = pressAt(t, C1);
+    chips.forEach(function (el, i) {
+      var k = i === 0 ? 1 - e : i === 2 ? e : 0;
+      var press = i === 2 ? p1 : 0;
+      el.style.background = 'rgba(255,255,255,' + (0.14 * k * (1 + 0.5 * press)).toFixed(3) + ')';
+      var c = Math.round(152 + (255 - 152) * k);
+      el.style.color = 'rgb(' + c + ',' + c + ',' + Math.round(157 + (255 - 157) * k) + ')';
+      el.style.transform = press ? 'scale(' + (1 - 0.03 * press) + ')' : '';
+    });
+
+    var p = M.move(t, [
+      { t: 3.9, x: 1450, y: 520 },
+      { t: 4.95, x: 800, y: 38, arc: -0.12 },
+      { t: 5.7, x: 800, y: 38 },
+      { t: 6.5, x: R.chip.x, y: R.chip.y, arc: 0.1 },
+      { t: 6.9, x: R.chip.x, y: R.chip.y },
+      { t: 7.9, x: 1050, y: 440, arc: 0.1 }
+    ]);
+    var op = M.win(t, 3.9, 4.05, 7.6, 8.1);
+    M.placeCursor(cursor, p.x, p.y, op, 1 - 0.06 * p1);
+  }
+
+  window.SCENE = { width: 1600, height: 560, duration: 9, fps: 30, render: render };
+})();
+</script>
+</body>
+</html>

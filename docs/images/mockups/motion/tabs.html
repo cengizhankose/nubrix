@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nubrix motion: tabs</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="motion-kit.css">
+<style>
+.win { position: absolute; left: 16px; top: 44px; width: 410px; border-radius: 12px; background: #232327;
+  box-shadow: 0 18px 40px rgba(0,0,0,.45), inset 0 0 0 .5px rgba(255,255,255,.14); overflow: hidden; }
+.tb { height: 38px; position: relative; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; background: #2c2c31; border-bottom: .5px solid rgba(255,255,255,.08); }
+.lights { position: absolute; left: 12px; top: 13px; display: flex; gap: 7px; }
+.lights i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+.lights i:nth-child(2), .lights i:nth-child(3) { background: rgba(255,255,255,.18); }
+.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.hd { font-size: 12px; font-weight: 600; color: var(--w62); padding: 0 4px; }
+.list { border-radius: 10px; background: #2b2b30; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.1); position: relative; height: 266px; }
+.trow { position: absolute; left: 0; right: 0; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-bottom: .5px solid rgba(255,255,255,.08); border-radius: 10px; }
+.grip { width: 16px; flex: none; display: flex; justify-content: center; color: rgba(255,255,255,.3); }
+.ico { width: 20px; flex: none; display: flex; justify-content: center; color: #fff; }
+.nm { flex: 1; font-size: 14px; line-height: 17px; color: #fff; white-space: nowrap; }
+.sw2 { width: 34px; height: 20px; border-radius: 10px; position: relative; flex: none; }
+.sw2 b { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.foot { font-size: 11.5px; line-height: 15px; color: var(--gray); padding: 0 4px; }
+.grp { border-radius: 10px; background: #2b2b30; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.1); padding: 8px 12px; }
+.gbtn { display: inline-block; font-size: 13px; font-weight: 500; padding: 4px 12px; border-radius: 6px; background: rgba(255,255,255,.14); color: #fff; white-space: nowrap; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.12); }
+.tabs { position: relative; height: 26px; }
+.tabs .tab { position: absolute; left: 0; top: 0; width: 27px; padding: 0; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene" style="--W:1600px;--H:560px;--s:1.05">
+  <div class="desk"></div>
+  <div class="stage">
+    <div class="menubar"><div class="left"><span class="dot"></span><span class="app">Finder</span></div><div class="right"><span>Mon&nbsp;&nbsp;09:41</span></div></div>
+    <div class="win">
+      <div class="tb"><div class="lights"><i></i><i></i><i></i></div>Tabs</div>
+      <div class="body">
+        <div class="hd">Order</div>
+        <div class="list" id="list"></div>
+        <div class="foot">Drag to reorder. Hiding a tab only removes it from the notch; the feature keeps running. To stop a feature, turn it off in its own settings.</div>
+        <div class="grp"><span class="gbtn" id="restore">Restore defaults</span></div>
+      </div>
+    </div>
+    <div class="notch open" style="--nw:640px;--nh:190px">
+      <div class="notch-body">
+        <div class="nx-header">
+          <div class="nx-left"><div class="tabs" id="tabbar"></div></div>
+          <div class="nx-gap"></div>
+          <div class="nx-right">
+            <div class="date-pill">Mon 2</div>
+            <div class="round-btn"><i data-icon="camera" data-size="16"></i></div>
+            <div class="round-btn"><i data-icon="gear" data-size="16"></i></div>
+            <div class="battery-pct">
+              <span class="pct">64%</span>
+              <div class="battery">
+                <svg width="31" height="15" viewBox="0 0 31 15">
+                  <rect x=".5" y=".5" width="27" height="14" rx="4.2" fill="none" stroke="#fff" stroke-opacity=".5"/>
+                  <path d="M29 5v5c1-.3 1.7-1.2 1.7-2.5S30 5.3 29 5z" fill="#fff" fill-opacity=".5"/>
+                  <rect x="2" y="2.9" width="15.4" height="9.25" rx="2.5" fill="#fff"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="nx-content" style="height:138px">
+          <div class="agents">
+            <div class="usage-header">
+              <span class="today">Today · 1.2M tokens · ~$6.80</span>
+              <span class="sp"></span>
+              <span class="hms">
+                <span class="hm"><span class="ctxbar" style="width:28px"><i style="width:38%;background:var(--green)"></i></span><span>Session 38% · 03:30</span></span>
+                <span class="hm"><span class="ctxbar" style="width:28px"><i style="width:21%;background:var(--green)"></i></span><span>Week 21% · Sat 12:00</span></span>
+              </span>
+              <span class="info"><i data-icon="info" data-size="12"></i></span>
+            </div>
+            <div class="slist" id="rows"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="motion-kit.js"></script>
+<script>
+(function () {
+  var M = window.Motion, N = window.Nubrix;
+  var scene = document.getElementById('scene');
+  var list = document.getElementById('list'), tabbar = document.getElementById('tabbar'), restore = document.getElementById('restore');
+  var cursor = M.makeCursor(scene);
+  var BELL = '<svg width="16" height="16" viewBox="0 0 24 24"><path d="M12 2.6c-3.6 0-6.3 2.8-6.3 6.4v4.2L3.9 16c-.5.8 0 1.8 1 1.8h14.2c1 0 1.5-1 1-1.8l-1.8-2.8V9c0-3.6-2.7-6.4-6.3-6.4z" fill="currentColor"/><path d="M9.2 19.4a2.9 2.9 0 0 0 5.6 0z" fill="currentColor"/></svg>';
+  var SLIDERS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg>';
+  var GRIP = '<svg width="14" height="10" viewBox="0 0 14 10"><path d="M1 1.5h12M1 5h12M1 8.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  function icon(n) { return n === 'bell' ? BELL : n === 'sliders' ? SLIDERS : N.icon(n, 16); }
+  var TABS = [
+    { label: 'Home', icon: 'house' }, { label: 'Controls', icon: 'sliders' }, { label: 'Shelf', icon: 'tray' }, { label: 'Vitrin', icon: 'stack' },
+    { label: 'Claude', icon: 'sparkle' }, { label: 'Dev', icon: 'terminal' }, { label: 'Notifications', icon: 'bell' }
+  ];
+  var A = [0, 1, 2, 3, 4, 5, 6], B = [1, 2, 3, 4, 0, 5, 6];
+  var SHELF = 2, CLAUDE = 4, RH = 38;
+  list.innerHTML = TABS.map(function (t) {
+    return '<div class="trow"><span class="grip">' + GRIP + '</span><span class="ico">' + icon(t.icon) + '</span><span class="nm">' + t.label + '</span><span class="sw2"><b></b></span></div>';
+  }).join('');
+  tabbar.innerHTML = TABS.map(function (t) {
+    return '<div class="tab">' + icon(t.icon).replace('width="16" height="16"', 'width="15" height="15"') + '</div>';
+  }).join('');
+  var TINT = { needs: 'var(--orange)', working: 'var(--claude)' };
+  var TITLE = { needs: 'Needs you', working: 'Working' };
+  function glyph(state) {
+    var inner = state === 'needs' ? '<i data-icon="alertCircle" data-size="16"></i>' : '<i data-spin="16"></i>';
+    return '<span class="glyph" style="color:' + TINT[state] + '">' + inner + '</span>';
+  }
+  function ctxColor(p) { return p > 85 ? 'var(--red)' : p >= 60 ? 'var(--orange)' : 'var(--green)'; }
+  function source(label, ic) { return '<span class="chip"><span class="ic"><i data-icon="' + ic + '" data-size="9"></i></span>' + label + '</span>'; }
+  var sessions = [
+    { state: 'needs', project: 'api-server', branch: 'fix/rate-limiter', detail: 'Claude needs your permission to use Bash', src: source('Terminal · Ghostty', 'terminalLine'), ctx: 71, tok: '412k', age: 'now' },
+    { state: 'working', project: 'web-app', branch: 'feature/checkout-redesign', detail: 'Refactoring CartSummary and updating the checkout tests', src: source('VS Code', 'terminalLine'), ctx: 38, tok: '186k', age: 'now' }
+  ];
+  document.getElementById('rows').innerHTML = sessions.map(function (s) {
+    return '<div class="srow">' + glyph(s.state) +
+      '<div class="mid"><div class="l1"><span class="proj">' + s.project + '</span><span class="branch">' + s.branch +
+      '</span><span class="state" style="color:' + TINT[s.state] + '">' + TITLE[s.state] + '</span></div>' +
+      '<div class="detail">' + s.detail + '</div></div>' +
+      '<div class="right"><div class="chips">' + s.src + '</div>' +
+      '<div class="ctx"><span class="ctxbar"><i style="width:' + s.ctx + '%;background:' + ctxColor(s.ctx) + '"></i></span>' +
+      '<span class="pct">' + s.ctx + '%</span><span class="tok">' + s.tok + '</span></div></div>' +
+      '<span class="age">' + s.age + '</span></div>';
+  }).join('');
+  var rowEls = Array.prototype.slice.call(list.children), tabEls = Array.prototype.slice.call(tabbar.children);
+  var notch = document.querySelector('.notch'), win = null;
+  var S = 1.05, G = null;
+
+  function init() {
+    N.hydrate(); N.shapeNotches();
+    var rl = list.getBoundingClientRect(), rb = restore.getBoundingClientRect();
+    G = { x: rl.left + 20 * S, y0: rl.top, rh: RH * S, tx: rl.right - 29 * S, bx: rb.left + rb.width / 2, by: rb.top + rb.height / 2 };
+  }
+  function gy(pos) { return G.y0 + (pos + 0.5) * G.rh + 4; }
+
+  function render(t) {
+    if (!G) init();
+    var dp = M.lerp(4, 0, M.ease(M.seg(t, 1.5, 2.6)));
+    var rowPos = A.map(function (_, i) {
+      var pa = A[i], pb = B[i], base;
+      if (t < 2.6) base = i === CLAUDE ? dp : (i < CLAUDE ? i + M.ease(M.clamp(i + 1 - dp, 0, 1)) : i);
+      else if (t < 6.55) base = pb;
+      else base = M.lerp(pb, pa, M.ease(M.seg(t, 6.55, 7.15)));
+      return base;
+    });
+    var lift = M.win(t, 1.4, 1.55, 2.6, 2.75);
+    var shelfOn = 1 - M.ease(M.seg(t, 4.25, 4.5)) + M.ease(M.seg(t, 6.55, 6.8));
+    var off = [85, 85, 88], on = [10, 132, 255];
+    rowEls.forEach(function (el, i) {
+      var l = i === CLAUDE ? lift : 0;
+      el.style.top = (rowPos[i] * RH) + 'px';
+      el.style.transform = 'translateY(' + (-3 * l) + 'px) scale(' + (1 + 0.025 * l) + ')';
+      el.style.zIndex = l > 0 ? 2 : 1;
+      el.style.background = l > 0 ? 'rgba(58,58,65,' + l.toFixed(3) + ')' : 'transparent';
+      el.style.boxShadow = l > 0 ? '0 10px 22px rgba(0,0,0,' + (0.5 * l).toFixed(3) + '), 0 2px 5px rgba(0,0,0,' + (0.4 * l).toFixed(3) + '), inset 0 0 0 .5px rgba(255,255,255,' + (0.2 * l).toFixed(3) + ')' : 'none';
+      el.style.borderBottomColor = (l > 0 || rowPos[i] > 5.5 || (i === CLAUDE && false)) ? 'transparent' : 'rgba(255,255,255,.08)';
+      el.querySelector('.grip').style.color = 'rgba(255,255,255,' + (0.3 + 0.35 * l).toFixed(3) + ')';
+      var on_ = i === SHELF ? shelfOn : 1;
+      var c = M.mix(off, on, on_);
+      var sw = el.querySelector('.sw2');
+      sw.style.background = 'rgb(' + c[0] + ',' + c[1] + ',' + c[2] + ')';
+      sw.firstChild.style.left = M.lerp(2, 16, on_) + 'px';
+    });
+
+    var e = M.ease(M.seg(t, 2.6, 3.0)) - M.ease(M.seg(t, 6.55, 7.0));
+    var tp = A.map(function (_, i) { return M.lerp(A[i], B[i], e); });
+    var wt = A.map(function (_, i) { return i === SHELF ? M.clamp(shelfOn, 0, 1) : 1; });
+    tabEls.forEach(function (el, i) {
+      var x = 0;
+      for (var j = 0; j < 7; j++) if (j !== i) x += wt[j] * M.clamp(tp[i] - tp[j] + 0.5, 0, 1);
+      el.style.transform = 'translateX(' + (x * 27) + 'px)';
+      el.style.opacity = wt[i];
+      el.style.background = i === CLAUDE ? 'var(--ctrl-fill)' : 'transparent';
+      el.style.color = i === CLAUDE ? '#fff' : 'var(--gray)';
+    });
+    var total = 0; wt.forEach(function (w) { total += w; });
+    tabbar.style.width = (total * 27) + 'px';
+    M.spin(notch, t);
+
+    var cl = M.win(t, 4.1, 4.17, 4.25, 4.37), cr = M.win(t, 6.4, 6.47, 6.55, 6.67);
+    restore.style.background = 'rgba(255,255,255,' + (0.14 - 0.06 * cr).toFixed(3) + ')';
+    restore.style.transform = 'scale(' + (1 - 0.03 * cr) + ')';
+    var p = M.move(t, [
+      { t: 0.6, x: 1400, y: 520 },
+      { t: 1.35, x: G.x + 4, y: gy(4), arc: 0.08 },
+      { t: 1.5, x: G.x + 4, y: gy(4) },
+      { t: 2.6, x: G.x + 4, y: gy(0) },
+      { t: 3.3, x: G.x + 4, y: gy(0) },
+      { t: 4.1, x: G.tx + 4, y: gy(3), arc: -0.1 },
+      { t: 4.8, x: G.tx + 4, y: gy(3) },
+      { t: 6.4, x: G.bx + 8, y: G.by + 6, arc: 0.1 },
+      { t: 6.9, x: G.bx + 8, y: G.by + 6 },
+      { t: 7.6, x: 1400, y: 520, arc: -0.08 }
+    ]);
+    M.placeCursor(cursor, p.x, p.y, M.win(t, 0.55, 0.65, 7.3, 7.7), 1 - 0.06 * Math.max(cl, cr, M.win(t, 1.35, 1.42, 1.5, 1.6) * 0));
+  }
+
+  window.SCENE = { width: 1600, height: 560, duration: 8.4, fps: 30, render: render };
+})();
+</script>
+</body>
+</html>

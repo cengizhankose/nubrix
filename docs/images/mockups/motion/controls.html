@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nubrix motion: controls</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="motion-kit.css">
+<style>
+  :root { --accent: #0a84ff; }
+  .ctl { display: flex; height: 218px; padding-top: 2px; }
+  .col-l { width: 262px; display: flex; flex-direction: column; gap: 14px; padding: 4px 18px 0 0; flex: none; }
+  .vline { width: 1px; background: rgba(255,255,255,.08); margin: 6px 0 10px; flex: none; }
+  .col-r { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; padding: 2px 0 0 16px; }
+  .qrow { display: flex; justify-content: space-between; padding: 0 2px; }
+  .q { width: 48px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .q .lbl { position: relative; height: 12px; width: 48px; }
+  .q .lbl span { position: absolute; left: 0; right: 0; text-align: center; font-size: 10px; font-weight: 500; color: rgba(255,255,255,.6); white-space: nowrap; line-height: 12px; }
+  .qb { position: relative; width: 40px; height: 40px; border-radius: 20px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.12); color: #fff; }
+  .qb.on { background: var(--accent); }
+  .qb .g { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+  .caps { display: flex; flex-direction: column; gap: 8px; }
+  .cap { position: relative; height: 30px; border-radius: 15px; background: rgba(255,255,255,.10); overflow: hidden; }
+  .cap > i { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255,255,255,.92); border-radius: 15px; }
+  .cap .ico { position: absolute; left: 0; top: 0; bottom: 0; width: 30px; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,.8); }
+  .cap .val { position: absolute; right: 11px; top: 0; bottom: 0; display: flex; align-items: center; font-family: var(--rounded); font-size: 11px; font-weight: 600; color: rgba(255,255,255,.55); font-variant-numeric: tabular-nums; }
+  .seg { position: relative; display: flex; gap: 2px; padding: 2px; border-radius: 9px; background: rgba(255,255,255,.06); align-self: flex-start; }
+  .seg .pill { position: absolute; top: 2px; bottom: 2px; left: 0; width: 10px; border-radius: 7px; background: rgba(255,255,255,.14); }
+  .seg span.s { position: relative; font-size: 11px; font-weight: 600; color: rgba(255,255,255,.5); padding: 3px 8px; border-radius: 7px; white-space: nowrap; }
+  .lists { position: relative; height: 170px; }
+  .list { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; gap: 1px; }
+  .crow { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 8px 0 4px; border-radius: 10px; }
+  .bub { position: relative; width: 28px; height: 28px; border-radius: 14px; flex: none; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.10); color: rgba(255,255,255,.85); }
+  .bub.on { background: var(--accent); color: #fff; }
+  .bub .sel { position: absolute; inset: 0; border-radius: 14px; background: var(--accent); opacity: 0; }
+  .bub svg { position: relative; }
+  .crow .mid { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .crow .n { font-size: 12.5px; font-weight: 500; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 15px; }
+  .crow .s { font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,.5); line-height: 13px; white-space: nowrap; }
+  .bars { display: flex; align-items: flex-end; gap: 2px; height: 11px; flex: none; }
+  .bars i { width: 3px; border-radius: 1px; background: rgba(255,255,255,.8); }
+  .bars i:nth-child(1){height:4px}.bars i:nth-child(2){height:6px}.bars i:nth-child(3){height:9px}.bars i:nth-child(4){height:11px}
+  .bars i.dim { background: rgba(255,255,255,.2); }
+  .sub { font-size: 11px; font-weight: 600; color: rgba(255,255,255,.55); padding: 6px 4px 2px; }
+  .hint { font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,.6); flex: none; opacity: 0; }
+  .batt { display: flex; align-items: center; gap: 8px; flex: none; font-size: 10.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .batt span em { font-style: normal; color: rgba(255,255,255,.4); margin-right: 3px; }
+  .batt span b { font-weight: 600; color: rgba(255,255,255,.7); }
+</style>
+</head>
+<body>
+<div class="scene" id="scene" style="--W:1600px;--H:560px;--s:1.8">
+  <div class="desk"></div>
+  <div class="stage">
+    <div class="menubar"><div class="left"><span class="dot"></span><span class="app">Finder</span></div><div class="right"><span>Mon&nbsp;&nbsp;09:41</span></div></div>
+    <div class="notch closed" id="notch">
+      <div class="notch-body">
+        <div class="layer" id="open" style="width:640px;padding:0 31px 12px">
+          <div class="nx-header">
+            <div class="nx-left">
+              <div class="tabs">
+                <div class="tab"><i data-icon="house" data-size="15"></i></div>
+                <div class="tab sel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></div>
+                <div class="tab"><i data-icon="tray" data-size="15"></i></div>
+                <div class="tab"><i data-icon="stack" data-size="15"></i></div>
+                <div class="tab"><i data-icon="sparkle" data-size="15"></i></div>
+              </div>
+            </div>
+            <div class="nx-gap"></div>
+            <div class="nx-right">
+              <div class="date-pill">Mon 2</div>
+              <div class="round-btn"><i data-icon="gear" data-size="16"></i></div>
+              <div class="battery-pct"><span class="pct">87%</span>
+                <div class="battery"><svg width="31" height="15" viewBox="0 0 31 15"><rect x=".5" y=".5" width="27" height="14" rx="4.2" fill="none" stroke="#fff" stroke-opacity=".5"/><path d="M29 5v5c1-.3 1.7-1.2 1.7-2.5S30 5.3 29 5z" fill="#fff" fill-opacity=".5"/><rect x="2" y="2.9" width="21" height="9.25" rx="2.5" fill="#32d74b"/></svg></div>
+              </div>
+            </div>
+          </div>
+          <div class="nx-content" style="height:218px">
+            <div class="ctl">
+              <div class="col-l">
+                <div class="qrow">
+                  <div class="q"><div class="qb on" id="qWifi"></div><div class="lbl"><span>Wi‑Fi</span></div></div>
+                  <div class="q"><div class="qb on" id="qBt"></div><div class="lbl"><span>Bluetooth</span></div></div>
+                  <div class="q"><div class="qb" id="qSound"><span class="g" id="sndA"></span><span class="g" id="sndB"></span></div><div class="lbl"><span id="sndLa">Sound</span><span id="sndLb">Muted</span></div></div>
+                  <div class="q"><div class="qb" id="qMic"></div><div class="lbl"><span>Mic</span></div></div>
+                  <div class="q"><div class="qb on" id="qMir"></div><div class="lbl"><span>Mirroring</span></div></div>
+                </div>
+                <div class="caps">
+                  <div class="cap" id="capVol"><i id="volFill"></i><span class="ico" id="volIco"></span><span class="val" id="volVal">72%</span></div>
+                  <div class="cap"><i style="width:66%"></i><span class="ico" style="color:#1c1c1e"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="val">66%</span></div>
+                  <div class="cap"><i style="width:30%"></i><span class="ico" style="color:#1c1c1e"><svg width="16" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="10" width="20" height="10" rx="2"/><path d="M6 14h.01M10 14h.01M14 14h.01M18 14h.01M12 3v3M7 5l1.5 2M17 5l-1.5 2" stroke-linecap="round"/></svg></span><span class="val">30%</span></div>
+                </div>
+              </div>
+              <div class="vline"></div>
+              <div class="col-r">
+                <div class="seg" id="seg"><div class="pill" id="pill"></div><span class="s">Wi‑Fi</span><span class="s">Bluetooth</span><span class="s">Output</span><span class="s">Input</span></div>
+                <div class="lists">
+                  <div class="list" id="lWifi">
+                    <div class="crow"><div class="bub on" data-ico="wifi"></div><div class="mid"><span class="n">Home 5G</span><span class="s">Connected · 192.168.1.24</span></div><span class="bars"><i></i><i></i><i></i><i class="dim"></i></span></div>
+                    <div class="sub">Other networks</div>
+                    <div class="crow"><div class="bub" data-ico="wifi"></div><div class="mid"><span class="n">Office</span><span class="s">Secured</span></div><span class="bars"><i></i><i></i><i class="dim"></i><i class="dim"></i></span></div>
+                    <div class="crow"><div class="bub" data-ico="wifi"></div><div class="mid"><span class="n">Cafe Guest</span><span class="s">Open</span></div><span class="bars"><i></i><i class="dim"></i><i class="dim"></i><i class="dim"></i></span></div>
+                  </div>
+                  <div class="list" id="lOut">
+                    <div class="crow" id="rMac"><div class="bub"><span class="sel" id="selMac"></span><i data-ico="laptop"></i></div><div class="mid"><span class="n">MacBook Air Speakers</span><span class="s">Built-in</span></div></div>
+                    <div class="crow" id="rPods"><div class="bub"><span class="sel" id="selPods"></span><i data-ico="pods"></i></div><div class="mid"><span class="n">AirPods Pro</span><span class="s">Bluetooth</span></div><div class="batt"><span><em>L</em><b>83%</b></span><span><em>R</em><b>83%</b></span><span><em>Case</em><b>41%</b></span></div></div>
+                    <div class="crow"><div class="bub"><i data-ico="display"></i></div><div class="mid"><span class="n">Studio Display</span><span class="s">Display</span></div></div>
+                    <div class="crow"><div class="bub"><i data-ico="speaker"></i></div><div class="mid"><span class="n">Desk Speakers</span><span class="s">USB</span></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="motion-kit.js"></script>
+<script>
+(function () {
+  var M = window.Motion, N = window.Nubrix;
+  var scene = document.getElementById('scene'), notch = document.getElementById('notch');
+  var open = document.getElementById('open');
+  var cursor = M.makeCursor(scene);
+  var $ = function (id) { return document.getElementById(id); };
+
+  var ICON = {
+    wifi: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.3" fill="currentColor" stroke="none"/></svg>',
+    bt: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10-5 5V2l5 5L7 17"/></svg>',
+    mic: '<svg width="16" height="18" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="2" width="8" height="13" rx="4" fill="currentColor"/><path d="M2 11a8 8 0 0 0 16 0M10 19v3"/></svg>',
+    mir: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="3" width="15" height="11" rx="2"/><rect x="8" y="9" width="14" height="11" rx="2" fill="currentColor" fill-opacity=".35"/></svg>',
+    laptop: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19.5h20"/></svg>',
+    pods: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3a4.5 4.5 0 0 0-4.5 4.5c0 2.3 1.6 4 3.6 4.4V19a1.4 1.4 0 0 0 2.8 0v-7.1c2-.4 3.6-2.1 3.6-4.4A4.5 4.5 0 0 0 8.5 3z" transform="translate(1.6 0) scale(.95)"/><path d="M18 8.5a3.3 3.3 0 0 1 0 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    display: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>',
+    speaker: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><circle cx="12" cy="15" r="3"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/></svg>'
+  };
+  function spk(size, waves, slash) {
+    var w = waves >= 1 ? '<path d="M15.5 9.5a3.4 3.4 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' : '';
+    if (waves >= 2) w += '<path d="M18 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+    if (waves >= 3) w += '<path d="M20.6 4.6a10.4 10.4 0 0 1 0 14.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+    var s = slash ? '<path d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' : '';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/>' + w + s + '</svg>';
+  }
+  function spkLevel(v) { return v < 0.01 ? 0 : v < 0.34 ? 1 : v < 0.67 ? 2 : 3; }
+
+  var rects = null, lastIco = '', lastKey = '';
+  var CAPW = 244, FILL_MIN = 30;
+  function fw(v) { return Math.min(CAPW, Math.max(FILL_MIN, CAPW * v)); }
+
+  function rel(r, o) { return { left: r.left - o.left, width: r.width, cx: r.left + r.width / 2, cy: r.top + r.height / 2, top: r.top, bottom: r.bottom, right: r.right }; }
+
+  function init() {
+    N.hydrate();
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ico]'), function (el) { el.innerHTML = ICON[el.getAttribute('data-ico')]; el.style.display = 'flex'; });
+    $('qWifi').innerHTML = '<span class="g">' + ICON.wifi.replace('width="15" height="15"', 'width="18" height="18"') + '</span>';
+    $('qBt').innerHTML = '<span class="g">' + ICON.bt + '</span>';
+    $('qMic').innerHTML = '<span class="g">' + ICON.mic + '</span>';
+    $('qMir').innerHTML = '<span class="g">' + ICON.mir + '</span>';
+    $('sndA').innerHTML = spk(18, 2, false);
+    $('sndB').innerHTML = spk(18, 0, true);
+    open.style.opacity = 1;
+    var segs = Array.prototype.slice.call(document.querySelectorAll('#seg .s'));
+    var so = $('seg').getBoundingClientRect();
+    var k = 1.8;
+    rects = {
+      H: open.offsetHeight,
+      segs: segs.map(function (e) { var r = e.getBoundingClientRect(); return { left: (r.left - so.left) / k, width: r.width / k, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }),
+      segEls: segs,
+      sound: $('qSound').getBoundingClientRect(),
+      cap: $('capVol').getBoundingClientRect(),
+      pods: $('rPods').getBoundingClientRect(),
+      mac: $('rMac').getBoundingClientRect()
+    };
+    M.setNotch(notch, 640, rects.H, 19, 24);
+  }
+
+  var STEPS = [
+    { at: 1.3, kind: 'spring', to: { w: 640, h: 0 } },
+    { at: 7.5, dur: 0.42, to: { w: 185, h: 32 } }
+  ];
+  function pressWin(t, a) { return M.win(t, a, a + 0.04, a + 0.12, a + 0.17); }
+
+  function render(t) {
+    if (!rects) init();
+    STEPS[0].to.h = rects.H;
+    var s = M.track(t, { w: 185, h: 32 }, STEPS);
+    var r = M.radii(s.h, rects.H);
+    M.setNotch(notch, s.w, s.h, r.T, r.B);
+    open.style.opacity = M.win(t, 1.35, 1.65, 7.4, 7.6);
+
+    var pSnd1 = pressWin(t, 2.5), pSnd2 = pressWin(t, 3.3);
+    var muted = M.ease(M.seg(t, 2.52, 2.74)) * (1 - M.ease(M.seg(t, 3.32, 3.54)));
+    var drag = M.ease(M.seg(t, 4.2, 4.9));
+    var v = M.lerp(0.72, 0.40, drag);
+    var pDrag = M.win(t, 4.15, 4.19, 4.93, 4.99);
+    var pSeg = pressWin(t, 5.65);
+    var outP = M.ease(M.seg(t, 5.7, 5.95));
+    var listP = M.ease(M.seg(t, 5.72, 6.0));
+    var pPods = pressWin(t, 6.6);
+    var selP = M.ease(M.seg(t, 6.62, 6.82));
+
+    var qs = $('qSound'), press = Math.max(pSnd1, pSnd2);
+    var a0 = 0.12, bg = [255 * (1 - muted) + 255 * muted, 255 * (1 - muted) + 59 * muted, 255 * (1 - muted) + 48 * muted];
+    var alpha = a0 + (0.9 - a0) * muted;
+    qs.style.background = 'rgba(' + bg.map(Math.round).join(',') + ',' + alpha.toFixed(3) + ')';
+    qs.style.transform = 'scale(' + (1 - 0.06 * press) + ')';
+    $('sndA').style.opacity = 1 - muted; $('sndB').style.opacity = muted;
+    $('sndLa').style.opacity = 1 - muted; $('sndLb').style.opacity = muted;
+
+    var mutedNow = muted > 0.5;
+    var ico = spk(15, spkLevel(v), mutedNow);
+    if (ico !== lastIco) { $('volIco').innerHTML = ico; lastIco = ico; }
+    var f = fw(v);
+    $('volFill').style.width = f + 'px';
+    var dark = f > CAPW - 44;
+    $('volVal').textContent = mutedNow ? 'Muted' : Math.round(v * 100) + '%';
+    $('volVal').style.color = dark ? '#1c1c1e' : 'rgba(255,255,255,.55)';
+    $('volIco').style.color = f >= 24 ? '#1c1c1e' : 'rgba(255,255,255,.8)';
+
+    var pill = $('pill'), A = rects.segs[0], B = rects.segs[2];
+    pill.style.left = M.lerp(A.left, B.left, outP) + 'px';
+    pill.style.width = M.lerp(A.width, B.width, outP) + 'px';
+    rects.segEls.forEach(function (e, i) {
+      var on = i === 0 ? 1 - outP : i === 2 ? outP : 0;
+      e.style.color = 'rgba(255,255,255,' + (0.5 + 0.5 * on).toFixed(3) + ')';
+    });
+    $('lWifi').style.opacity = 1 - listP;
+    $('lOut').style.opacity = listP;
+    $('seg').style.transform = 'scale(' + (1 - 0.03 * pSeg) + ')';
+
+    $('selMac').style.opacity = 1 - selP;
+    $('selPods').style.opacity = selP;
+
+    var p = M.move(t, [
+      { t: 0.6, x: 1560, y: 620 },
+      { t: 1.25, x: 800, y: 40, arc: -0.1 },
+      { t: 1.7, x: 800, y: 40 },
+      { t: 2.4, x: rects.sound.left + rects.sound.width * 0.55, y: rects.sound.top + rects.sound.height * 0.82, arc: 0.1 },
+      { t: 3.55, x: rects.sound.left + rects.sound.width * 0.55, y: rects.sound.top + rects.sound.height * 0.82 },
+      { t: 4.1, x: rects.cap.left + fw(0.72) * 1.8, y: rects.cap.top + rects.cap.height / 2, arc: 0.1 },
+      { t: 4.99, x: rects.cap.left + fw(0.40) * 1.8, y: rects.cap.top + rects.cap.height / 2 },
+      { t: 5.55, x: rects.segs[2].cx - 10, y: rects.segs[2].cy + 2, arc: 0.1 },
+      { t: 6.0, x: rects.segs[2].cx - 10, y: rects.segs[2].cy + 2 },
+      { t: 6.5, x: rects.pods.left + 226, y: rects.pods.top + rects.pods.height * 0.45, arc: -0.1 },
+      { t: 6.9, x: rects.pods.left + 226, y: rects.pods.top + rects.pods.height * 0.45 },
+      { t: 7.45, x: rects.pods.left + 300, y: rects.pods.top + 250, arc: 0.1 }
+    ]);
+    if (t >= 4.1 && t <= 4.99) {
+      p.x = rects.cap.left + fw(v) * 1.8;
+      p.y = rects.cap.top + rects.cap.height / 2;
+    }
+
+    var inPods = p.x >= rects.pods.left && p.x <= rects.pods.right && p.y >= rects.pods.top && p.y <= rects.pods.bottom;
+    var hov = (inPods ? 1 : 0) * M.win(t, 6.0, 6.15, 7.3, 7.45) * listP;
+    var podsEl = $('rPods');
+    podsEl.style.background = 'rgba(255,255,255,' + (0.06 * hov + 0.04 * pPods).toFixed(3) + ')';
+    podsEl.style.transform = 'scale(' + (1 - 0.03 * pPods) + ')';
+
+    var op = M.win(t, 0.55, 0.65, 7.1, 7.55);
+    M.placeCursor(cursor, p.x, p.y, op, 1 - 0.06 * Math.max(press, pDrag, pSeg, pPods));
+  }
+
+  window.SCENE = { width: 1600, height: 560, duration: 8.4, fps: 30, render: render };
+})();
+</script>
+</body>
+</html>

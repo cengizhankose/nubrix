@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nubrix motion: alerts</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="motion-kit.css">
+<style>
+  .al { display: flex; align-items: center; gap: 6px; width: 150px; flex: none; }
+  .al .t { font-size: 12px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ar { width: 150px; flex: none; text-align: right; font-size: 11px; font-weight: 500; color: rgba(255,255,255,.45); white-space: nowrap; }
+  .ar.lvl { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .ai { display: flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex: none; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene" style="--W:1600px;--H:220px;--s:1.8">
+  <div class="desk"></div>
+  <div class="stage">
+    <div class="menubar"><div class="left"><span class="dot"></span><span class="app">Finder</span></div><div class="right"><span>Mon&nbsp;&nbsp;09:41</span></div></div>
+    <div class="notch closed" id="notch"><div class="notch-body" id="body"></div></div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="motion-kit.js"></script>
+<script>
+(function () {
+  var M = window.Motion;
+  var notch = document.getElementById('notch'), body = document.getElementById('body');
+  var ICONS = {
+    pods: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3a4.5 4.5 0 0 0-4.5 4.5c0 2.3 1.6 4 3.6 4.4V19a1.4 1.4 0 0 0 2.8 0v-7.1c2-.4 3.6-2.1 3.6-4.4A4.5 4.5 0 0 0 8.5 3z" transform="translate(1.6 0) scale(.95)"/><path d="M18 8.5a3.3 3.3 0 0 1 0 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    headphones: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-4a8 8 0 0 1 16 0v4"/><rect x="2.5" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16.5" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg>',
+    drive: '<svg width="16" height="16" viewBox="0 0 24 24"><path d="M5.2 4h13.6c.9 0 1.7.6 2 1.4L22 12.5v5.2c0 1.2-1 2.3-2.3 2.3H4.3C3 20 2 18.9 2 17.7v-5.2L3.200 5.400c.3-.8 1.100-1.400 2-1.400z" fill="currentColor"/><circle cx="17.5" cy="16" r="1.4" fill="#000"/><path d="M5.5 12.500h13" stroke="#000" stroke-width="1.400" stroke-linecap="round" opacity=".7"/></svg>',
+    share: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="3" width="15" height="11" rx="2"/><rect x="8" y="9" width="14" height="11" rx="2" fill="currentColor" fill-opacity=".35"/></svg>'
+  };
+  var BANNERS = [
+    { icon: 'pods', color: '#fff', title: 'AirPods Pro', right: '85%', rcolor: 'var(--green)', lvl: true },
+    { icon: 'headphones', color: 'rgb(89,166,255)', title: 'Sound output', right: 'Bluetooth' },
+    { icon: 'drive', color: 'var(--green)', title: 'Drive', right: 'Backup SSD' },
+    { icon: 'share', color: 'var(--orange)', title: 'Screen is shared', right: 'Notch visible' }
+  ];
+  var layers = BANNERS.map(function (b) {
+    var d = document.createElement('div');
+    d.className = 'layer';
+    d.style.width = '523px'; d.style.padding = '0 14px';
+    d.innerHTML = '<div class="row"><div class="al"><span class="ai" style="color:' + b.color + '">' + ICONS[b.icon] + '</span><span class="t">' + b.title + '</span></div>' +
+      '<div class="gap"></div><div class="ar' + (b.lvl ? ' lvl' : '') + '"' + (b.rcolor ? ' style="color:' + b.rcolor + '"' : '') + '>' + b.right + '</div></div>';
+    body.appendChild(d);
+    return d;
+  });
+
+  var START = 0.7, PITCH = 1.8, HOLD = 1.3;
+  var STEPS = [];
+  BANNERS.forEach(function (b, i) {
+    var b0 = START + i * PITCH;
+    STEPS.push({ at: b0, kind: 'spring', to: { w: 523, h: 32 } });
+    STEPS.push({ at: b0 + HOLD, dur: 0.32, to: { w: 185, h: 32 } });
+  });
+
+  function render(t) {
+    var s = M.track(t, { w: 185, h: 32 }, STEPS);
+    M.setNotch(notch, s.w, s.h, 6, 14);
+    layers.forEach(function (el, i) {
+      var b0 = START + i * PITCH;
+      el.style.opacity = M.win(t, b0 + 0.1, b0 + 0.32, b0 + HOLD - 0.02, b0 + HOLD + 0.12);
+    });
+  }
+
+  window.SCENE = { width: 1600, height: 220, duration: START + BANNERS.length * PITCH + 0.5, fps: 30, render: render };
+})();
+</script>
+</body>
+</html>

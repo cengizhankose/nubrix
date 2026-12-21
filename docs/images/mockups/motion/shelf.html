@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nubrix motion: shelf</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="motion-kit.css">
+<style>
+  .sh-row { display: flex; gap: 12px; height: 138px; }
+  .sh-share { width: 138px; height: 138px; position: relative; flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; }
+  .sh-share .dash, .sh-panel .dash { position: absolute; inset: 0; }
+  .sh-share .circle { width: 55px; height: 55px; border-radius: 50%; background: rgba(255, 255, 255, .09); display: flex; align-items: center; justify-content: center; color: var(--gray); }
+  .sh-share .label { font-family: var(--rounded); font-size: 13px; font-weight: 700; line-height: 16px; color: rgba(255, 255, 255, .8); }
+  .sh-panel { position: relative; flex: 1; height: 138px; }
+  .sh-items { position: absolute; left: 8px; top: 8px; display: flex; gap: 8px; }
+  .sh-item { width: 115px; padding: 10px 5px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .sh-item.sel { background: rgba(10, 132, 255, .15); box-shadow: inset 0 0 0 2px rgba(10, 132, 255, .8); }
+  .sh-item .ico { width: 56px; height: 56px; position: relative; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .15)); }
+  .sh-item .ico svg { width: 56px; height: 56px; }
+  .sh-item .nm { width: 105px; height: 30px; text-align: center; font-size: 12px; font-weight: 500; line-height: 15px; color: #fff; white-space: nowrap; }
+  .dicon { position: absolute; width: 130px; text-align: center; }
+  .dicon .dsel { position: absolute; left: 14px; top: -6px; width: 102px; height: 104px; border-radius: 10px; background: rgba(255, 255, 255, .2); opacity: 0; }
+  .dicon svg { position: relative; width: 92px; height: 92px; margin: 0 auto; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .3)); }
+  .dicon .dn { position: relative; margin-top: 8px; display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 16px; font-weight: 500; line-height: 20px; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .6); white-space: nowrap; }
+  .ghost { position: absolute; left: 0; top: 0; width: 76px; opacity: 0; z-index: 40; pointer-events: none; text-align: center; }
+  .ghost svg { width: 62px; height: 62px; margin: 0 auto; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45)); }
+  .ghost .gn { margin: 3px auto 0; display: inline-block; padding: 1px 7px; border-radius: 6px; background: rgba(10, 132, 255, .95); font-size: 11px; font-weight: 500; line-height: 14px; color: #fff; white-space: nowrap; }
+  .sh-item.newi { opacity: 0; }
+  .sh-share .busy, .sh-share .busy2 { display: none; }
+  .ovl { position: absolute; inset: 0; border-radius: 12px; background: rgba(0, 0, 0, .3); display: flex; align-items: center; justify-content: center; color: #fff; opacity: 0; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene" style="--W:1600px;--H:560px;--s:1.8">
+  <div class="desk"></div>
+  <div class="dicon" id="dA" style="left:1460px;top:108px"><span class="dsel"></span><svg viewBox="0 0 56 56">
+                    <path d="M10 3.5C10 2 11 1 12.5 1H37l10 10v41.5c0 1.5-1 2.5-2.5 2.5h-32C11 55 10 54 10 52.5z" fill="#ece8df"/>
+                    <path d="M37 1v7.5c0 1.4 1.1 2.5 2.5 2.5H47z" fill="#c8c2b4"/>
+                    <g fill="#5f5a50"><rect x="25" y="2.5" width="3" height="3"/><rect x="28" y="5.5" width="3" height="3"/><rect x="25" y="8.5" width="3" height="3"/><rect x="28" y="11.5" width="3" height="3"/><rect x="25" y="14.5" width="3" height="3"/><rect x="28" y="17.5" width="3" height="3"/><rect x="25" y="20.5" width="3" height="3"/><rect x="28" y="23.5" width="3" height="3"/></g>
+                    <rect x="24.2" y="27" width="7.6" height="10.5" rx="2" fill="#8a8476"/><rect x="26.6" y="31" width="2.8" height="4.4" rx="1.2" fill="#ece8df"/>
+                    <text x="14.5" y="50.6" font-family="-apple-system, sans-serif" font-size="6.2" font-weight="700" fill="#6e6a60">ZIP</text>
+                  </svg><div class="dn" id="dAn">build-2.4.zip</div></div>
+  <div class="dicon" id="dB" style="left:1460px;top:296px"><span class="dsel"></span><svg viewBox="0 0 56 56"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c7b8"/><stop offset="1" stop-color="#3b5bdb"/></linearGradient></defs><rect x="5" y="9" width="46" height="38" rx="3" fill="#fff"/><rect x="7.5" y="11.5" width="41" height="33" rx="1.5" fill="url(#pg)"/><circle cx="18" cy="21" r="3.4" fill="#ffe27a"/><path d="M7.5 44.5 L21 30 L30 38 L38 27 L48.5 40 V44.5Z" fill="#0d3a52" opacity=".85"/></svg><div class="dn" id="dBn">team-photo.jpg</div></div>
+  <div class="stage">
+    <div class="menubar"><div class="left"><span class="dot"></span><span class="app">Finder</span></div><div class="right"><span>Mon&nbsp;&nbsp;09:41</span></div></div>
+    <div class="notch closed" id="notch">
+      <div class="notch-body">
+        <div class="layer" id="hero" style="width:640px;padding:0 31px 12px">
+          <div class="nx-header">
+            <div class="nx-left">
+              <div class="tabs">
+                <div class="tab"><i data-icon="house" data-size="15"></i></div>
+                <div class="tab sel"><i data-icon="tray" data-size="15"></i></div>
+                <div class="tab"><i data-icon="stack" data-size="15"></i></div>
+                <div class="tab"><i data-icon="sparkle" data-size="15"></i></div>
+                <div class="tab"><i data-icon="terminal" data-size="15"></i></div>
+              </div>
+            </div>
+            <div class="nx-gap"></div>
+            <div class="nx-right">
+              <div class="date-pill">Mon 2</div>
+              <div class="round-btn"><i data-icon="camera" data-size="16"></i></div>
+              <div class="round-btn"><i data-icon="gear" data-size="16"></i></div>
+              <div class="battery-pct">
+                <span class="pct">64%</span>
+                <div class="battery">
+                  <svg width="31" height="15" viewBox="0 0 31 15">
+                    <rect x=".5" y=".5" width="27" height="14" rx="4.2" fill="none" stroke="#fff" stroke-opacity=".5"/>
+                    <path d="M29 5v5c1-.3 1.7-1.2 1.7-2.5S30 5.3 29 5z" fill="#fff" fill-opacity=".5"/>
+                    <rect x="2" y="2.9" width="15.4" height="9.25" rx="2.5" fill="#fff"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nx-content">
+            <div class="sh-row">
+              <div class="sh-share" id="zone">
+                <svg class="dash" width="138" height="138" viewBox="0 0 138 138"><rect id="zdash" x="0" y="0" width="138" height="138" rx="12" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 10"/></svg>
+                <div class="circle" id="zcircle">
+                  <svg id="zicon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.4M7.6 7.6 12 3.2l4.4 4.4M8 10.2H6.6A2.2 2.2 0 0 0 4.4 12.4v6.4A2.2 2.2 0 0 0 6.6 21h10.8a2.2 2.2 0 0 0 2.2-2.2v-6.4a2.2 2.2 0 0 0-2.2-2.2H16"/></svg>
+                </div>
+                <div class="label">AirDrop</div>
+                <div class="ovl" id="ovl"><span data-spin="18"></span></div>
+              </div>
+              <div class="sh-panel" id="panel">
+                <svg class="dash" width="428" height="138" viewBox="0 0 428 138"><rect id="pdash" x="0" y="0" width="428" height="138" rx="16" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 10"/></svg>
+                <div class="sh-items" id="items"><div class="sh-item">
+                  <div class="ico"><svg viewBox="0 0 56 56">
+                    <rect x="7" y="0.5" width="42" height="55" rx="3" fill="#f7f7f9"/><rect x="7" y="0.5" width="42" height="55" rx="3" fill="none" stroke="rgba(0,0,0,.14)"/>
+                    <rect x="12" y="7" width="20" height="3.2" rx="1.2" fill="#2b2f3a"/>
+                    <rect x="12" y="12.6" width="13" height="2" rx="1" fill="#9aa0ad"/>
+                    <rect x="12" y="20" width="32" height="17" rx="2" fill="#e8ebf5"/>
+                    <rect x="15" y="29" width="4" height="6" rx=".8" fill="#6a7bff"/><rect x="21" y="25" width="4" height="10" rx=".8" fill="#6a7bff"/><rect x="27" y="27.5" width="4" height="7.5" rx=".8" fill="#a24bd8"/><rect x="33" y="23" width="4" height="12" rx=".8" fill="#e0407c"/><rect x="39" y="26" width="3" height="9" rx=".8" fill="#ff9a52"/>
+                    <rect x="12" y="41" width="32" height="1.8" rx=".9" fill="#c4c8d2"/><rect x="12" y="45" width="32" height="1.8" rx=".9" fill="#c4c8d2"/><rect x="12" y="49" width="20" height="1.8" rx=".9" fill="#c4c8d2"/>
+                  </svg></div>
+                  <div class="nm">design-review.pdf</div>
+                </div><div class="sh-item">
+                  <div class="ico"><svg viewBox="0 0 56 56">
+                    <defs>
+                      <linearGradient id="s_sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#150a3a"/><stop offset=".45" stop-color="#5a1c86"/><stop offset=".72" stop-color="#e0407c"/><stop offset="1" stop-color="#ff9a52"/></linearGradient>
+                      <linearGradient id="s_sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff4f8b"/></linearGradient>
+                      <clipPath id="s_clip"><rect x="0" y="10.5" width="56" height="35" rx="3"/></clipPath>
+                    </defs>
+                    <g clip-path="url(#s_clip)">
+                      <svg x="0" y="10.5" width="56" height="35" viewBox="0 20 128 80" preserveAspectRatio="xMidYMid slice">
+                        <rect width="128" height="128" fill="url(#s_sky)"/>
+                        <g fill="#fff" opacity=".8"><circle cx="18" cy="26" r="1"/><circle cx="44" cy="22" r=".8"/><circle cx="96" cy="26" r="1"/><circle cx="112" cy="40" r=".8"/></g>
+                        <circle cx="64" cy="76" r="30" fill="url(#s_sun)"/>
+                        <path d="M0 96 L24 84 L44 94 L70 80 L98 94 L128 86 V128 H0Z" fill="#1b0f33"/>
+                        <path d="M0 108 L128 100 V128 H0Z" fill="#0d0620"/>
+                      </svg>
+                    </g>
+                    <rect x=".5" y="11" width="55" height="34" rx="3" fill="none" stroke="rgba(255,255,255,.18)"/>
+                  </svg></div>
+                  <div class="nm">hero@2x.png</div>
+                </div><div class="newwrap" id="newi" style="opacity:0"><div class="sh-item">
+                  <div class="ico"><svg viewBox="0 0 56 56">
+                    <path d="M10 3.5C10 2 11 1 12.5 1H37l10 10v41.5c0 1.5-1 2.5-2.5 2.5h-32C11 55 10 54 10 52.5z" fill="#ece8df"/>
+                    <path d="M37 1v7.5c0 1.4 1.1 2.5 2.5 2.5H47z" fill="#c8c2b4"/>
+                    <g fill="#5f5a50"><rect x="25" y="2.5" width="3" height="3"/><rect x="28" y="5.5" width="3" height="3"/><rect x="25" y="8.5" width="3" height="3"/><rect x="28" y="11.5" width="3" height="3"/><rect x="25" y="14.5" width="3" height="3"/><rect x="28" y="17.5" width="3" height="3"/><rect x="25" y="20.5" width="3" height="3"/><rect x="28" y="23.5" width="3" height="3"/></g>
+                    <rect x="24.2" y="27" width="7.6" height="10.5" rx="2" fill="#8a8476"/><rect x="26.6" y="31" width="2.8" height="4.4" rx="1.2" fill="#ece8df"/>
+                    <text x="14.5" y="50.6" font-family="-apple-system, sans-serif" font-size="6.2" font-weight="700" fill="#6e6a60">ZIP</text>
+                  </svg></div>
+                  <div class="nm">build-2.4.zip</div>
+                </div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ghost" id="gA"><svg viewBox="0 0 56 56">
+                    <path d="M10 3.5C10 2 11 1 12.5 1H37l10 10v41.5c0 1.5-1 2.5-2.5 2.5h-32C11 55 10 54 10 52.5z" fill="#ece8df"/>
+                    <path d="M37 1v7.5c0 1.4 1.1 2.5 2.5 2.5H47z" fill="#c8c2b4"/>
+                    <g fill="#5f5a50"><rect x="25" y="2.5" width="3" height="3"/><rect x="28" y="5.5" width="3" height="3"/><rect x="25" y="8.5" width="3" height="3"/><rect x="28" y="11.5" width="3" height="3"/><rect x="25" y="14.5" width="3" height="3"/><rect x="28" y="17.5" width="3" height="3"/><rect x="25" y="20.5" width="3" height="3"/><rect x="28" y="23.5" width="3" height="3"/></g>
+                    <rect x="24.2" y="27" width="7.6" height="10.5" rx="2" fill="#8a8476"/><rect x="26.6" y="31" width="2.8" height="4.4" rx="1.2" fill="#ece8df"/>
+                    <text x="14.5" y="50.6" font-family="-apple-system, sans-serif" font-size="6.2" font-weight="700" fill="#6e6a60">ZIP</text>
+                  </svg><div class="gn">build-2.4.zip</div></div>
+  <div class="ghost" id="gB"><svg viewBox="0 0 56 56"><defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22c7b8"/><stop offset="1" stop-color="#3b5bdb"/></linearGradient></defs><rect x="5" y="9" width="46" height="38" rx="3" fill="#fff"/><rect x="7.5" y="11.5" width="41" height="33" rx="1.5" fill="url(#pg)"/><circle cx="18" cy="21" r="3.4" fill="#ffe27a"/><path d="M7.5 44.5 L21 30 L30 38 L38 27 L48.5 40 V44.5Z" fill="#0d3a52" opacity=".85"/></svg><div class="gn">team-photo.jpg</div></div>
+</div>
+<script src="../icons.js"></script>
+<script src="motion-kit.js"></script>
+<script>
+(function () {
+  var M = window.Motion, N = window.Nubrix;
+  var scene = document.getElementById('scene'), notch = document.getElementById('notch'), hero = document.getElementById('hero');
+  var dA = document.getElementById('dA'), dB = document.getElementById('dB');
+  var gA = document.getElementById('gA'), gB = document.getElementById('gB');
+  var zone = document.getElementById('zone'), panel = document.getElementById('panel'), newi = document.getElementById('newi');
+  var zdash = document.getElementById('zdash'), pdash = document.getElementById('pdash');
+  var zcircle = document.getElementById('zcircle'), zicon = document.getElementById('zicon'), ovl = document.getElementById('ovl');
+  var cursor = M.makeCursor(scene);
+  var HH = 0, ready = false, R = {};
+  var C1 = 1.65, C2 = 3.8, C3 = 5.05, C4 = 6.7;
+  var ACC = [10, 132, 255];
+
+  function rectOf(el) { var r = el.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; }
+  function over(r, p) {
+    if (p.x < r.left || p.x > r.right || p.y < r.top || p.y > r.bottom) return 0;
+    return M.clamp(Math.min(p.x - r.left, r.right - p.x, p.y - r.top, r.bottom - p.y) / 14, 0, 1);
+  }
+
+  function init() {
+    N.hydrate();
+    HH = hero.offsetHeight;
+    M.setNotch(notch, 640, HH, 19, 24);
+    hero.style.opacity = 1;
+    R.a = rectOf(dA.querySelector('svg'));
+    R.b = rectOf(dB.querySelector('svg'));
+    R.panel = rectOf(panel);
+    R.zone = rectOf(zone);
+    R.slot = rectOf(newi.firstElementChild);
+    ready = true;
+  }
+
+  var STEPS = [
+    { at: 2.65, kind: 'spring', to: { w: 640, h: 0 } },
+    { at: 8.0, dur: 0.45, to: { w: 185, h: 32 } }
+  ];
+
+  function pressAt(t, c) { return M.win(t, c - 0.05, c, c + 0.08, c + 0.17); }
+
+  function place(g, x, y, op, sc) {
+    g.style.opacity = op;
+    g.style.transform = 'translate(' + (x - 38) + 'px,' + (y - 6) + 'px) scale(' + sc + ')';
+    g.style.transformOrigin = '38px 6px';
+  }
+
+  function render(t) {
+    if (!ready) init();
+    STEPS[0].to.h = HH;
+    var s = M.track(t, { w: 185, h: 32 }, STEPS);
+    var r = M.radii(s.h, HH);
+    M.setNotch(notch, s.w, s.h, r.T, r.B);
+    hero.style.opacity = M.win(t, 2.7, 3.0, 8.0, 8.2);
+    M.spin(notch, t);
+
+    var p = M.move(t, [
+      { t: 0.6, x: 1200, y: 520 },
+      { t: 1.5, x: R.a.x, y: R.a.y, arc: -0.1 },
+      { t: 1.8, x: R.a.x, y: R.a.y },
+      { t: 2.75, x: 840, y: 45, arc: -0.1 },
+      { t: 3.5, x: R.slot.x, y: R.slot.y },
+      { t: 3.85, x: R.slot.x, y: R.slot.y },
+      { t: 4.9, x: R.b.x, y: R.b.y, arc: 0.15 },
+      { t: 5.3, x: R.b.x, y: R.b.y },
+      { t: 6.2, x: R.zone.x + 34, y: R.zone.y - 38, arc: -0.1 },
+      { t: 6.75, x: R.zone.x + 34, y: R.zone.y - 38 },
+      { t: 7.6, x: 1050, y: 440, arc: 0.1 }
+    ]);
+
+    var p1 = pressAt(t, C1), p3 = pressAt(t, C3);
+    var selA = M.win(t, C1, C1 + 0.08, 3.8, 3.95), selB = M.win(t, C3, C3 + 0.08, C4, C4 + 0.15);
+    [[dA, selA, p1], [dB, selB, p3]].forEach(function (d) {
+      d[0].querySelector('.dsel').style.opacity = d[1];
+      d[0].querySelector('.dn').style.background = 'rgba(10,132,255,' + (0.95 * d[1]).toFixed(3) + ')';
+      d[0].querySelector('svg').style.transform = 'scale(' + (1 - 0.03 * d[2]) + ')';
+    });
+
+    var dragA = M.win(t, 1.8, 1.9, C2, C2 + 0.01), dragB = M.win(t, 5.3, 5.4, C4, C4 + 0.01);
+    var land = M.ease(M.seg(t, C2, C2 + 0.15));
+    var ax = M.lerp(p.x, R.slot.x, land), ay = M.lerp(p.y, R.slot.y, land);
+    place(gA, ax, ay + 10, M.win(t, 1.8, 1.9, C2 + 0.05, C2 + 0.17), M.lerp(1, 0.9, land));
+    var gone = M.ease(M.seg(t, C4, C4 + 0.15));
+    place(gB, p.x, p.y + 10, M.win(t, 5.3, 5.4, C4 + 0.05, C4 + 0.17), 1 - 0.4 * gone);
+
+    var panelAc = Math.max(over(R.panel, p) * (dragA > 0 ? 1 : 0), over(R.panel, p) * (t > 5.3 && t < C4 ? 1 : 0)) * M.win(t, 1.8, 1.9, C4, C4 + 0.01);
+    if (t > C2 && t < 5.3) panelAc = 0;
+    var zoneAc = over(R.zone, p) * (t > 5.3 && t < C4 ? 1 : 0);
+    var pc = M.mix([255, 255, 255], ACC, panelAc), zc = M.mix([255, 255, 255], ACC, zoneAc);
+    pdash.setAttribute('stroke', 'rgba(' + pc.join(',') + ',' + (0.1 + 0.8 * panelAc).toFixed(3) + ')');
+    zdash.setAttribute('stroke', 'rgba(' + zc.join(',') + ',' + (0.1 + 0.8 * zoneAc).toFixed(3) + ')');
+    zcircle.style.background = 'rgba(255,255,255,' + (0.09 + 0.02 * zoneAc).toFixed(3) + ')';
+    var ic = M.mix([152, 152, 157], ACC, zoneAc);
+    zicon.style.color = 'rgb(' + ic.join(',') + ')';
+    zicon.style.transform = 'scale(' + (1 + 0.06 * M.spring(t, 6.0) * zoneAc) + ')';
+    ovl.style.opacity = M.win(t, C4 + 0.05, C4 + 0.15, 7.55, 7.8);
+
+    var sp = M.spring(t, C2 + 0.04);
+    newi.style.opacity = M.seg(t, C2 + 0.04, C2 + 0.2);
+    newi.firstElementChild.style.transform = 'scale(' + (0.8 + 0.2 * sp) + ')';
+
+    var pr = p1 + p3;
+    var op = M.win(t, 0.55, 0.65, 7.5, 7.9);
+    M.placeCursor(cursor, p.x, p.y, op, 1 - 0.06 * pr);
+  }
+
+  window.SCENE = { width: 1600, height: 560, duration: 9, fps: 30, render: render };
+})();
+</script>
+</body>
+</html>
