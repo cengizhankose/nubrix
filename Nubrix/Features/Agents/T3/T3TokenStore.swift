@@ -1,6 +1,11 @@
 import Foundation
 import Security
 
+struct T3StoredToken: Codable, Equatable, Sendable {
+    let token: String
+    let issuedAt: Date
+}
+
 struct T3TokenStore: Sendable {
     static let service = "dev.nubrix.t3"
     static let account = "orchestration-read"
@@ -13,7 +18,7 @@ struct T3TokenStore: Sendable {
         ]
     }
 
-    func read() -> String? {
+    func read() -> T3StoredToken? {
         var request = query
         request[kSecReturnData as String] = true
         request[kSecMatchLimit as String] = kSecMatchLimitOne
@@ -21,11 +26,14 @@ struct T3TokenStore: Sendable {
         guard SecItemCopyMatching(request as CFDictionary, &result) == errSecSuccess,
               let data = result as? Data
         else { return nil }
-        return String(data: data, encoding: .utf8)
+        guard let stored = try? JSONDecoder().decode(T3StoredToken.self, from: data),
+              T3TokenIssuer.validated(stored.token) == stored.token
+        else { return nil }
+        return stored
     }
 
-    func save(_ token: String) -> Bool {
-        let data = Data(token.utf8)
+    func save(_ stored: T3StoredToken) -> Bool {
+        guard let data = try? JSONEncoder().encode(stored) else { return false }
         let update = SecItemUpdate(query as CFDictionary, [kSecValueData as String: data] as CFDictionary)
         if update == errSecSuccess { return true }
         guard update == errSecItemNotFound else { return false }
@@ -42,6 +50,12 @@ struct T3TokenStore: Sendable {
 
 enum T3TokenIssuer {
     static let maxReplyBytes = 16 * 1024
+    static let lifetime: TimeInterval = 30 * 24 * 60 * 60
+    static let renewalWindow: TimeInterval = 24 * 60 * 60
+
+    static func isNearExpiry(issuedAt: Date, now: Date) -> Bool {
+        now.timeIntervalSince(issuedAt) >= lifetime - renewalWindow
+    }
 
     enum Failure: String, Error, Equatable {
         case cliMissing

@@ -13,12 +13,15 @@ final class T3ThreadStore: ObservableObject {
 
     private let client = T3Client()
     private let tokens = T3TokenStore()
-    private var token: String?
+    private var token: T3StoredToken?
+    private var needsReconnect = false
     private var lastIssueAt: Date?
     private var lastIssueFailure: String?
     private var loop: Task<Void, Never>?
     private var started = false
     private var enabledCancellable: AnyCancellable?
+
+    private static let rejectedMessage = "T3 Code rejected Nubrix's token. Press Reconnect to issue a new one."
 
     private var isEnabled: Bool { Defaults[.t3Enabled] }
 
@@ -36,6 +39,7 @@ final class T3ThreadStore: ObservableObject {
     func reconnect() {
         guard isEnabled else { return }
         token = nil
+        needsReconnect = false
         lastIssueAt = nil
         lastIssueFailure = nil
         status = .connecting
@@ -52,8 +56,11 @@ final class T3ThreadStore: ObservableObject {
         loop?.cancel()
         loop = nil
         token = nil
+        needsReconnect = false
         lastIssueAt = nil
         lastIssueFailure = nil
+        let tokens = tokens
+        Task.detached { tokens.delete() }
         AgentSessionStore.shared.syncT3([])
         status = .off
     }
@@ -86,11 +93,15 @@ final class T3ThreadStore: ObservableObject {
             return Self.probeInterval
         }
         guard !Task.isCancelled, isEnabled else { return Self.pollInterval }
+        if needsReconnect {
+            status = .authFailed(Self.rejectedMessage)
+            return Self.probeInterval
+        }
         if status == .notRunning || status == .off { status = .connecting }
         guard let token = await currentToken() else { return Self.pollInterval }
         guard !Task.isCancelled, isEnabled else { return Self.pollInterval }
         do {
-            let sessions = try await client.sessions(server: server, token: token)
+            let sessions = try await client.sessions(server: server, token: token.token)
             guard !Task.isCancelled, isEnabled else { return Self.pollInterval }
             AgentSessionStore.shared.syncT3(sessions)
             status = .connected(threads: sessions.count)
@@ -98,13 +109,15 @@ final class T3ThreadStore: ObservableObject {
         } catch T3ClientFailure.unauthorized {
             guard !Task.isCancelled else { return Self.pollInterval }
             self.token = nil
-            let tokens = tokens
-            await Task.detached { tokens.delete() }.value
-            if let last = lastIssueAt, Date().timeIntervalSince(last) < Self.reissueGap {
-                status = .authFailed("T3 Code rejected Nubrix's token. Try Reconnect.")
-                return Self.pollInterval
+            if T3TokenIssuer.isNearExpiry(issuedAt: token.issuedAt, now: Date()) {
+                let tokens = tokens
+                await Task.detached { tokens.delete() }.value
+                return 0
             }
-            return 0
+            needsReconnect = true
+            AgentSessionStore.shared.syncT3([])
+            status = .authFailed(Self.rejectedMessage)
+            return Self.probeInterval
         } catch {
             guard !Task.isCancelled else { return Self.pollInterval }
             status = .failed((error as? T3ClientFailure ?? .network).message)
@@ -112,26 +125,27 @@ final class T3ThreadStore: ObservableObject {
         }
     }
 
-    private func currentToken() async -> String? {
+    private func currentToken() async -> T3StoredToken? {
         if let token { return token }
         let tokens = tokens
-        if let saved = await Task.detached(operation: { tokens.read() }).value, T3TokenIssuer.validated(saved) == saved {
+        if let saved = await Task.detached(operation: { tokens.read() }).value {
             token = saved
             return saved
         }
         guard !Task.isCancelled, isEnabled else { return nil }
         if let last = lastIssueAt, Date().timeIntervalSince(last) < Self.reissueGap {
-            status = lastIssueFailure.map { .failed($0) } ?? .authFailed("T3 Code rejected Nubrix's token. Try Reconnect.")
+            if let failure = lastIssueFailure { status = .failed(failure) }
             return nil
         }
         lastIssueAt = Date()
         switch await T3TokenIssuer.issue() {
         case .success(let issued):
             lastIssueFailure = nil
-            _ = await Task.detached { tokens.save(issued) }.value
             guard !Task.isCancelled, isEnabled else { return nil }
-            token = issued
-            return issued
+            let stored = T3StoredToken(token: issued, issuedAt: Date())
+            _ = await Task.detached { tokens.save(stored) }.value
+            token = stored
+            return stored
         case .failure(let failure):
             lastIssueFailure = failure.message
             guard !Task.isCancelled, isEnabled else { return nil }
