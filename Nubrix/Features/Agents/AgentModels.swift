@@ -223,6 +223,11 @@ struct AgentRateLimits: Equatable {
     }
 }
 
+enum AgentSessionOrigin: Equatable {
+    case claude
+    case t3(T3ThreadRef)
+}
+
 struct AgentSession: Identifiable, Equatable {
     let id: String
     var cwd: String
@@ -244,6 +249,13 @@ struct AgentSession: Identifiable, Equatable {
     var estimatedCostUSD: Double?
     var lastUsageMessageID: String?
     var process: AgentProcess?
+    var origin: AgentSessionOrigin = .claude
+    var title: String? = nil
+
+    var isT3: Bool {
+        if case .t3 = origin { return true }
+        return false
+    }
 
     var contextWindow: Int? {
         if let contextWindowSize, contextWindowSize > 0 { return contextWindowSize }
@@ -261,7 +273,10 @@ struct AgentSession: Identifiable, Equatable {
         return nil
     }
 
-    var project: String { AgentText.projectName(cwd: cwd) }
+    var project: String {
+        if let title, !title.isEmpty { return title }
+        return AgentText.projectName(cwd: cwd)
+    }
 
     var projectWithBranch: String {
         guard let branch, !branch.isEmpty else { return project }

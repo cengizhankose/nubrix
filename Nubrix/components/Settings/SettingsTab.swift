@@ -35,6 +35,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     case shelf
     case huds
     case claudeCode
+    case t3Code
     case github
     case dev
     case mouse
@@ -51,6 +52,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .theme: return "Theme"
         case .permissions: return "Permissions"
         case .claudeCode: return "Claude Code"
+        case .t3Code: return "T3 Code"
         case .github: return "GitHub"
         case .dev: return "Dev"
         case .tabs: return "Tabs"
@@ -75,6 +77,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
         case .theme: return "paintpalette"
         case .permissions: return "lock.shield"
         case .claudeCode: return "sparkle"
+        case .t3Code: return "bubble.left.and.text.bubble.right"
         case .github: return "arrow.triangle.branch"
         case .dev: return "terminal.fill"
         case .tabs: return "rectangle.split.3x1"
@@ -95,7 +98,7 @@ enum SettingsTab: String, CaseIterable, Identifiable {
     var group: SettingsTabGroup {
         switch self {
         case .general, .appearance, .theme, .permissions: return .main
-        case .claudeCode, .github, .dev: return .developer
+        case .claudeCode, .t3Code, .github, .dev: return .developer
         case .tabs, .notifications, .everyday, .vitrin, .media, .calendar, .shelf, .huds: return .notch
         case .mouse, .shortcuts, .advanced, .about: return .app
         }
@@ -129,6 +132,7 @@ final class SettingsNavigation: ObservableObject {
 
 enum SettingsLinks {
     static let claudeCodeGuide = URL(string: "https://github.com/murathanbakti/nubrix/blob/main/docs/nubrix/CLAUDE-CODE.md")!
+    static let t3CodeGuide = URL(string: "https://github.com/murathanbakti/nubrix/blob/main/docs/nubrix/T3-CODE.md")!
     static let permissionsAndSettings = URL(string: "https://github.com/murathanbakti/nubrix/blob/main/docs/nubrix/PERMISSIONS-AND-SETTINGS.md")!
     static let notificationsGuide = URL(string: "https://github.com/murathanbakti/nubrix/blob/main/docs/nubrix/PERMISSIONS-AND-SETTINGS.md#notifications")!
 }

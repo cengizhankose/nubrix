@@ -180,6 +180,18 @@ class NubrixHelper: NSObject, NubrixHelperProtocol {
         }
     }
 
+    @objc func fetchT3Server(with reply: @escaping (Data) -> Void) {
+        DispatchQueue.global(qos: .utility).async {
+            reply(T3Probe.server().encoded())
+        }
+    }
+
+    @objc func issueT3Token(with reply: @escaping (Data) -> Void) {
+        DispatchQueue.global(qos: .utility).async {
+            reply(T3Probe.issueToken().encoded())
+        }
+    }
+
     private let systemNotificationReader = SystemNotificationReader()
     private let systemNotificationQueue = DispatchQueue(label: "dev.nubrix.helper.systemNotifications", qos: .utility)
 

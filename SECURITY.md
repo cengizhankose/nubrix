@@ -19,7 +19,7 @@ Nubrix runs locally. Areas where reports are most useful:
 - the Claude Code hook scripts (`~/.config/nubrix/bin/`, installed by `install-hooks.sh`), the installer and `notchctl`: for example a way to make them run attacker-controlled code, send a token elsewhere or approve a request without the user
 - the loopback event server and its authentication (`~/.config/nubrix-run/agent-endpoint`, the bearer token and the HMAC proof of the permission flow)
 - the permission approval card: spoofing, click or timing bypasses of the Allow safeguards, missing risk flags
-- the XPC helper (`NubrixHelper`, not sandboxed: Accessibility key handling, brightness, the `claude /usage` probe and, when turned on, the read-only reader of the macOS notification database): privilege escalation, command or argument injection, reading anything beyond the fixed result
+- the XPC helper (`NubrixHelper`, not sandboxed: Accessibility key handling, brightness, the `claude /usage` probe and, when turned on, the read-only reader of the macOS notification database and the T3 Code runtime reader and token issuer): privilege escalation, command or argument injection, reading anything beyond the fixed result
 - sandbox escapes and the entitlements of the app
 - the notification database reader and Full Disk Access (reading anything beyond the one database, or leaking notifications of apps you did not tick)
 - Vitrin clipboard storage and bypasses of the secret guard (a credential that should have been skipped but was stored), including the excluded-apps and concealed-type handling

@@ -71,6 +71,7 @@ struct InboxLiveActivity: View {
 struct InboxSettings: View {
     @ObservedObject var inbox = NubrixInbox.shared
     @Default(.claudeEnabled) var claudeMaster
+    @Default(.t3Enabled) var t3Master
     @Default(.inboxClaudeEnabled) var claudeEnabled
     @Default(.inboxNotchctlEnabled) var notchctlEnabled
     @Default(.inboxGithubEnabled) var githubEnabled
@@ -92,9 +93,9 @@ struct InboxSettings: View {
 
             Section {
                 Defaults.Toggle(key: .inboxClaudeEnabled) {
-                    Text("Claude Code")
+                    Text(t3Master ? "Agents" : "Claude Code")
                 }
-                .disabled(!claudeMaster)
+                .disabled(!claudeMaster && !t3Master)
                 Defaults.Toggle(key: .inboxNotchctlEnabled) {
                     Text("notchctl")
                 }

@@ -166,7 +166,7 @@ The short version. Every feature with its animations and details: [docs/nubrix/F
 
 **Claude Code**
 
-- **Every session at a glance.** Needs you, Working, Failed, Done or Idle, most urgent first, with the project, git branch, where it runs, a context bar and a token count. Works with the Claude Code CLI, the Claude desktop app and the VS Code extension.
+- **Every session at a glance.** Needs you, Working, Failed, Done or Idle, most urgent first, with the project, git branch, where it runs, a context bar and a token count. Works with the Claude Code CLI, the Claude desktop app and the VS Code extension, and can list your [T3 Code](docs/nubrix/T3-CODE.md) threads too.
 - **Approve from the notch.** Allow or Deny without finding the terminal. [More above](#approve-claude-code-from-the-notch).
 - **Jump straight to the session.** A click opens the session in Claude, or brings its own tab to the front in Terminal, iTerm, Ghostty or Warp.
 - **Plan usage and context.** Your 5-hour and weekly plan usage, today's tokens and estimated cost, and alerts at 85% context and at 80% and 95% plan usage.
@@ -263,9 +263,9 @@ Tests run inside a Debug build with its own bundle id, `dev.nubrix.app.debug`, s
 
 ## Privacy and security
 
-- **Local only.** No account, no analytics and no Nubrix server. Automatic updates through Sparkle are on by default and can be turned off in Settings, About, Updates. The network is used only for GitHub (with your token), the signed update feed on github.com (once a day while automatic checks are on, or when you press Check Now), lyrics (off by default), cover art, and a visualizer animation if you turn off the built-in one. Plan usage is read by running your own `claude` CLI. [Complete list](docs/nubrix/PRIVACY-AND-SECURITY.md#network-use).
+- **Local only.** No account, no analytics and no Nubrix server. Automatic updates through Sparkle are on by default and can be turned off in Settings, About, Updates. The network is used only for GitHub (with your token), the signed update feed on github.com (once a day while automatic checks are on, or when you press Check Now), lyrics (off by default), cover art, and a visualizer animation if you turn off the built-in one. Plan usage is read by running your own `claude` CLI. T3 Code threads (off by default) are read from the T3 Code server on `127.0.0.1` with a read-only token. [Complete list](docs/nubrix/PRIVACY-AND-SECURITY.md#network-use).
 - **Encrypted history.** Vitrin encrypts what it stores with AES-GCM. The key is a keychain item that does not sync through iCloud.
-- **Sandboxed.** The app runs in the macOS sandbox. The only unsandboxed part is the small helper `NubrixHelper`, which handles keys and brightness, reads plan usage and, when you turn it on, opens the notification database read-only.
+- **Sandboxed.** The app runs in the macOS sandbox. The only unsandboxed part is the small helper `NubrixHelper`, which handles keys and brightness, reads plan usage and, when you turn them on, opens the notification database read-only and asks the T3 Code CLI for a read-only token.
 - **Sealed hooks.** The scripts Claude Code runs are read-only copies the app itself cannot change. They talk to Nubrix over loopback only, with a random port and token, and they verify Nubrix with an HMAC challenge before trusting an answer.
 - **Signed releases.** Releases are built by GitHub Actions and, from 0.1.1 on, signed with a Developer ID and notarized by Apple. The signing key is kept away from the build.
 

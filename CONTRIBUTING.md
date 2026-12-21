@@ -34,7 +34,7 @@ To try a Release build the way users get it, run `scripts/install-local.sh --ope
 ## Where things live
 
 - Nubrix code is in `Nubrix/Features/`. It is a file-system synchronized group in Xcode, so new files are picked up automatically; avoid editing `project.pbxproj` by hand.
-- `NubrixHelper/` is the small unsandboxed XPC service (Accessibility key handling, brightness, the `claude /usage` probe and, when turned on, the read-only reader of the macOS notification database).
+- `NubrixHelper/` is the small unsandboxed XPC service (Accessibility key handling, brightness, the `claude /usage` probe and, when turned on, the read-only reader of the macOS notification database and the T3 Code runtime reader and token issuer).
 - `claude-plugin/` holds the Claude Code hook scripts (`claude-plugin/scripts/`) and the status-only plugin manifest. `cli/notchctl` is the CLI. `scripts/` holds the installers and release tooling.
 - Files under the rest of `Nubrix/` come from the upstream project (see Credits in the README). Keep edits there small so upstream changes can still be merged. You can see the upstream repository with `git remote -v` (remote `upstream`).
 - Docs live in `docs/nubrix/` (roadmap, audit reports, supply chain notes).

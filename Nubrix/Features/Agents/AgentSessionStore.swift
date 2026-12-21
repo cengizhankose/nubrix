@@ -64,6 +64,9 @@ final class AgentSessionStore: ObservableObject {
     private var summaryCache: (key: SummaryCacheKey, value: ClaudeUsageSummary?)?
     private var terminationObserver: NSObjectProtocol?
     private var enabledCancellable: AnyCancellable?
+    private var t3States: [String: AgentSessionState] = [:]
+    private var hiddenT3: [String: Date] = [:]
+    private var t3Seeded = false
 
     private convenience init() {
         self.init(ledgerURL: ClaudeUsageLedgerFile.defaultURL)
@@ -143,18 +146,20 @@ final class AgentSessionStore: ObservableObject {
     func deactivate() {
         sweepTask?.cancel()
         sweepTask = nil
-        bannerTask?.cancel()
-        bannerTask = nil
+        if let banner, !Self.isT3(banner.sessionID) {
+            bannerTask?.cancel()
+            bannerTask = nil
+            self.banner = nil
+        }
         flushLedger(wait: false)
         AgentPermissionStore.shared.withdrawAll()
-        sessions = []
+        sessions.removeAll { !$0.isT3 }
         statusSeen = [:]
         rateLimits = nil
         rateLimitsUpdatedAt = .distantPast
         lastHookEventAt = nil
         lastStatusAt = nil
         lastPermissionRequestAt = nil
-        banner = nil
         NubrixInbox.shared.markRead(.claude)
     }
 
@@ -365,11 +370,52 @@ final class AgentSessionStore: ObservableObject {
     }
 
     func clearFinished() {
+        hide(sessions.filter { [.done, .failed, .idle].contains($0.state) })
         sessions.removeAll { [.done, .failed, .idle].contains($0.state) }
     }
 
     func remove(_ id: String) {
+        hide(sessions.filter { $0.id == id })
         sessions.removeAll { $0.id == id }
+    }
+
+    private func hide(_ removed: [AgentSession]) {
+        for session in removed where session.isT3 { hiddenT3[session.id] = session.updatedAt }
+    }
+
+    nonisolated static func isT3(_ id: String) -> Bool { id.hasPrefix("t3:") }
+
+    func syncT3(_ incoming: [AgentSession]) {
+        let firstSnapshot = !t3Seeded
+        let previous = t3States
+        hiddenT3 = hiddenT3.filter { id, updatedAt in incoming.contains { $0.id == id && $0.updatedAt == updatedAt } }
+        let ranked = incoming.sorted { lhs, rhs in
+            lhs.state == rhs.state ? lhs.updatedAt > rhs.updatedAt : lhs.state < rhs.state
+        }
+        let visible = ranked.prefix(T3ThreadMapper.maxRows).filter { hiddenT3[$0.id] == nil }
+        let next = sessions.filter { !$0.isT3 } + visible
+        if next != sessions { sessions = next }
+        t3States = Dictionary(incoming.map { ($0.id, $0.state) }, uniquingKeysWith: { _, last in last })
+        t3Seeded = !incoming.isEmpty
+
+        for id in previous.keys where t3States[id] == nil {
+            NubrixInbox.shared.sessionEnded(id: id)
+            if banner?.sessionID == id { dismissBanner() }
+        }
+        for session in visible where previous[session.id] != session.state {
+            // The first snapshot only reports threads that already need you, so launching or
+            // enabling T3 doesn't flood the inbox with old results or raise banners.
+            if firstSnapshot {
+                if session.state == .needsAttention {
+                    NubrixInbox.shared.sessionChanged(id: session.id, project: session.projectWithBranch, state: session.state, detail: session.detail)
+                }
+                continue
+            }
+            NubrixInbox.shared.sessionChanged(id: session.id, project: session.projectWithBranch, state: session.state, detail: session.detail)
+            if [.done, .failed, .needsAttention].contains(session.state) {
+                show(AgentBanner(sessionID: session.id, project: session.projectWithBranch, state: session.state))
+            }
+        }
     }
 
     private func endSession(_ id: String) {
@@ -391,7 +437,8 @@ final class AgentSessionStore: ObservableObject {
     }
 
     private func show(_ next: AgentBanner) {
-        guard Defaults[.claudeEnabled], AgentPermissionStore.shared.current == nil else { return }
+        let enabled = Self.isT3(next.sessionID) ? Defaults[.t3Enabled] : Defaults[.claudeEnabled]
+        guard enabled, AgentPermissionStore.shared.current == nil else { return }
         DevNotificationStore.shared.dismissBanner()
         ScreenshotBannerStore.shared.dismissBanner()
         bannerTask?.cancel()
@@ -407,8 +454,8 @@ final class AgentSessionStore: ObservableObject {
     private func sweep() {
         let now = Date()
         let cutoff = now.addingTimeInterval(-retention)
-        if sessions.contains(where: { $0.updatedAt < cutoff }) {
-            sessions.removeAll { $0.updatedAt < cutoff }
+        if sessions.contains(where: { !$0.isT3 && $0.updatedAt < cutoff }) {
+            sessions.removeAll { !$0.isT3 && $0.updatedAt < cutoff }
         }
         pruneExitedProcesses()
         let live = Set(sessions.map(\.id))

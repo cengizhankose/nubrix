@@ -23,32 +23,53 @@ enum AgentMeter {
 }
 
 struct AgentSourceChip: View {
-    @Environment(\.nubrixPalette) private var palette
     let source: AgentSourceInfo
 
     var body: some View {
         if let label = source.label {
-            HStack(spacing: 4) {
-                if let icon = AgentAppActivator.icon(bundleID: source.activationBundleID) {
-                    Image(nsImage: icon)
-                        .resizable()
-                        .interpolation(.high)
-                        .frame(width: 12, height: 12)
-                } else {
-                    Image(systemName: source.entrypoint == "claude-desktop" ? "macwindow" : "terminal")
-                        .font(.system(size: 9, weight: .semibold))
-                        .foregroundStyle(palette.secondary)
-                        .frame(width: 12, height: 12)
-                }
-                Text(label)
-                    .font(.system(size: 10, weight: .medium))
-                    .foregroundStyle(palette.foreground.opacity(0.72))
-                    .lineLimit(1)
-            }
-            .padding(.horizontal, 6)
-            .padding(.vertical, 2)
-            .background(Capsule().fill(palette.foreground.opacity(0.09)))
+            AgentChipLabel(icon: AgentAppActivator.icon(bundleID: source.activationBundleID),
+                           symbol: source.entrypoint == "claude-desktop" ? "macwindow" : "terminal",
+                           label: label)
         }
+    }
+}
+
+struct T3SourceChip: View {
+    let ref: T3ThreadRef
+
+    var body: some View {
+        AgentChipLabel(icon: AgentAppActivator.icon(bundleID: T3ThreadOpener.bundleID), symbol: "macwindow",
+                       label: ref.provider.isEmpty ? "T3" : "T3 · \(ref.provider)")
+    }
+}
+
+private struct AgentChipLabel: View {
+    @Environment(\.nubrixPalette) private var palette
+    let icon: NSImage?
+    let symbol: String
+    let label: String
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if let icon {
+                Image(nsImage: icon)
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: 12, height: 12)
+            } else {
+                Image(systemName: symbol)
+                    .font(.system(size: 9, weight: .semibold))
+                    .foregroundStyle(palette.secondary)
+                    .frame(width: 12, height: 12)
+            }
+            Text(label)
+                .font(.system(size: 10, weight: .medium))
+                .foregroundStyle(palette.foreground.opacity(0.72))
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 2)
+        .background(Capsule().fill(palette.foreground.opacity(0.09)))
     }
 }
 
@@ -108,7 +129,11 @@ struct AgentSessionRowBody: View {
             VStack(alignment: .trailing, spacing: 4) {
                 HStack(spacing: 4) {
                     if let pullRequest { GitHubPRChip(pr: pullRequest) }
-                    AgentSourceChip(source: session.source)
+                    if case .t3(let ref) = session.origin {
+                        T3SourceChip(ref: ref)
+                    } else {
+                        AgentSourceChip(source: session.source)
+                    }
                 }
                 if session.contextUsedPercent != nil || session.sessionTokens > 0 {
                     HStack(spacing: 5) {
@@ -184,6 +209,7 @@ struct AgentUsageHeader: View {
     let today: AgentDailyUsage?
     let summary: ClaudeUsageSummary?
     var now = Date()
+    var title = "Claude Code"
     var clearVisible = false
     var infoActive = false
     var onInfo: () -> Void = {}
@@ -192,7 +218,7 @@ struct AgentUsageHeader: View {
 
     var body: some View {
         HStack(spacing: 10) {
-            Text(Self.todayText(today))
+            Text(Self.todayText(today, title: title))
                 .font(.system(size: 11, weight: .medium).monospacedDigit())
                 .foregroundStyle(palette.foreground.opacity(0.7))
                 .lineLimit(1)
@@ -232,8 +258,8 @@ struct AgentUsageHeader: View {
         .padding(.horizontal, 4)
     }
 
-    static func todayText(_ today: AgentDailyUsage?) -> String {
-        guard let today, today.tokens > 0 else { return "Claude Code" }
+    static func todayText(_ today: AgentDailyUsage?, title: String) -> String {
+        guard let today, today.tokens > 0 else { return title }
         var text = "Today · \(AgentUsageFormat.tokens(today.tokens)) tokens"
         if today.costUSD > 0 { text += " · ~\(AgentMeter.cost(today.costUSD))" }
         return text

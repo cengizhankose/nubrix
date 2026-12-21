@@ -63,7 +63,7 @@ final class NotchTabLayout: ObservableObject {
         cancellable = Defaults.publisher(
             keys: Defaults.Keys.notchTabOrder, Defaults.Keys.notchHiddenTabs,
             Defaults.Keys.nubrixShelf, Defaults.Keys.vitrinEnabled, Defaults.Keys.devEnabled,
-            Defaults.Keys.systemNotificationsEnabled, Defaults.Keys.dockBadgesEnabled, Defaults.Keys.claudeEnabled,
+            Defaults.Keys.systemNotificationsEnabled, Defaults.Keys.dockBadgesEnabled, Defaults.Keys.claudeEnabled, Defaults.Keys.t3Enabled,
             options: []
         )
         .receive(on: DispatchQueue.main)
@@ -75,7 +75,7 @@ final class NotchTabLayout: ObservableObject {
         case .home, .controls: return true
         case .shelf: return Defaults[.nubrixShelf]
         case .vitrin: return Defaults[.vitrinEnabled]
-        case .agents: return Defaults[.claudeEnabled]
+        case .agents: return Defaults[.claudeEnabled] || Defaults[.t3Enabled]
         case .dev: return Defaults[.devEnabled]
         case .notifications: return Defaults[.systemNotificationsEnabled] || Defaults[.dockBadgesEnabled]
         }

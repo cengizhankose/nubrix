@@ -160,6 +160,7 @@ struct AgentSessionsView: View {
     @ObservedObject var agents = AgentSessionStore.shared
     @ObservedObject var permissions = AgentPermissionStore.shared
     @ObservedObject var plan = ClaudePlanUsageStore.shared
+    @Default(.t3Enabled) private var t3Enabled
 
     @State private var showsInfo = false
 
@@ -170,6 +171,7 @@ struct AgentSessionsView: View {
                 today: agents.today.current(now: now),
                 summary: agents.usageSummary(now: now),
                 now: now,
+                title: t3Enabled ? "Agents" : "Claude Code",
                 clearVisible: !showsInfo && agents.sessions.contains(where: { [.done, .failed, .idle].contains($0.state) }),
                 infoActive: showsInfo,
                 onInfo: { withAnimation(.smooth(duration: 0.2)) { showsInfo.toggle() } },
@@ -204,10 +206,10 @@ struct AgentSessionsView: View {
             Image(systemName: "sparkle")
                 .font(.title2)
                 .foregroundStyle(AgentSessionState.working.tint)
-            Text("No Claude Code sessions")
+            Text(t3Enabled ? "No agent sessions" : "No Claude Code sessions")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(palette.foreground)
-            Text("Install the Nubrix hooks to see sessions here.")
+            Text(t3Enabled ? "Claude Code sessions and T3 Code threads show up here." : "Install the Nubrix hooks to see sessions here.")
                 .font(.caption)
                 .foregroundStyle(palette.secondary)
         }
@@ -229,7 +231,13 @@ struct AgentSessionRow: View {
             onRemove: { withAnimation(.smooth) { agents.remove(session.id) } }
         )
         .onHover { hovering = $0 }
-        .onTapGesture { AgentSessionOpener.open(session.source, cwd: session.cwd) }
+        .onTapGesture {
+            if case .t3(let ref) = session.origin {
+                if T3ThreadOpener.canOpen { T3ThreadOpener.open(ref) }
+            } else {
+                AgentSessionOpener.open(session.source, cwd: session.cwd)
+            }
+        }
         .help(session.cwd)
     }
 }
