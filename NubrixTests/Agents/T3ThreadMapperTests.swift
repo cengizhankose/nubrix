@@ -117,11 +117,11 @@ final class T3ThreadMapperTests: XCTestCase {
         XCTAssertNil(broken.title)
     }
 
-    func testRowsAreCapped() throws {
+    func testMapperKeepsEveryRow() throws {
         let threads = (0..<20).map { "{\"id\": \"t\($0)\", \"status\": \"running\", \"updatedAt\": \"2026-12-20T11:00:00Z\"}" }
         let json = "{\"threads\": [\(threads.joined(separator: ","))]}"
         let snapshot = try JSONDecoder().decode(T3ShellSnapshot.self, from: Data(json.utf8))
-        XCTAssertEqual(T3ThreadMapper.sessions(from: snapshot, environmentID: environmentID, now: now).count, T3ThreadMapper.maxRows)
+        XCTAssertEqual(T3ThreadMapper.sessions(from: snapshot, environmentID: environmentID, now: now).count, 20)
     }
 
     func testAppURL() {

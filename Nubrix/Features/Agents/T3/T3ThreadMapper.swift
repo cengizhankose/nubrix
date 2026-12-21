@@ -41,10 +41,9 @@ enum T3ThreadMapper {
             ))
             return session
         }
-        let sorted = rows.sorted { lhs, rhs in
+        return rows.sorted { lhs, rhs in
             lhs.state == rhs.state ? lhs.updatedAt > rhs.updatedAt : lhs.state < rhs.state
         }
-        return Array(sorted.prefix(maxRows))
     }
 
     static func state(of thread: T3Thread) -> (AgentSessionState, String?) {

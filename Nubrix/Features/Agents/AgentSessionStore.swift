@@ -389,7 +389,10 @@ final class AgentSessionStore: ObservableObject {
         let firstSnapshot = !t3Seeded
         let previous = t3States
         hiddenT3 = hiddenT3.filter { id, updatedAt in incoming.contains { $0.id == id && $0.updatedAt == updatedAt } }
-        let visible = incoming.filter { hiddenT3[$0.id] == nil }
+        let ranked = incoming.sorted { lhs, rhs in
+            lhs.state == rhs.state ? lhs.updatedAt > rhs.updatedAt : lhs.state < rhs.state
+        }
+        let visible = ranked.prefix(T3ThreadMapper.maxRows).filter { hiddenT3[$0.id] == nil }
         let next = sessions.filter { !$0.isT3 } + visible
         if next != sessions { sessions = next }
         t3States = Dictionary(incoming.map { ($0.id, $0.state) }, uniquingKeysWith: { _, last in last })

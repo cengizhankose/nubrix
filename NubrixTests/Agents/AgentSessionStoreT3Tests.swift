@@ -57,4 +57,28 @@ final class AgentSessionStoreT3Tests: XCTestCase {
         XCTAssertEqual(store.sessions.map(\.id), ["claude-1"])
         XCTAssertFalse(store.sessions.contains(where: \.isT3))
     }
+
+    func testThreadsPastTheRowCapKeepTheirStateAndDoNotRaiseStaleAlerts() {
+        let base = Date(timeIntervalSince1970: 1000)
+        let done = (0..<13).map { thread("d\($0)", .done, updatedAt: base.addingTimeInterval(Double($0))) }
+        store.syncT3(done)
+        XCTAssertEqual(store.sessions.filter(\.isT3).count, T3ThreadMapper.maxRows)
+
+        let working = thread("W", .working, updatedAt: base.addingTimeInterval(100))
+        store.syncT3(done + [working])
+        let shown = Set(store.sessions.filter(\.isT3).map(\.id))
+        XCTAssertEqual(shown.count, T3ThreadMapper.maxRows)
+        XCTAssertTrue(shown.contains("t3:W"))
+        XCTAssertFalse(shown.contains("t3:d0"))
+
+        store.syncT3(done + [thread("W", .done, updatedAt: base.addingTimeInterval(200))])
+        XCTAssertEqual(store.banner?.sessionID, "t3:W")
+        store.dismissBanner()
+
+        store.syncT3(done)
+        let afterArchive = Set(store.sessions.filter(\.isT3).map(\.id))
+        XCTAssertTrue(afterArchive.contains("t3:d1"))
+        XCTAssertFalse(afterArchive.contains("t3:W"))
+        XCTAssertNil(store.banner)
+    }
 }
