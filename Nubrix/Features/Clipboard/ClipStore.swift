@@ -428,10 +428,12 @@ final class ClipStore: ObservableObject {
     func copyText(from item: ClipItem) {
         guard item.kind == .image, let file = item.imageFile, let vault = imageVault else { return }
         let id = item.id
+        let changeCount = NSPasteboard.general.changeCount
         Task {
             let text = await Task.detached(priority: .userInitiated) {
                 vault.read(named: file).flatMap(ClipTextRecognizer.text(in:))
             }.value
+            guard NSPasteboard.general.changeCount == changeCount else { return }
             guard let text else {
                 NSSound.beep()
                 return
