@@ -21,6 +21,7 @@ enum NotchAnimation {
 extension Animation {
     /// Stretches this animation by the Animation duration setting: 2 takes twice as long, 0.5 half as long.
     func notchScaled(_ scale: Double = NotchAnimation.scale) -> Animation {
-        speed(1 / NotchAnimation.clamped(scale))
+        let scale = NotchAnimation.clamped(scale)
+        return scale == 1 ? self : speed(1 / scale)
     }
 }

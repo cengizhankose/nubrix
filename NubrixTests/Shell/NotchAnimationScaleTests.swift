@@ -1,3 +1,4 @@
+import SwiftUI
 import XCTest
 @testable import Nubrix
 
@@ -7,6 +8,12 @@ final class NotchAnimationScaleTests: XCTestCase {
         XCTAssertEqual(NotchAnimation.clamped(5), 2)
         XCTAssertEqual(NotchAnimation.clamped(1.25), 1.25)
         XCTAssertEqual(NotchAnimation.clamped(.nan), 1)
+    }
+
+    func testDefaultScaleKeepsTheAnimationUnchanged() {
+        let spring = Animation.spring(response: 0.42, dampingFraction: 0.8)
+        XCTAssertEqual(spring.notchScaled(1), spring)
+        XCTAssertNotEqual(spring.notchScaled(2), spring)
     }
 
     func testDoubleScaleStretchesExtensionTransitions() {
