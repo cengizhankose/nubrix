@@ -1,10 +1,7 @@
 import Foundation
 import Vision
 
-/// Reads the text in a clipboard image with Vision, on device.
 enum ClipTextRecognizer {
-    /// Returns the recognized lines joined by newlines, or nil when the image has no text.
-    /// Blocks while Vision runs; call it off the main thread.
     static func text(in imageData: Data) -> String? {
         let request = VNRecognizeTextRequest()
         request.recognitionLevel = .accurate

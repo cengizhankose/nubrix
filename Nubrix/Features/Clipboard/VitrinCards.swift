@@ -81,7 +81,7 @@ struct VitrinCard: View {
     private func menuItems() -> [VitrinMenuItem?] {
         var menu: [VitrinMenuItem?] = [VitrinMenuItem(title: "Copy", action: onCopy)]
         if item.kind == .image {
-            menu.append(VitrinMenuItem(title: "Copy Text", action: onCopyText))
+            menu.append(VitrinMenuItem(title: "Copy text", action: onCopyText))
         }
         menu.append(VitrinMenuItem(title: item.pinned ? "Unpin" : "Pin", action: onPin))
         if let insight = (entry ?? ClipInsightCache.shared.cachedEntry(id: item.id))?.insight, !insight.actions.isEmpty {

@@ -425,7 +425,6 @@ final class ClipStore: ObservableObject {
         }
     }
 
-    /// Copies the text Vision finds in an image clip. Beeps and leaves the clipboard alone when there is none.
     func copyText(from item: ClipItem) {
         guard item.kind == .image, let file = item.imageFile, let vault = imageVault else { return }
         let id = item.id
