@@ -127,7 +127,7 @@ private struct BannerThumbnail: View {
         VitrinNavigation.shared.requestedFilter = .screenshots
         NubrixCoordinator.shared.currentView = .vitrin
         ScreenshotBannerStore.shared.dismissBanner()
-        withAnimation(.interactiveSpring(response: 0.38, dampingFraction: 0.8, blendDuration: 0)) {
+        withAnimation(.interactiveSpring(response: 0.38, dampingFraction: 0.8, blendDuration: 0).notchScaled()) {
             vm.open()
         }
     }
