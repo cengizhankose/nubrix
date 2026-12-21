@@ -64,9 +64,7 @@ final class AgentSessionStore: ObservableObject {
     private var summaryCache: (key: SummaryCacheKey, value: ClaudeUsageSummary?)?
     private var terminationObserver: NSObjectProtocol?
     private var enabledCancellable: AnyCancellable?
-    /// Last state of every thread in the previous T3 snapshot, hidden rows included.
     private var t3States: [String: AgentSessionState] = [:]
-    /// T3 rows the user removed, with the `updatedAt` they had then.
     private var hiddenT3: [String: Date] = [:]
     private var t3Seeded = false
 
@@ -387,7 +385,6 @@ final class AgentSessionStore: ObservableObject {
 
     nonisolated static func isT3(_ id: String) -> Bool { id.hasPrefix("t3:") }
 
-    /// Replaces every T3 row with `incoming`; Claude sessions are never touched.
     func syncT3(_ incoming: [AgentSession]) {
         let firstSnapshot = !t3Seeded
         let previous = t3States

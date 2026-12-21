@@ -24,8 +24,6 @@ struct T3TokenReply: Codable, Equatable {
     }
 }
 
-/// Reads T3 Code's runtime files and issues its read-only token for the sandboxed app.
-/// The token is never logged.
 enum T3Probe {
     static let tokenArguments = ["auth", "session", "issue", "--scope", "orchestration:read", "--ttl", "30d",
                                  "--label", "Nubrix", "--token-only"]
@@ -75,7 +73,6 @@ enum T3Probe {
         return T3TokenReply(token: token, error: nil)
     }
 
-    /// One trimmed line, 20…4096 characters, no whitespace.
     static func validated(_ output: String) -> String? {
         let token = output.trimmingCharacters(in: .whitespacesAndNewlines)
         guard (20...4096).contains(token.count),

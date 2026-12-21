@@ -1,7 +1,6 @@
 import Foundation
 import Security
 
-/// Read-only T3 Code orchestration token in the Keychain.
 struct T3TokenStore: Sendable {
     static let service = "dev.nubrix.t3"
     static let account = "orchestration-read"
@@ -41,8 +40,6 @@ struct T3TokenStore: Sendable {
     }
 }
 
-/// Issues a read-only token with the T3 Code CLI (`~/.t3/bin/t3`) through the helper, which can run it
-/// outside the sandbox (20 s timeout). The token is never logged.
 enum T3TokenIssuer {
     static let maxReplyBytes = 16 * 1024
 
@@ -82,7 +79,6 @@ enum T3TokenIssuer {
         return .success(token)
     }
 
-    /// One trimmed line, 20…4096 characters, no whitespace.
     static func validated(_ output: String) -> String? {
         let token = output.trimmingCharacters(in: .whitespacesAndNewlines)
         guard (20...4096).contains(token.count),

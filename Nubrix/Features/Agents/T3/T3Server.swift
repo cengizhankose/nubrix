@@ -1,7 +1,5 @@
 import Foundation
 
-/// The local T3 Code server. The sandboxed app cannot read `~/.t3/userdata`, so the helper
-/// reads T3's runtime files and checks the server pid (`fetchT3Server`).
 struct T3Server: Equatable, Sendable {
     let baseURL: URL
     let environmentID: String
@@ -20,8 +18,6 @@ struct T3Server: Equatable, Sendable {
         case helperUnavailable
     }
 
-    /// `.notRunning` covers a stopped server and missing runtime files; `.helperUnavailable` means
-    /// the XPC call itself failed (for example a helper that rejects an unsigned app).
     static func locate() async -> Lookup {
         await XPCHelperClient.shared.fetchT3Server()
     }

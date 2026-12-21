@@ -2,8 +2,6 @@ import Combine
 import Defaults
 import Foundation
 
-/// Polls the local T3 Code server while the T3 integration is on and feeds its threads into
-/// `AgentSessionStore`. Read-only: it never answers anything in T3.
 @MainActor
 final class T3ThreadStore: ObservableObject {
     static let shared = T3ThreadStore()
@@ -35,7 +33,6 @@ final class T3ThreadStore: ObservableObject {
         if isEnabled { activate() }
     }
 
-    /// Drops the stored token, issues a new one and polls right away.
     func reconnect() {
         guard isEnabled else { return }
         token = nil
@@ -61,7 +58,6 @@ final class T3ThreadStore: ObservableObject {
         status = .off
     }
 
-    /// The new loop waits for the previous one to wind down, so only one request is ever in flight.
     private func restartLoop(dropStoredToken: Bool) {
         let previous = loop
         previous?.cancel()
@@ -78,7 +74,6 @@ final class T3ThreadStore: ObservableObject {
         }
     }
 
-    /// One poll; returns the delay before the next one.
     private func poll() async -> TimeInterval {
         let server: T3Server
         switch await T3Server.locate() {
@@ -117,7 +112,6 @@ final class T3ThreadStore: ObservableObject {
         }
     }
 
-    /// The in-memory token, else the Keychain one, else a freshly issued one (at most once per `reissueGap`).
     private func currentToken() async -> String? {
         if let token { return token }
         let tokens = tokens

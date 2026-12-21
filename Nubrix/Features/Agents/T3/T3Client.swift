@@ -25,8 +25,6 @@ enum T3ClientFailure: Error, Equatable {
     }
 }
 
-/// Reads the orchestration shell snapshot from the local T3 Code server. Decoding and mapping
-/// run on this actor, off the main thread.
 actor T3Client {
     static let protocolVersion = "2"
     static let timeout: TimeInterval = 5

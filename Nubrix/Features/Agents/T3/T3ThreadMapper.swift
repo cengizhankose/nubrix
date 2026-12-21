@@ -1,6 +1,5 @@
 import Foundation
 
-/// Turns a T3 Code shell snapshot into Agents rows. Pure: same input, same rows.
 enum T3ThreadMapper {
     static let maxRows = 12
     static let recentWindow: TimeInterval = 12 * 60 * 60

@@ -5,7 +5,6 @@ struct T3ThreadRef: Equatable, Hashable {
     let environmentID: String
     let provider: String
 
-    /// `t3code://threads/<environmentId>/<threadId>`; the T3 Code desktop app routes it to the thread.
     var appURL: URL? {
         guard Self.isURLSafe(threadID), Self.isURLSafe(environmentID) else { return nil }
         return URL(string: "t3code://threads/\(environmentID)/\(threadID)")
@@ -28,8 +27,6 @@ enum T3ConnectionStatus: Equatable {
     case failed(String)
 }
 
-/// `GET /api/orchestration/shell`. Unknown keys are ignored, every field except a thread's
-/// `id`/`status` is optional, and malformed list entries are dropped one by one.
 struct T3ShellSnapshot: Decodable {
     let threads: [T3Thread]
     let projects: [T3Project]
@@ -146,7 +143,6 @@ private struct T3Lossy<Value: Decodable>: Decodable {
 }
 
 private extension KeyedDecodingContainer {
-    /// Missing, null and mistyped values all read as nil, so one odd field never drops a thread.
     func lenient<T: Decodable>(_ type: T.Type, _ key: Key) -> T? {
         (try? decodeIfPresent(type, forKey: key)) ?? nil
     }
