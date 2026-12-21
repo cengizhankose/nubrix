@@ -1,0 +1,11 @@
+.layer { position: absolute; left: 50%; top: 0; transform: translateX(-50%); opacity: 0; }
+.row { height: 32px; display: flex; align-items: center; }
+.row.live { gap: 8px; }
+.L { display: flex; align-items: center; gap: 6px; flex: none; }
+.L .t { font-size: 11px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gap { flex: none; width: 195px; height: 32px; }
+.R { flex: none; text-align: right; font-size: 11px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gl { display: flex; align-items: center; justify-content: center; flex: none; }
+.cnt { font-family: var(--rounded); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; }
+.cursor { position: absolute; left: 0; top: 0; width: 22px; height: 33px; pointer-events: none; opacity: 0; z-index: 50; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
+.cursor svg { width: 22px; height: 33px; }

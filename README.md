@@ -38,18 +38,23 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/hero.png" alt="The open Nubrix notch on the Claude tab: four sessions marked Needs you, Working, Done and Idle, each with its branch, where it runs, a context bar and a token count, under a header with today's tokens and plan usage" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/hero.png">
+    <img src="docs/images/sessions.gif" alt="Animation: the pointer moves onto the closed Nubrix notch, which opens on the Claude tab with four sessions marked Needs you, Working, Done and Idle under a header with today's tokens and plan usage. A click on the session that needs you closes the notch." width="100%">
+  </picture>
   <br>
-  <sub>Images are rendered mockups with sample data. See <a href="docs/images/README.md">docs/images</a>.</sub>
+  <sub>Images and animations are rendered from HTML mockups with sample data, not recorded from a running app. See <a href="docs/images/README.md">docs/images</a>.</sub>
 </p>
 
 ## Approve Claude Code from the notch
 
 When Claude Code wants to run a command or edit a file, the request drops into the notch with the full command, file or diff. Click **Allow** or **Deny** and keep working. You don't have to find the right terminal tab.
 
-<!-- TODO: put a short screen recording here (a Claude Code request landing in the notch and being allowed), above or in place of the image below. -->
 <p align="center">
-  <img src="docs/images/permission-approval.png" alt="Two permission cards in the notch: a Bash command with Deny and Allow, and a risky recursive delete that needs Allow anyway" width="100%">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/permission-approval.png">
+    <img src="docs/images/approve.gif" alt="Animation: while Claude Code works on acme-api, a request to run npm test drops into the notch with Deny and Allow. The pointer clicks Allow, the notch goes back to the working spinner and then shows a green Done banner." width="100%">
+  </picture>
 </p>
 
 - Nothing is approved automatically. If Nubrix isn't running or you don't answer, Claude Code asks in its own dialog as before.
@@ -176,7 +181,7 @@ The short version. Every feature with its screenshots and details: [docs/nubrix/
 - **Make it yours.** Reorder or hide tabs, and switch off any feature you don't want.
 
 <p align="center">
-  <img src="docs/images/closed-notch.png" alt="Closed-notch states: Claude working, session Done and Needs you banners, a notchctl banner, a GitHub review request, a screenshot banner and a meeting countdown" width="49%">
+  <img src="docs/images/notchctl.gif" alt="Animation: a terminal runs npm test followed by notchctl notify, the tests pass and the closed notch shows a green Tests passed banner for acme-api" width="49%">
   <img src="docs/images/vitrin.png" alt="The Vitrin tab with filter chips and cards for a screenshot, pinned JSON with its actions menu, a link, a Swift snippet and a color" width="49%">
   <img src="docs/images/dev-github.png" alt="The Dev tab on the GitHub switch with review requests, my PRs and recent Actions runs" width="49%">
   <img src="docs/images/controls.png" alt="The Controls tab with quick toggles, capsule sliders for volume, brightness and keyboard light, a screen sharing banner and a device switcher" width="49%">

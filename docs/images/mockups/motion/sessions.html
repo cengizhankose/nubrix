@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nubrix motion: sessions</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="motion-kit.css">
+</head>
+<body>
+<div class="scene" id="scene" style="--W:1600px;--H:560px;--s:1.8">
+  <div class="desk"></div>
+  <div class="stage">
+    <div class="menubar"><div class="left"><span class="dot"></span><span class="app">Finder</span></div><div class="right"><span>Mon&nbsp;&nbsp;09:41</span></div></div>
+    <div class="notch closed" id="notch">
+      <div class="notch-body">
+        <div class="layer" id="live" style="width:263px;padding:0 14px">
+          <div class="row live"><span class="gl" style="width:20px;height:20px;color:var(--claude)"><i data-spin="16"></i></span><span style="width:179px;flex:none"></span><span class="cnt" style="width:20px;height:20px;color:var(--claude)">2</span></div>
+        </div>
+        <div class="layer" id="hero" style="width:640px;padding:0 31px 12px">
+          <div class="nx-header">
+          <div class="nx-left">
+            <div class="tabs">
+              <div class="tab"><i data-icon="house" data-size="15"></i></div>
+              <div class="tab"><i data-icon="tray" data-size="15"></i></div>
+              <div class="tab"><i data-icon="stack" data-size="15"></i></div>
+              <div class="tab sel"><i data-icon="sparkle" data-size="15"></i></div>
+              <div class="tab"><i data-icon="terminal" data-size="15"></i></div>
+            </div>
+          </div>
+          <div class="nx-gap"></div>
+          <div class="nx-right">
+            <div class="date-pill">Mon 2</div>
+            <div class="round-btn"><i data-icon="camera" data-size="16"></i></div>
+            <div class="round-btn"><i data-icon="gear" data-size="16"></i></div>
+            <div class="battery-pct">
+              <span class="pct">64%</span>
+              <div class="battery">
+                <svg width="31" height="15" viewBox="0 0 31 15">
+                  <rect x=".5" y=".5" width="27" height="14" rx="4.2" fill="none" stroke="#fff" stroke-opacity=".5"/>
+                  <path d="M29 5v5c1-.3 1.7-1.2 1.7-2.5S30 5.3 29 5z" fill="#fff" fill-opacity=".5"/>
+                  <rect x="2" y="2.9" width="15.4" height="9.25" rx="2.5" fill="#fff"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+          <div class="nx-content" style="height:auto">
+          <div class="agents">
+            <div class="usage-header">
+              <span class="today">Today · 1.2M tokens · ~$6.80</span>
+              <span class="sp"></span>
+              <span class="hms">
+                <span class="hm"><span class="ctxbar" style="width:28px"><i style="width:38%;background:var(--green)"></i></span><span>Session 38% · 03:30</span></span>
+                <span class="hm"><span class="ctxbar" style="width:28px"><i style="width:21%;background:var(--green)"></i></span><span>Week 21% · Sat 12:00</span></span>
+              </span>
+              <span class="info"><i data-icon="info" data-size="12"></i></span>
+            </div>
+            <div class="slist" id="rows"></div>
+          </div>
+        </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="motion-kit.js"></script>
+<script>
+
+  var TINT = { needs: 'var(--orange)', working: 'var(--claude)', failed: 'var(--red)', done: 'var(--green)', idle: 'var(--gray)' };
+  var TITLE = { needs: 'Needs you', working: 'Working', failed: 'Failed', done: 'Done', idle: 'Idle' };
+  function glyph(state) {
+    var c = TINT[state];
+    var inner = { needs: '<i data-icon="alertCircle" data-size="16"></i>', working: '<i data-spin="16"></i>',
+      done: '<i data-icon="checkCircle" data-size="16"></i>', failed: '<i data-icon="xCircle" data-size="16"></i>', idle: '<i data-icon="moonZ" data-size="16"></i>' }[state];
+    return '<span class="glyph" style="color:' + c + '">' + inner + '</span>';
+  }
+  function ctxColor(p) { return p > 85 ? 'var(--red)' : p >= 60 ? 'var(--orange)' : 'var(--green)'; }
+  function source(label, icon) {
+    return '<span class="chip"><span class="ic"><i data-icon="' + icon + '" data-size="9"></i></span>' + label + '</span>';
+  }
+  var PR = '<span class="chip pr"><span>#128</span><span style="color:var(--green);display:flex"><i data-icon="checkCircle" data-size="10"></i></span></span>';
+  var sessions = [
+    { state: 'needs', project: 'api-server', branch: 'fix/rate-limiter', detail: 'Claude needs your permission to use Bash',
+      src: source('Terminal · Ghostty', 'terminalLine'), ctx: 71, tok: '412k', age: 'now' },
+    { state: 'working', project: 'web-app', branch: 'feature/checkout-redesign', detail: 'Refactoring CartSummary and updating the checkout tests',
+      pr: PR, src: source('VS Code', 'terminalLine'), ctx: 38, tok: '186k', age: 'now' },
+    { state: 'done', project: 'mobile-ios', branch: 'release/2.4', detail: 'Bumped the build number and regenerated the release notes',
+      src: source('Desktop', 'macwindow'), ctx: 24, tok: '96k', age: '14m' },
+    { state: 'idle', project: 'docs-site', branch: 'main', detail: 'Waiting for your next prompt',
+      src: source('Terminal · iTerm', 'terminalLine'), ctx: 12, tok: '31k', age: '1h' }
+  ];
+  document.getElementById('rows').innerHTML = sessions.map(function (s) {
+    return '<div class="srow">' + glyph(s.state) +
+      '<div class="mid"><div class="l1"><span class="proj">' + s.project + '</span><span class="branch">' + s.branch +
+      '</span><span class="state" style="color:' + TINT[s.state] + '">' + TITLE[s.state] + '</span></div>' +
+      '<div class="detail">' + s.detail + '</div></div>' +
+      '<div class="right"><div class="chips">' + (s.pr || '') + s.src + '</div>' +
+      '<div class="ctx"><span class="ctxbar"><i style="width:' + Math.max(3 / 46 * 100, s.ctx) + '%;background:' + ctxColor(s.ctx) + '"></i></span>' +
+      '<span class="pct">' + s.ctx + '%</span><span class="tok">' + s.tok + '</span></div></div>' +
+      '<span class="age">' + s.age + '</span></div>';
+  }).join('');
+</script>
+<script>
+(function () {
+  var M = window.Motion, N = window.Nubrix;
+  var scene = document.getElementById('scene'), notch = document.getElementById('notch');
+  var live = document.getElementById('live'), hero = document.getElementById('hero');
+  var rowEls = Array.prototype.slice.call(document.querySelectorAll('.srow'));
+  var cursor = M.makeCursor(scene);
+  var HH = 0, rows = null, nx = 0, ny = 0;
+
+  function init() {
+    N.hydrate();
+    HH = hero.offsetHeight;
+    M.setNotch(notch, 640, HH, 19, 24);
+    hero.style.opacity = 1;
+    rows = rowEls.map(function (el) {
+      var r = el.getBoundingClientRect();
+      return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, cx: r.left + r.width * 0.55, cy: r.top + r.height / 2 };
+    });
+    nx = 800; ny = 36;
+  }
+
+  var STEPS = [
+    { at: 1.9, kind: 'spring', to: { w: 640, h: 0 } },
+    { at: 5.85, dur: 0.42, to: { w: 263, h: 32 } }
+  ];
+
+  function render(t) {
+    if (!rows) init();
+    STEPS[0].to.h = HH;
+    var s = M.track(t, { w: 263, h: 32 }, STEPS);
+    var r = M.radii(s.h, HH);
+    M.setNotch(notch, s.w, s.h, r.T, r.B);
+    live.style.opacity = M.win(t, -1, -0.5, 1.9, 1.98) + M.win(t, 6.0, 6.25, 9, 9.5);
+    hero.style.opacity = M.win(t, 1.95, 2.25, 5.85, 6.0);
+    M.spin(notch, t);
+
+    var p = M.move(t, [
+      { t: 0.6, x: 1560, y: 620 },
+      { t: 1.8, x: nx, y: ny, arc: -0.1 },
+      { t: 2.9, x: nx, y: ny },
+      { t: 3.5, x: rows[1].cx + 120, y: rows[1].cy },
+      { t: 4.1, x: rows[2].cx + 40, y: rows[2].cy },
+      { t: 5.0, x: rows[0].cx - 60, y: rows[0].cy },
+      { t: 5.45, x: rows[0].cx - 60, y: rows[0].cy }
+    ]);
+    var pr = M.win(t, 5.45, 5.5, 5.58, 5.65);
+    rowEls.forEach(function (el, i) {
+      var inside = p.x >= rows[i].left && p.x <= rows[i].right ? M.clamp(Math.min(p.y - rows[i].top, rows[i].bottom - p.y) / 6, 0, 1) : 0;
+      var hov = inside * M.win(t, 2.2, 2.4, 6.0, 6.1);
+      var a = 0.06 + 0.06 * hov + 0.05 * pr * (i === 0 ? 1 : 0);
+      el.style.background = 'rgba(255,255,255,' + a.toFixed(4) + ')';
+      el.style.transform = i === 0 ? 'scale(' + (1 - 0.006 * pr) + ')' : '';
+    });
+    var op = M.win(t, 0.55, 0.65, 6.0, 6.7);
+    M.placeCursor(cursor, p.x, p.y, op, 1 - 0.06 * pr);
+  }
+
+  window.SCENE = { width: 1600, height: 560, duration: 7.8, fps: 30, render: render };
+})();
+</script>
+</body>
+</html>

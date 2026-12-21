@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nubrix motion: notchctl</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="motion-kit.css">
+<style>
+  .term { position: absolute; left: 250px; top: 128px; width: 1100px; height: 392px; border-radius: 14px; background: #12141d; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 24px 60px rgba(0, 0, 0, .5); overflow: hidden; }
+  .tbar { height: 46px; background: #232632; display: flex; align-items: center; padding: 0 18px; position: relative; box-shadow: 0 1px 0 rgba(0, 0, 0, .4); }
+  .lights { display: flex; gap: 9px; }
+  .lights i { width: 14px; height: 14px; border-radius: 50%; display: block; }
+  .ttl { position: absolute; left: 0; right: 0; text-align: center; font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .6); }
+  .tbody { padding: 22px 26px; font-family: var(--mono); font-size: 21px; line-height: 31px; color: #e6e8ef; }
+  .tbody .pr { color: var(--green); }
+  .tbody .dim { color: #8a8fa3; }
+  .tbody .ok { color: var(--green); }
+  .caret { display: inline-block; width: 11px; height: 24px; background: #e6e8ef; vertical-align: -4px; margin-left: 1px; }
+  .ln { height: 31px; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="scene" id="scene" style="--W:1600px;--H:560px;--s:1.8">
+  <div class="desk"></div>
+  <div class="term">
+    <div class="tbar"><div class="lights"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="ttl">acme-api — zsh</div></div>
+    <div class="tbody">
+      <div class="ln"><span class="pr">$</span> <span id="typed"></span><span class="caret" id="caret1"></span></div>
+      <div class="ln dim" data-at="3.5">&gt; acme-api@1.8.0 test</div>
+      <div class="ln dim" data-at="3.62">&gt; vitest run</div>
+      <div class="ln" data-at="3.74"> </div>
+      <div class="ln" data-at="3.9"> <span class="ok">✔</span> src/rate-limit.test.ts <span class="dim">(4 tests) 12ms</span></div>
+      <div class="ln" data-at="4.05"> <span class="ok">✔</span> src/middleware.test.ts <span class="dim">(2 tests) 8ms</span></div>
+      <div class="ln" data-at="4.2"> </div>
+      <div class="ln" data-at="4.3"> <span class="ok">✔ 6 tests passed</span></div>
+      <div class="ln" data-at="4.4"><span class="pr">$</span> <span class="caret" id="caret2"></span></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="menubar"><div class="left"><span class="dot"></span><span class="app">Finder</span></div><div class="right"><span>Mon&nbsp;&nbsp;09:41</span></div></div>
+    <div class="notch closed" id="notch">
+      <div class="notch-body">
+        <div class="layer" id="ci" style="width:533px;padding:0 14px">
+          <div class="row"><div class="L" style="width:140px"><span style="color:var(--green);display:flex"><i data-icon="checkCircle" data-size="13"></i></span><span class="t">acme-api</span></div><div class="gap"></div><div class="R" style="width:170px;color:var(--green)">Tests passed</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="motion-kit.js"></script>
+<script>
+(function () {
+  var M = window.Motion, N = window.Nubrix;
+  var notch = document.getElementById('notch'), ci = document.getElementById('ci');
+  var typed = document.getElementById('typed'), caret1 = document.getElementById('caret1'), caret2 = document.getElementById('caret2');
+  var CMD = 'npm test && notchctl notify "Tests passed" --title acme-api --style success';
+  var lines = Array.prototype.slice.call(document.querySelectorAll('[data-at]'));
+  var times = null, inited = false;
+
+  function hash(i) { var x = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return x - Math.floor(x); }
+
+  function init() {
+    inited = true;
+    N.hydrate();
+    var raw = [], sum = 0;
+    for (var i = 0; i < CMD.length; i++) {
+      var d = 0.6 + hash(i) * 0.8;
+      if (CMD[i - 1] === ' ') d += 0.9;
+      if (hash(i + 50) > 0.94) d += 1.6;
+      raw.push(d); sum += d;
+    }
+    var T0 = 0.5, T1 = 3.1, acc = 0;
+    times = raw.map(function (d) { acc += d; return T0 + (acc / sum) * (T1 - T0); });
+  }
+
+  var STEPS = [
+    { at: 4.6, kind: 'spring', to: { w: 533, h: 32 } },
+    { at: 6.7, dur: 0.45, to: { w: 185, h: 32 } }
+  ];
+
+  function render(t) {
+    if (!inited) init();
+    var n = 0;
+    for (var i = 0; i < times.length; i++) if (times[i] <= t) n = i + 1;
+    typed.textContent = CMD.slice(0, n);
+    var typing = t > 0.45 && t < 3.3;
+    var blink = Math.floor(t / 0.53) % 2 === 0;
+    caret1.style.visibility = t < 3.45 && (typing || blink) ? 'visible' : 'hidden';
+    caret2.style.visibility = blink ? 'visible' : 'hidden';
+    lines.forEach(function (l) { l.style.visibility = t >= parseFloat(l.getAttribute('data-at')) ? 'visible' : 'hidden'; });
+
+    var s = M.track(t, { w: 185, h: 32 }, STEPS);
+    M.setNotch(notch, s.w, s.h, 6, 14);
+    ci.style.opacity = M.win(t, 4.68, 4.92, 6.7, 6.85);
+  }
+
+  window.SCENE = { width: 1600, height: 560, duration: 7.4, fps: 30, render: render };
+})();
+</script>
+</body>
+</html>

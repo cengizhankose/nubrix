@@ -1,6 +1,6 @@
 # Nubrix features
 
-Every feature in detail. For the short version, see [Features](../../README.md#features) in the README. Images are rendered mockups with sample data; see [docs/images](../images/README.md).
+Every feature in detail. For the short version, see [Features](../../README.md#features) in the README. Images and animations are rendered from HTML mockups with sample data, not recorded from a running app; see [docs/images](../images/README.md).
 
 ## Every Claude Code session at a glance
 
@@ -21,6 +21,17 @@ When Claude Code asks to run a command or edit a file, the request appears in th
 - The hook trusts only a reply that the running Nubrix signs with an HMAC over a fresh nonce.
 - Claude's own questions and plan approvals stay in Claude.
 
+<p align="center">
+  <img src="../images/approve.gif" alt="Animation: while Claude Code works on acme-api, a request to run npm test drops into the notch with Deny and Allow. The pointer clicks Allow, the notch goes back to the working spinner and then shows a green Done banner." width="100%">
+</p>
+
+<details>
+<summary>A risky request</summary>
+<p align="center">
+  <img src="../images/permission-approval.png" alt="Two permission cards in the notch: a Bash command with Deny and Allow, and a risky recursive delete that needs Allow anyway" width="100%">
+</p>
+</details>
+
 Rules, risk flags and wait times: [CLAUDE-CODE.md](CLAUDE-CODE.md#approving-permissions-from-the-notch).
 
 ## Jump straight to the session
@@ -32,6 +43,10 @@ Click a session row, or a Claude banner on the closed notch, and Nubrix opens th
 - In Ghostty 1.3, Nubrix picks the tab by its working directory, and only if exactly one tab has it. Older Ghostty is brought to the front.
 - In Warp (recent builds), the session's own tab comes to the front. No permission is needed.
 - Other terminals and editors are brought to the front.
+
+<p align="center">
+  <img src="../images/sessions.gif" alt="Animation: the pointer moves onto the closed Nubrix notch, which opens on the Claude tab with four sessions. The pointer moves over the rows and clicks the session that needs you, and the notch closes." width="100%">
+</p>
 
 [How it works](CLAUDE-CODE.md#opening-a-session).
 
@@ -82,6 +97,10 @@ What you copy, and every new screenshot, stays within reach. Open it from its ta
 
 - `notchctl` puts a banner on the notch from any script: `gh run watch && notchctl notify "CI green"`. It needs only `bash` and `curl`.
 - The Dev tab keeps your last notifications and shows which localhost ports are listening. Common dev ports are watched by default, and you can edit the list. Click an HTTP port to open it.
+
+<p align="center">
+  <img src="../images/notchctl.gif" alt="Animation: a terminal runs npm test followed by notchctl notify, the tests pass and the closed notch shows a green Tests passed banner for acme-api" width="100%">
+</p>
 
 ```sh
 ~/.config/nubrix/bin/notchctl notify "Build done" --title api --style success

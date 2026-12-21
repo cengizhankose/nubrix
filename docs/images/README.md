@@ -1,6 +1,6 @@
 # Images
 
-The README and docs images are rendered from HTML mockups in [`mockups/`](mockups), not captured from a running app. The mockups follow the SwiftUI source (sizes, fonts, colors, radii) and use sample data only: the `acme` organization, made-up branches, people, events and a fictional track. Nothing in them comes from a real account, clipboard, calendar or repository.
+The README and docs images and animations are rendered from HTML mockups in [`mockups/`](mockups), not captured from a running app. The mockups follow the SwiftUI source (sizes, fonts, colors, radii) and use sample data only: the `acme` organization, made-up branches, people, events and a fictional track. Nothing in them comes from a real account, clipboard, calendar or repository.
 
 | File | Scene | Shows |
 |---|---|---|
@@ -19,6 +19,14 @@ The README and docs images are rendered from HTML mockups in [`mockups/`](mockup
 | `notifications.png` | `notifications.html` | The Notifications tab with app filters, two closed-notch banners, and the Other apps settings next to the Full Disk Access guide |
 | `tabs.png` | `tabs.html` | Settings, Tabs: reordered tabs, a hidden tab and a tab whose feature is off, next to the resulting notch tab bar |
 
+## Animations
+
+| GIF | MP4 | Scene | Shows |
+|---|---|---|---|
+| `approve.gif` | `../videos/approve.mp4` | `motion/approve.html` | Claude working in the closed notch, a Bash permission card for `npm test`, a click on Allow, then the Done banner |
+| `sessions.gif` | `../videos/sessions.mp4` | `motion/sessions.html` | The pointer opens the notch on the Claude tab, moves over the sessions and clicks the one that needs you |
+| `notchctl.gif` | `../videos/notchctl.mp4` | `motion/notchctl.html` | A terminal runs `npm test && notchctl notify ...` and the closed notch shows the Tests passed banner |
+
 ## Rendering
 
 `mockups/render.sh` renders every scene, or only the scenes you name, with headless Google Chrome and writes `docs/images/<scene>.png`. The device scale factor is chosen so each image is 1800 px wide (at most 2x), enough for the README width of about 830 px on a Retina display; set `MAX_WIDTH` to change it:
@@ -31,6 +39,17 @@ docs/images/mockups/render.sh hero vitrin
 Each scene sets its size in a `data-size="WxH"` attribute on its root element. Shared styles are in `mockups/kit.css` and icons in `mockups/icons.js`; icons are hand-drawn or Lucide-style SVG, not SF Symbols. `render.sh` runs `optimize_png.py` for a lossless re-encode when Python 3 and numpy are available.
 
 When you change the UI, update the matching scene and re-render. Keep the text legible at the README width of about 830 px (about 9 px or larger after scaling) and each PNG under 1 MB. Use sample data only: no real names, emails, tokens, repositories, home paths or private commands.
+
+### Rendering animations
+
+`mockups/render-motion.sh` renders every scene in `mockups/motion/`, or only the scenes you name. It needs Node 22 or later, Google Chrome and ffmpeg, and writes `docs/images/<scene>.gif` (1280 px wide, 20 fps) for the README and `docs/videos/<scene>.mp4` (full size, 30 fps, H.264):
+
+```sh
+docs/images/mockups/render-motion.sh
+docs/images/mockups/render-motion.sh approve
+```
+
+Each scene defines `window.SCENE = { width, height, duration, fps, render(t) }`, where `render(t)` draws the frame at `t` seconds with no CSS transitions, timers or randomness, so every render gives the same frames. The renderer drives headless Chrome over the DevTools protocol, captures each frame and encodes them with ffmpeg. Shared motion helpers (easing, springs, the notch outline, the pointer) are in `mockups/motion/motion-kit.js` and `motion-kit.css`. Set `GIF_WIDTH`, `GIF_FPS`, `GIF_DITHER` or `CRF` to change the output. Keep each GIF under about 2 MB; GitHub plays GIFs inline in the README, while the MP4s are there for sharing.
 
 ## Still to capture
 

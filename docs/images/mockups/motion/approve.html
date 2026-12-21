@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nubrix motion: approve</title>
+<link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="motion-kit.css">
+</head>
+<body>
+<div class="scene" id="scene" style="--W:1600px;--H:560px;--s:1.8">
+  <div class="desk"></div>
+  <div class="stage">
+    <div class="menubar"><div class="left"><span class="dot"></span><span class="app">Finder</span></div><div class="right"><span>Mon&nbsp;&nbsp;09:41</span></div></div>
+    <div class="notch closed" id="notch">
+      <div class="notch-body">
+        <div class="layer" id="live" style="width:263px;padding:0 14px">
+          <div class="row live"><span class="gl" style="width:20px;height:20px;color:var(--claude)"><i data-spin="16"></i></span><span style="width:179px;flex:none"></span><span class="cnt" style="width:20px;height:20px;color:var(--claude)">1</span></div>
+        </div>
+        <div class="layer" id="perm" style="width:640px;padding:0 14px">
+          <div class="perm-header">
+            <div class="perm-left"><span style="color:var(--orange)"><i data-icon="alertCircle" data-size="14"></i></span><span class="name">acme-api · feat/rate-limit</span></div>
+            <div class="nx-gap" style="width:195px"></div>
+            <div class="perm-right">Approve?</div>
+          </div>
+          <div class="perm-wrap">
+            <div class="pcard">
+              <div class="hrow"><span class="chip"><span class="ic"><i data-icon="terminalLine" data-size="9"></i></span>Terminal</span></div>
+              <div>
+                <span class="tool-pill">Bash</span>
+                <div class="tool-note">Claude's description: Run the test suite</div>
+              </div>
+              <div class="cmd"><div class="txt">npm test</div><div class="expand"><i data-icon="expand" data-size="9"></i></div></div>
+              <div class="brow"><span class="open">Open in Terminal</span><span class="sp"></span><span class="abtn deny">Deny</span><span class="abtn allow" id="allow">Allow</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="layer" id="done" style="width:533px;padding:0 14px">
+          <div class="row"><div class="L" style="width:220px"><span style="color:var(--green);display:flex"><i data-icon="checkCircle" data-size="14"></i></span><span class="t">acme-api · feat/rate-limit</span></div><div class="gap"></div><div class="R" style="width:90px;color:var(--green)">Done</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="../icons.js"></script>
+<script src="motion-kit.js"></script>
+<script>
+(function () {
+  var M = window.Motion, N = window.Nubrix;
+  var scene = document.getElementById('scene'), notch = document.getElementById('notch');
+  var live = document.getElementById('live'), perm = document.getElementById('perm'), done = document.getElementById('done');
+  var allow = document.getElementById('allow');
+  var cursor = M.makeCursor(scene);
+  var PH = 0, target = null;
+
+  function init() {
+    N.hydrate();
+    PH = perm.offsetHeight;
+    M.setNotch(notch, 640, PH, 6, 14);
+    perm.style.opacity = 1;
+    var r = allow.getBoundingClientRect();
+    target = { x: r.left + r.width * 0.86, y: r.top + r.height * 0.68 };
+  }
+
+  var STEPS = [
+    { at: 1.5, kind: 'spring', to: { w: 640, h: 0 } },
+    { at: 4.8, dur: 0.4, to: { w: 263, h: 32 } },
+    { at: 7.0, kind: 'spring', to: { w: 533, h: 32 } },
+    { at: 9.5, dur: 0.45, to: { w: 185, h: 32 } }
+  ];
+
+  function render(t) {
+    if (!target) init();
+    STEPS[0].to.h = PH;
+    var s = M.track(t, { w: 263, h: 32 }, STEPS);
+    M.setNotch(notch, s.w, s.h, 6, 14);
+    live.style.opacity = M.win(t, -1, -0.5, 1.5, 1.6) + M.win(t, 4.95, 5.2, 7.0, 7.12);
+    perm.style.opacity = M.win(t, 1.62, 1.9, 4.8, 4.96);
+    done.style.opacity = M.win(t, 7.05, 7.3, 9.5, 9.65);
+    M.spin(notch, t);
+
+    var pr = M.win(t, 4.5, 4.54, 4.62, 4.67);
+    var c = M.mix([51, 173, 97], [38, 130, 73], pr);
+    allow.style.background = 'rgb(' + c.join(',') + ')';
+    allow.style.transform = 'scale(' + (1 - 0.03 * pr) + ')';
+
+    var p = M.move(t, [
+      { t: 2.3, x: 1660, y: 640 },
+      { t: 4.2, x: target.x, y: target.y, arc: 0.12 },
+      { t: 5.3, x: target.x, y: target.y },
+      { t: 6.4, x: target.x + 90, y: target.y + 150 }
+    ]);
+    var op = M.win(t, 2.2, 2.3, 5.4, 6.3);
+    M.placeCursor(cursor, p.x, p.y, op, 1 - 0.06 * pr);
+  }
+
+  window.SCENE = { width: 1600, height: 560, duration: 11, fps: 30, render: render };
+})();
+</script>
+</body>
+</html>
