@@ -72,6 +72,10 @@ struct VitrinTabView: View {
                                 store.copy(item)
                                 vm.close()
                             },
+                            onCopyText: { item in
+                                store.copyText(from: item)
+                                vm.close()
+                            },
                             onPin: { store.togglePin($0) },
                             onDelete: { store.delete($0) },
                             onAction: { action in

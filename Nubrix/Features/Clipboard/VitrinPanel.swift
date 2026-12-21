@@ -149,6 +149,11 @@ final class VitrinPanelModel: ObservableObject {
         requestClose()
     }
 
+    func copyText(_ item: ClipItem) {
+        store.copyText(from: item)
+        requestClose()
+    }
+
     func togglePin(_ item: ClipItem) {
         store.togglePin(item)
     }
@@ -310,6 +315,7 @@ struct VitrinPanelView: View {
             items: items,
             selectedID: model.selectedID,
             onCopy: { model.copy($0) },
+            onCopyText: { model.copyText($0) },
             onPin: { model.togglePin($0) },
             onDelete: { model.delete($0) },
             onAction: { model.perform($0) }

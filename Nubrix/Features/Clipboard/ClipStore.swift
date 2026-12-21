@@ -17,6 +17,7 @@ enum VitrinVaultState: Equatable {
 final class ClipStore: ObservableObject {
     static let shared = ClipStore()
     static let ownPasteboardType = NSPasteboard.PasteboardType("dev.nubrix.vitrin")
+    static let concealedPasteboardType = NSPasteboard.PasteboardType("org.nspasteboard.ConcealedType")
     static let maxUnpinnedItems = 2000
     static let maxTotalBytes: Int64 = 1_073_741_824
     static let listLimit = 1000
@@ -425,12 +426,42 @@ final class ClipStore: ObservableObject {
         }
     }
 
-    private func writeText(_ text: String) {
+    func copyText(from item: ClipItem) {
+        guard item.kind == .image, let file = item.imageFile, let vault = imageVault else { return }
+        let id = item.id
+        let changeCount = NSPasteboard.general.changeCount
+        Task {
+            let recognized = await Task.detached(priority: .userInitiated) {
+                vault.read(named: file).flatMap(ClipStore.recognizedText(in:))
+            }.value
+            guard NSPasteboard.general.changeCount == changeCount else { return }
+            guard let recognized else {
+                NSSound.beep()
+                return
+            }
+            writeText(recognized.text, concealed: recognized.concealed)
+            markUsed(id: id)
+        }
+    }
+
+    nonisolated static func recognizedText(in imageData: Data) -> (text: String, concealed: Bool)? {
+        guard let text = ClipTextRecognizer.text(in: imageData) else { return nil }
+        return (text, SecretGuard.looksLikeSecret(text, isURL: false))
+    }
+
+    private func writeText(_ text: String, concealed: Bool = false) {
         let pb = NSPasteboard.general
-        pb.declareTypes([.string, Self.ownPasteboardType], owner: nil)
-        pb.setString(text, forType: .string)
-        pb.setData(Data([1]), forType: Self.ownPasteboardType)
+        Self.write(text, concealed: concealed, to: pb)
         ClipboardMonitor.shared.acknowledge(changeCount: pb.changeCount)
+    }
+
+    static func write(_ text: String, concealed: Bool, to pb: NSPasteboard) {
+        let markers = concealed ? [ownPasteboardType, concealedPasteboardType] : [ownPasteboardType]
+        pb.declareTypes([.string] + markers, owner: nil)
+        pb.setString(text, forType: .string)
+        for marker in markers {
+            pb.setData(Data([1]), forType: marker)
+        }
     }
 
     func copyTransformed(_ string: String) {

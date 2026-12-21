@@ -7,6 +7,7 @@ All notable changes to Nubrix. The format follows [Keep a Changelog](https://kee
 ### Added
 
 - An Animation duration slider in Settings, Appearance, Notch. It makes the notch open, close and switch tabs faster or slower, from 0.5× to 2×. The default, 1×, keeps the current timing. Panels that open from the notch follow the same setting. Banners and HUDs keep their own speed.
+- Copy text on image clips in Vitrin, in the notch's Vitrin tab and in the Vitrin panel. Right-click a screenshot or copied image and choose Copy text to put the text in it on the clipboard. The text is read on your Mac with Apple's Vision framework, and nothing leaves the device. It is not saved in Vitrin, and text that looks like a credential is marked as concealed so clipboard managers skip it. If the image has no text, Nubrix beeps and leaves the clipboard as it was.
 
 ### Fixed
 
